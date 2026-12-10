@@ -1,6 +1,8 @@
 ---
 title: "Conditions: if, else, logical operators, switch"
-subtitle: "ENGG 140 · Midterm practice · deck 2 · 13 exercises"
+subtitle: "Deck 2 · 15 exercises · answers on click"
+title-slide-attributes:
+  data-background-gradient: "linear-gradient(135deg, #0b1530 0%, #14213d 45%, #1d4ed8 100%)"
 format:
   revealjs:
     theme: [simple, ../assets/slides.scss]
@@ -15,19 +17,19 @@ format:
     html-math-method: plain
     menu:
       side: left
-    footer: "ENGG 140 midterm practice · click or → to reveal the answer · S = speaker notes · O = overview"
+    footer: "ENGG 140 final practice · click or → to reveal the answer · S = speaker notes · O = overview"
 ---
 
 ## How to use this deck {.howto}
 
-- Each slide is **one exercise**. Try it on paper (or in your editor) first.
-- Press **→** or click: the **answer** appears on the right.
-- Press **S** for the full explanation (speaker notes), **O** for an overview of all slides, **F** for full screen.
-- Exercise types: Predict the output · Write the program · Find and fix the bug · Trace it · Count the steps · Think and answer.
+- ✏️ Each slide is **one exercise**. Try it on paper (or in your editor) **before** revealing.
+- 👉 Press **→** or click: the **answer** card appears on the right.
+- 🗣️ **S** = full explanation (speaker notes) · **O** = overview · **F** = full screen · **M** = menu.
+- 🏷️ [Predict the output]{.tag .k-predict} [Write the program]{.tag .k-write} [Find and fix the bug]{.tag .k-bug} [Trace it]{.tag .k-trace} [Count the steps]{.tag .k-count} [Think and answer]{.tag .k-concept}
 
-## 2.1 · Grade with else if {.ex}
+## [2.1]{.num} [Grade with else if]{.ttl} {.ex}
 
-[Predict the output]{.tag .k-predict} [Easy]{.tag .lvl}
+[Predict the output]{.tag .k-predict} [Easy]{.tag .lvl .lvl-Easy}
 
 :::: {.columns}
 ::: {.column width="52%"}
@@ -63,9 +65,9 @@ Conditions are tested **top to bottom** and only the first true branch runs: 74 
 **Predict the output**: Conditions are tested **top to bottom** and only the first true branch runs: 74 >= 70 is the first true one.
 :::
 
-## 2.2 · Separate ifs vs else if {.ex}
+## [2.2]{.num} [Separate ifs vs else if]{.ttl} {.ex}
 
-[Predict the output]{.tag .k-predict} [Medium]{.tag .lvl}
+[Predict the output]{.tag .k-predict} [Medium]{.tag .lvl .lvl-Medium}
 
 :::: {.columns}
 ::: {.column width="52%"}
@@ -102,9 +104,9 @@ Three separate `if`s are **all** tested, so three words print. With `else if`, o
 **Predict the output**: Three separate `if`s are **all** tested, so three words print. With `else if`, only the first true branch runs.
 :::
 
-## 2.3 · Evaluate the conditions {.ex}
+## [2.3]{.num} [Evaluate the conditions]{.ttl} {.ex}
 
-[Predict the output]{.tag .k-predict} [Medium]{.tag .lvl}
+[Predict the output]{.tag .k-predict} [Medium]{.tag .lvl .lvl-Medium}
 
 :::: {.columns}
 ::: {.column width="52%"}
@@ -138,9 +140,9 @@ cout << (a > 1 && a < 4 || b % 2 == 0) << endl;
 **Predict the output**: `!` first, then `&&`, then `||`. Line 3: !true is false; `b > 5 && c > 0` is false; false || false is false. Line 4: (false) || (true) is true.
 :::
 
-## 2.4 · Missing braces {.ex}
+## [2.4]{.num} [Missing braces]{.ttl} {.ex}
 
-[Predict the output]{.tag .k-predict} [Hard]{.tag .lvl}
+[Predict the output]{.tag .k-predict} [Hard]{.tag .lvl .lvl-Hard}
 
 :::: {.columns}
 ::: {.column width="52%"}
@@ -175,9 +177,9 @@ Without braces an `if` controls **one** statement. The indented `checked` line i
 **Predict the output**: Without braces an `if` controls **one** statement. The indented `checked` line is not part of the `if`: it always runs.
 :::
 
-## 2.5 · = instead of == {.ex}
+## [2.5]{.num} [= instead of ==]{.ttl} {.ex}
 
-[Find and fix the bug]{.tag .k-bug} [Medium]{.tag .lvl}
+[Find and fix the bug]{.tag .k-bug} [Medium]{.tag .lvl .lvl-Medium}
 
 :::: {.columns}
 ::: {.column width="52%"}
@@ -212,9 +214,9 @@ else
 **Find and fix the bug**: `x = 10` **assigns** 10 to x, and the value 10 counts as true. `==` compares. It compiles, so only testing shows it.
 :::
 
-## 2.6 · switch without break {.ex}
+## [2.6]{.num} [switch without break]{.ttl} {.ex}
 
-[Predict the output]{.tag .k-predict} [Medium]{.tag .lvl}
+[Predict the output]{.tag .k-predict} [Medium]{.tag .lvl .lvl-Medium}
 
 :::: {.columns}
 ::: {.column width="52%"}
@@ -252,9 +254,9 @@ The switch jumps to `case 2` and keeps going (**falls through**) until a `break`
 **Predict the output**: The switch jumps to `case 2` and keeps going (**falls through**) until a `break`.
 :::
 
-## 2.7 · Even or odd {.ex}
+## [2.7]{.num} [Even or odd]{.ttl} {.ex}
 
-[Write the program]{.tag .k-write} [Easy]{.tag .lvl}
+[Write the program]{.tag .k-write} [Easy]{.tag .lvl .lvl-Easy}
 
 :::: {.columns}
 ::: {.column width="44%"}
@@ -298,9 +300,9 @@ int main()
 **Write the program**: `-7 % 2` is -1, not 1: test `== 0`, never `== 1`, to cover negatives.
 :::
 
-## 2.8 · Largest of three {.ex}
+## [2.8]{.num} [Largest of three]{.ttl} {.ex}
 
-[Write the program]{.tag .k-write} [Easy]{.tag .lvl}
+[Write the program]{.tag .k-write} [Easy]{.tag .lvl .lvl-Easy}
 
 :::: {.columns}
 ::: {.column width="44%"}
@@ -344,9 +346,9 @@ int main()
 **Write the program**: Compare structure, names and comments, not only the output.
 :::
 
-## 2.9 · Leap year {.ex}
+## [2.9]{.num} [Leap year]{.ttl} {.ex}
 
-[Write the program]{.tag .k-write} [Medium]{.tag .lvl}
+[Write the program]{.tag .k-write} [Medium]{.tag .lvl .lvl-Medium}
 
 :::: {.columns}
 ::: {.column width="44%"}
@@ -391,9 +393,9 @@ int main()
 **Write the program**: Compare structure, names and comments, not only the output.
 :::
 
-## 2.10 · Letter grade with validation {.ex}
+## [2.10]{.num} [Letter grade with validation]{.ttl} {.ex}
 
-[Write the program]{.tag .k-write} [Medium]{.tag .lvl}
+[Write the program]{.tag .k-write} [Medium]{.tag .lvl .lvl-Medium}
 
 :::: {.columns}
 ::: {.column width="44%"}
@@ -440,9 +442,9 @@ int main()
 **Write the program**: Compare structure, names and comments, not only the output.
 :::
 
-## 2.11 · Calculator with switch {.ex}
+## [2.11]{.num} [Calculator with switch]{.ttl} {.ex}
 
-[Write the program]{.tag .k-write} [Medium]{.tag .lvl}
+[Write the program]{.tag .k-write} [Medium]{.tag .lvl .lvl-Medium}
 
 :::: {.columns}
 ::: {.column width="44%"}
@@ -494,9 +496,9 @@ int main()
 **Write the program**: Compare structure, names and comments, not only the output.
 :::
 
-## 2.12 · Type of triangle {.ex}
+## [2.12]{.num} [Type of triangle]{.ttl} {.ex}
 
-[Write the program]{.tag .k-write} [Hard]{.tag .lvl}
+[Write the program]{.tag .k-write} [Hard]{.tag .lvl .lvl-Hard}
 
 :::: {.columns}
 ::: {.column width="44%"}
@@ -544,9 +546,9 @@ int main()
 **Write the program**: Compare structure, names and comments, not only the output.
 :::
 
-## 2.13 · Choose test inputs {.ex}
+## [2.13]{.num} [Choose test inputs]{.ttl} {.ex}
 
-[Think and answer]{.tag .k-concept} [Medium]{.tag .lvl}
+[Think and answer]{.tag .k-concept} [Medium]{.tag .lvl .lvl-Medium}
 
 :::: {.columns}
 ::: {.column width="52%"}
@@ -563,4 +565,83 @@ Most mistakes are at the boundaries: `>` written instead of `>=`, or a missing v
 
 ::: {.notes}
 **Think and answer**: Most mistakes are at the boundaries: `>` written instead of `>=`, or a missing validation.
+:::
+
+## [2.14]{.num} [The ternary operator]{.ttl} {.ex}
+
+[Predict the output]{.tag .k-predict} [Medium]{.tag .lvl .lvl-Medium}
+
+:::: {.columns}
+::: {.column width="52%"}
+What does this print?
+
+<span class="hint">(inside `main`)</span>
+
+```{.cpp .code-q}
+int a = 7, b = 12;
+int big = (a > b) ? a : b;
+cout << big << endl;
+cout << (a % 2 == 0 ? "even" : "odd") << endl;
+string s = (b > 10) ? ((b > 20) ? "huge" : "big") : "small";
+cout << s << endl;
+```
+:::
+::: {.column .fragment .answer width="48%"}
+**Output**
+
+```text
+12
+odd
+big
+```
+
+`cond ? x : y` gives x when the condition is true, otherwise y: a short if/else that produces a value. In the nested one, b > 10 is true, then b > 20 is false, so s is "big".
+:::
+::::
+
+::: {.notes}
+**Predict the output**: `cond ? x : y` gives x when the condition is true, otherwise y: a short if/else that produces a value. In the nested one, b > 10 is true, then b > 20 is false, so s is "big".
+:::
+
+## [2.15]{.num} [Impossible condition]{.ttl} {.ex}
+
+[Find and fix the bug]{.tag .k-bug} [Medium]{.tag .lvl .lvl-Medium}
+
+:::: {.columns}
+::: {.column width="52%"}
+A mark must be from 0 to 100. For 120 this prints "Pass" instead of "Invalid mark". Fix it.
+
+<span class="hint">(inside `main`)</span>
+
+```{.cpp .code-q}
+int mark = 120;
+if (mark < 0 && mark > 100)
+    cout << "Invalid mark" << endl;
+else
+{
+    if (mark >= 50) cout << "Pass" << endl;
+    else cout << "Fail" << endl;
+}
+```
+:::
+::: {.column .fragment .answer width="48%"}
+**Fixed**
+
+```{.cpp .code-a}
+int mark = 120;
+if (mark < 0 || mark > 100)
+    cout << "Invalid mark" << endl;
+else
+{
+    if (mark >= 50) cout << "Pass" << endl;
+    else cout << "Fail" << endl;
+}
+```
+
+No number is both below 0 **and** above 100, so the `&&` condition is always false. Outside a range means below **or** above: use `||`.
+:::
+::::
+
+::: {.notes}
+**Find and fix the bug**: No number is both below 0 **and** above 100, so the `&&` condition is always false. Outside a range means below **or** above: use `||`.
 :::

@@ -1364,3 +1364,22 @@ int main()
 }
 ''',
     why="Odd i gives 3i, even i gives i / 2: 3 + 1 + 9 + 2 + 15 = 30.")
+
+
+# =============================================================================
+# FINAL-EXAM EXTENSION: extra exercise sets, one file per set (tools/ex_*.py).
+# Each file defines register(add) and calls add(...) exactly like above.
+# =============================================================================
+DECKS += [
+    ("08-arrays", "Arrays and vectors"),
+    ("09-2d-arrays", "2D arrays and tables"),
+    ("10-search-sort", "Searching and sorting"),
+    ("11-functions-2", "Functions II: references, arrays as parameters, recursion"),
+    ("12-mock-final", "Mock final: mixed exercises"),
+]
+EXTRA_SETS = ["ex_review_more", "ex_arrays", "ex_2d_arrays", "ex_search_sort",
+              "ex_functions_2", "ex_mock_final"]
+
+import importlib as _il  # noqa: E402
+for _m in EXTRA_SETS:
+    _il.import_module(_m).register(add)

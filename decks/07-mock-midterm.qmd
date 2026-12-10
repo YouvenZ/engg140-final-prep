@@ -1,6 +1,8 @@
 ---
 title: "Mock midterm: mixed exercises"
-subtitle: "ENGG 140 · Midterm practice · deck 7 · 7 exercises"
+subtitle: "Deck 7 · 10 exercises · answers on click"
+title-slide-attributes:
+  data-background-gradient: "linear-gradient(135deg, #0b1530 0%, #14213d 45%, #1d4ed8 100%)"
 format:
   revealjs:
     theme: [simple, ../assets/slides.scss]
@@ -15,19 +17,19 @@ format:
     html-math-method: plain
     menu:
       side: left
-    footer: "ENGG 140 midterm practice · click or → to reveal the answer · S = speaker notes · O = overview"
+    footer: "ENGG 140 final practice · click or → to reveal the answer · S = speaker notes · O = overview"
 ---
 
 ## How to use this deck {.howto}
 
-- Each slide is **one exercise**. Try it on paper (or in your editor) first.
-- Press **→** or click: the **answer** appears on the right.
-- Press **S** for the full explanation (speaker notes), **O** for an overview of all slides, **F** for full screen.
-- Exercise types: Predict the output · Write the program · Find and fix the bug · Trace it · Count the steps · Think and answer.
+- ✏️ Each slide is **one exercise**. Try it on paper (or in your editor) **before** revealing.
+- 👉 Press **→** or click: the **answer** card appears on the right.
+- 🗣️ **S** = full explanation (speaker notes) · **O** = overview · **F** = full screen · **M** = menu.
+- 🏷️ [Predict the output]{.tag .k-predict} [Write the program]{.tag .k-write} [Find and fix the bug]{.tag .k-bug} [Trace it]{.tag .k-trace} [Count the steps]{.tag .k-count} [Think and answer]{.tag .k-concept}
 
-## 7.1 · Mixed: time and strings {.ex}
+## [7.1]{.num} [Mixed: time and strings]{.ttl} {.ex}
 
-[Predict the output]{.tag .k-predict} [Medium]{.tag .lvl}
+[Predict the output]{.tag .k-predict} [Medium]{.tag .lvl .lvl-Medium}
 
 :::: {.columns}
 ::: {.column width="52%"}
@@ -59,9 +61,9 @@ T106 4
 **Predict the output**: 4000 = 1 x 3600 + 400; 400 / 60 = 6 and 4000 % 60 = 40. `to_string(106)` is "106".
 :::
 
-## 7.2 · Mixed: loop and condition {.ex}
+## [7.2]{.num} [Mixed: loop and condition]{.ttl} {.ex}
 
-[Predict the output]{.tag .k-predict} [Medium]{.tag .lvl}
+[Predict the output]{.tag .k-predict} [Medium]{.tag .lvl .lvl-Medium}
 
 :::: {.columns}
 ::: {.column width="52%"}
@@ -97,9 +99,9 @@ Multiples of 4 or 6 up to 20: 4, 6, 8, 12, 16, 18, 20 (12 only once): 7 numbers,
 **Predict the output**: Multiples of 4 or 6 up to 20: 4, 6, 8, 12, 16, 18, 20 (12 only once): 7 numbers, sum 84.
 :::
 
-## 7.3 · Mixed: three bugs {.ex}
+## [7.3]{.num} [Mixed: three bugs]{.ttl} {.ex}
 
-[Find and fix the bug]{.tag .k-bug} [Hard]{.tag .lvl}
+[Find and fix the bug]{.tag .k-bug} [Hard]{.tag .lvl .lvl-Hard}
 
 :::: {.columns}
 ::: {.column width="44%"}
@@ -148,9 +150,9 @@ Bug 1: `sum` is not initialised. Bug 2: `i < n` skips n. Bug 3: without braces `
 **Find and fix the bug**: Bug 1: `sum` is not initialised. Bug 2: `i < n` skips n. Bug 3: without braces `count++` runs for **every** i. The cast keeps decimals when the average is not whole.
 :::
 
-## 7.4 · Mock: number classifier {.ex}
+## [7.4]{.num} [Mock: number classifier]{.ttl} {.ex}
 
-[Write the program]{.tag .k-write} [Medium]{.tag .lvl}
+[Write the program]{.tag .k-write} [Medium]{.tag .lvl .lvl-Medium}
 
 :::: {.columns}
 ::: {.column width="44%"}
@@ -201,9 +203,9 @@ int main()
 **Write the program**: Compare structure, names and comments, not only the output.
 :::
 
-## 7.5 · Mock: shipping cost {.ex}
+## [7.5]{.num} [Mock: shipping cost]{.ttl} {.ex}
 
-[Write the program]{.tag .k-write} [Medium]{.tag .lvl}
+[Write the program]{.tag .k-write} [Medium]{.tag .lvl .lvl-Medium}
 
 :::: {.columns}
 ::: {.column width="44%"}
@@ -255,9 +257,9 @@ int main()
 **Write the program**: Compare structure, names and comments, not only the output.
 :::
 
-## 7.6 · Mock: perfect numbers {.ex}
+## [7.6]{.num} [Mock: perfect numbers]{.ttl} {.ex}
 
-[Write the program]{.tag .k-write} [Hard]{.tag .lvl}
+[Write the program]{.tag .k-write} [Hard]{.tag .lvl .lvl-Hard}
 
 :::: {.columns}
 ::: {.column width="44%"}
@@ -300,9 +302,9 @@ int main()
 **Write the program**: Compare structure, names and comments, not only the output.
 :::
 
-## 7.7 · Mock: trace a function call in a loop {.ex}
+## [7.7]{.num} [Mock: trace a function call in a loop]{.ttl} {.ex}
 
-[Trace it]{.tag .k-trace} [Hard]{.tag .lvl}
+[Trace it]{.tag .k-trace} [Hard]{.tag .lvl .lvl-Hard}
 
 :::: {.columns}
 ::: {.column width="44%"}
@@ -346,4 +348,155 @@ Odd i gives 3i, even i gives i / 2: 3 + 1 + 9 + 2 + 15 = 30.
 
 ::: {.notes}
 **Trace it**: Odd i gives 3i, even i gives i / 2: 3 + 1 + 9 + 2 + 15 = 30.
+:::
+
+## [7.8]{.num} [Mock: the average loses its decimals]{.ttl} {.ex}
+
+[Find and fix the bug]{.tag .k-bug} [Medium]{.tag .lvl .lvl-Medium}
+
+:::: {.columns}
+::: {.column width="44%"}
+It should print 7.67 for 7, 8 and 8, but prints 7. Fix it.
+
+<span class="hint">(`#include` and `using namespace std;` not shown)</span>
+
+```{.cpp .code-q}
+int average(int a, int b, int c)
+{
+    return (a + b + c) / 3.0;
+}
+
+int main()
+{
+    cout << fixed << setprecision(2);
+    cout << average(7, 8, 8) << endl;
+    return 0;
+}
+```
+:::
+::: {.column .fragment .answer width="56%"}
+**Fixed**
+
+```{.cpp .code-a}
+double average(int a, int b, int c)      // return a double
+{
+    return (a + b + c) / 3.0;
+}
+
+int main()
+{
+    cout << fixed << setprecision(2);
+    cout << average(7, 8, 8) << endl;
+    return 0;
+}
+```
+
+The division gives 7.666..., but the **return type** `int` cuts it to 7, and `fixed` does nothing to an int. Make the function return `double`.
+:::
+::::
+
+::: {.notes}
+**Find and fix the bug**: The division gives 7.666..., but the **return type** `int` cuts it to 7, and `fixed` does nothing to an int. Make the function return `double`.
+:::
+
+## [7.9]{.num} [Mock: trace a string loop]{.ttl} {.ex}
+
+[Trace it]{.tag .k-trace} [Hard]{.tag .lvl .lvl-Hard}
+
+:::: {.columns}
+::: {.column width="44%"}
+Trace i, whether `w[i]` is 'a', count and w. What is printed?
+
+<span class="hint">(inside `main`)</span>
+
+```{.cpp .code-q}
+string w = "banana";
+int count = 0;
+for (int i = 0; i < (int)w.length(); i++)
+{
+    if (w[i] == 'a')
+    {
+        count++;
+        w[i] = toupper(w[i]);
+    }
+}
+cout << w << " " << count << endl;
+```
+:::
+::: {.column .fragment .answer width="56%"}
+**Trace**
+
+| i | w[i] == 'a'? | count | w |
+|---|---|---|---|
+| 0 | no | 0 | banana |
+| 1 | yes | 1 | bAnana |
+| 2 | no | 1 | bAnana |
+| 3 | yes | 2 | bAnAna |
+| 4 | no | 2 | bAnAna |
+| 5 | yes | 3 | bAnAnA |
+
+Output: **bAnAnA 3**
+
+Only the 'a' characters (positions 1, 3, 5) are counted and changed to 'A' in place. `w[i] = ...` changes the string itself, so the final w is "bAnAnA".
+:::
+::::
+
+::: {.notes}
+**Trace it**: Only the 'a' characters (positions 1, 3, 5) are counted and changed to 'A' in place. `w[i] = ...` changes the string itself, so the final w is "bAnAnA".
+:::
+
+## [7.10]{.num} [Mock: password checker]{.ttl} {.ex}
+
+[Write the program]{.tag .k-write} [Hard]{.tag .lvl .lvl-Hard}
+
+:::: {.columns}
+::: {.column width="44%"}
+Read a password (a whole line). If it has fewer than 8 characters, display "Too short.". Otherwise, if it has no digit or no capital letter, display "Needs a digit and a capital.". Otherwise display "Strong password.".
+
+**Sample runs** <span class="hint">(bold = typed by the user)</span>
+
+```{=html}
+<pre class="run">Password: <strong>Hello2026</strong>
+Strong password.</pre>
+```
+
+```{=html}
+<pre class="run">Password: <strong>hello</strong> <strong>world</strong>
+Needs a digit and a capital.</pre>
+```
+:::
+::: {.column .fragment .answer width="56%"}
+**A solution**
+
+```{.cpp .code-a}
+#include <iostream>
+#include <string>
+#include <cctype>
+using namespace std;
+
+int main()
+{
+    string pw;
+    cout << "Password: ";
+    getline(cin, pw);
+    int digits = 0, capitals = 0;
+    for (int i = 0; i < (int)pw.length(); i++)
+    {
+        if (isdigit(pw[i])) digits++;     // count digits
+        if (isupper(pw[i])) capitals++;   // count capitals
+    }
+    if (pw.length() < 8)
+        cout << "Too short." << endl;
+    else if (digits == 0 || capitals == 0)
+        cout << "Needs a digit and a capital." << endl;
+    else
+        cout << "Strong password." << endl;
+    return 0;
+}
+```
+:::
+::::
+
+::: {.notes}
+**Write the program**: Compare structure, names and comments, not only the output.
 :::

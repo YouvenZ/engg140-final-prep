@@ -1,6 +1,8 @@
 ---
 title: "Basics: variables, input/output, arithmetic"
-subtitle: "ENGG 140 · Midterm practice · deck 1 · 12 exercises"
+subtitle: "Deck 1 · 14 exercises · answers on click"
+title-slide-attributes:
+  data-background-gradient: "linear-gradient(135deg, #0b1530 0%, #14213d 45%, #1d4ed8 100%)"
 format:
   revealjs:
     theme: [simple, ../assets/slides.scss]
@@ -15,19 +17,19 @@ format:
     html-math-method: plain
     menu:
       side: left
-    footer: "ENGG 140 midterm practice · click or → to reveal the answer · S = speaker notes · O = overview"
+    footer: "ENGG 140 final practice · click or → to reveal the answer · S = speaker notes · O = overview"
 ---
 
 ## How to use this deck {.howto}
 
-- Each slide is **one exercise**. Try it on paper (or in your editor) first.
-- Press **→** or click: the **answer** appears on the right.
-- Press **S** for the full explanation (speaker notes), **O** for an overview of all slides, **F** for full screen.
-- Exercise types: Predict the output · Write the program · Find and fix the bug · Trace it · Count the steps · Think and answer.
+- ✏️ Each slide is **one exercise**. Try it on paper (or in your editor) **before** revealing.
+- 👉 Press **→** or click: the **answer** card appears on the right.
+- 🗣️ **S** = full explanation (speaker notes) · **O** = overview · **F** = full screen · **M** = menu.
+- 🏷️ [Predict the output]{.tag .k-predict} [Write the program]{.tag .k-write} [Find and fix the bug]{.tag .k-bug} [Trace it]{.tag .k-trace} [Count the steps]{.tag .k-count} [Think and answer]{.tag .k-concept}
 
-## 1.1 · Operator precedence {.ex}
+## [1.1]{.num} [Operator precedence]{.ttl} {.ex}
 
-[Predict the output]{.tag .k-predict} [Easy]{.tag .lvl}
+[Predict the output]{.tag .k-predict} [Easy]{.tag .lvl .lvl-Easy}
 
 :::: {.columns}
 ::: {.column width="52%"}
@@ -56,9 +58,9 @@ cout << a << " " << b << endl;
 **Predict the output**: `*` and `/` before `+` and `-`: 2 + 12 - 1 = 13 (6 / 4 is 1 in int). Then 5 x -2 = -10 and -10 / 4 = -2: int division drops the decimals (rounds towards zero).
 :::
 
-## 1.2 · Division and remainder {.ex}
+## [1.2]{.num} [Division and remainder]{.ttl} {.ex}
 
-[Predict the output]{.tag .k-predict} [Easy]{.tag .lvl}
+[Predict the output]{.tag .k-predict} [Easy]{.tag .lvl .lvl-Easy}
 
 :::: {.columns}
 ::: {.column width="52%"}
@@ -90,9 +92,9 @@ cout << 5 / 47 << " " << 5 % 47 << endl;
 **Predict the output**: `/` gives the whole quotient, `%` the remainder: 47 = 9 x 5 + 2. `n % 10` is the last digit, `n / 10` removes it. When the left number is smaller, the quotient is 0 and the remainder is the number itself.
 :::
 
-## 1.3 · int or double? {.ex}
+## [1.3]{.num} [int or double?]{.ttl} {.ex}
 
-[Predict the output]{.tag .k-predict} [Medium]{.tag .lvl}
+[Predict the output]{.tag .k-predict} [Medium]{.tag .lvl .lvl-Medium}
 
 :::: {.columns}
 ::: {.column width="52%"}
@@ -125,9 +127,9 @@ cout << (int)3.99 << endl;
 **Predict the output**: `a / b` is computed in int **before** it is stored, so x is 3. A cast or a `2.0` makes it a decimal division. Casting 3.99 to int cuts the decimals: 3 (no rounding).
 :::
 
-## 1.4 · Increment and compound assignment {.ex}
+## [1.4]{.num} [Increment and compound assignment]{.ttl} {.ex}
 
-[Predict the output]{.tag .k-predict} [Medium]{.tag .lvl}
+[Predict the output]{.tag .k-predict} [Medium]{.tag .lvl .lvl-Medium}
 
 :::: {.columns}
 ::: {.column width="52%"}
@@ -160,9 +162,9 @@ x goes 5, 6, 9, 18, then 18 % 7 = 4. `y = x--` stores the **old** value in y (4)
 **Predict the output**: x goes 5, 6, 9, 18, then 18 % 7 = 4. `y = x--` stores the **old** value in y (4) and then decreases x to 3.
 :::
 
-## 1.5 · Characters are numbers {.ex}
+## [1.5]{.num} [Characters are numbers]{.ttl} {.ex}
 
-[Predict the output]{.tag .k-predict} [Medium]{.tag .lvl}
+[Predict the output]{.tag .k-predict} [Medium]{.tag .lvl .lvl-Medium}
 
 :::: {.columns}
 ::: {.column width="52%"}
@@ -194,9 +196,9 @@ A char stores a code: 'A' is 65, so 'A' + 2 is 'C' (67). 'a' + 3 is 'd'. `'9' - 
 **Predict the output**: A char stores a code: 'A' is 65, so 'A' + 2 is 'C' (67). 'a' + 3 is 'd'. `'9' - '0'` converts a digit character to its value: 9.
 :::
 
-## 1.6 · Trace three assignments {.ex}
+## [1.6]{.num} [Trace three assignments]{.ttl} {.ex}
 
-[Trace it]{.tag .k-trace} [Easy]{.tag .lvl}
+[Trace it]{.tag .k-trace} [Easy]{.tag .lvl .lvl-Easy}
 
 :::: {.columns}
 ::: {.column width="44%"}
@@ -231,9 +233,9 @@ Lines 2 and 3 swap a and b using their sum, without a third variable.
 **Trace it**: Lines 2 and 3 swap a and b using their sum, without a third variable.
 :::
 
-## 1.7 · The average is wrong {.ex}
+## [1.7]{.num} [The average is wrong]{.ttl} {.ex}
 
-[Find and fix the bug]{.tag .k-bug} [Medium]{.tag .lvl}
+[Find and fix the bug]{.tag .k-bug} [Medium]{.tag .lvl .lvl-Medium}
 
 :::: {.columns}
 ::: {.column width="52%"}
@@ -264,9 +266,9 @@ cout << avg << endl;
 **Find and fix the bug**: `(a + b + c) / 3` is an **int** division: 23 / 3 = 7, then 7 is stored in the double. Divide by `3.0` (or cast) so the division itself is done with decimals.
 :::
 
-## 1.8 · Seconds to minutes and seconds {.ex}
+## [1.8]{.num} [Seconds to minutes and seconds]{.ttl} {.ex}
 
-[Write the program]{.tag .k-write} [Easy]{.tag .lvl}
+[Write the program]{.tag .k-write} [Easy]{.tag .lvl .lvl-Easy}
 
 :::: {.columns}
 ::: {.column width="44%"}
@@ -309,9 +311,9 @@ int main()
 **Write the program**: Compare structure, names and comments, not only the output.
 :::
 
-## 1.9 · Celsius to Fahrenheit {.ex}
+## [1.9]{.num} [Celsius to Fahrenheit]{.ttl} {.ex}
 
-[Write the program]{.tag .k-write} [Easy]{.tag .lvl}
+[Write the program]{.tag .k-write} [Easy]{.tag .lvl .lvl-Easy}
 
 :::: {.columns}
 ::: {.column width="44%"}
@@ -353,9 +355,9 @@ int main()
 **Write the program**: Compare structure, names and comments, not only the output.
 :::
 
-## 1.10 · Reverse a three-digit number {.ex}
+## [1.10]{.num} [Reverse a three-digit number]{.ttl} {.ex}
 
-[Write the program]{.tag .k-write} [Medium]{.tag .lvl}
+[Write the program]{.tag .k-write} [Medium]{.tag .lvl .lvl-Medium}
 
 :::: {.columns}
 ::: {.column width="44%"}
@@ -399,9 +401,9 @@ int main()
 **Write the program**: Compare structure, names and comments, not only the output.
 :::
 
-## 1.11 · Swap two values {.ex}
+## [1.11]{.num} [Swap two values]{.ttl} {.ex}
 
-[Write the program]{.tag .k-write} [Easy]{.tag .lvl}
+[Write the program]{.tag .k-write} [Easy]{.tag .lvl .lvl-Easy}
 
 :::: {.columns}
 ::: {.column width="44%"}
@@ -440,9 +442,9 @@ int main()
 **Write the program**: Compare structure, names and comments, not only the output.
 :::
 
-## 1.12 · Which type? {.ex}
+## [1.12]{.num} [Which type?]{.ttl} {.ex}
 
-[Think and answer]{.tag .k-concept} [Easy]{.tag .lvl}
+[Think and answer]{.tag .k-concept} [Easy]{.tag .lvl .lvl-Easy}
 
 :::: {.columns}
 ::: {.column width="52%"}
@@ -459,4 +461,92 @@ Counts are whole numbers; averages need decimals; one character fits in a `char`
 
 ::: {.notes}
 **Think and answer**: Counts are whole numbers; averages need decimals; one character fits in a `char`; yes/no is a `bool`.
+:::
+
+## [1.13]{.num} [fixed and setprecision]{.ttl} {.ex}
+
+[Predict the output]{.tag .k-predict} [Medium]{.tag .lvl .lvl-Medium}
+
+:::: {.columns}
+::: {.column width="52%"}
+What does this print?
+
+<span class="hint">(inside `main`)</span>
+
+```{.cpp .code-q}
+double x = 2.0 / 3;
+cout << setprecision(3) << x << endl;
+cout << fixed << setprecision(2) << x << endl;
+cout << 5.0 << " " << 10 / 4 << endl;
+```
+:::
+::: {.column .fragment .answer width="48%"}
+**Output**
+
+```text
+0.667
+0.67
+5.00 2
+```
+
+Without `fixed`, `setprecision(3)` means 3 significant digits; with `fixed` it means 2 digits after the point, and it stays on for later doubles (5.00). `10 / 4` is an int, so it prints 2 with no decimals.
+:::
+::::
+
+::: {.notes}
+**Predict the output**: Without `fixed`, `setprecision(3)` means 3 significant digits; with `fixed` it means 2 digits after the point, and it stays on for later doubles (5.00). `10 / 4` is an int, so it prints 2 with no decimals.
+:::
+
+## [1.14]{.num} [Receipt with two decimals]{.ttl} {.ex}
+
+[Write the program]{.tag .k-write} [Easy]{.tag .lvl .lvl-Easy}
+
+:::: {.columns}
+::: {.column width="44%"}
+Read a quantity (whole number) and a unit price. Display the subtotal, a 5% tax and the total, each with exactly 2 decimals.
+
+**Sample runs** <span class="hint">(bold = typed by the user)</span>
+
+```{=html}
+<pre class="run">Quantity and unit price: <strong>3</strong> <strong>4.20</strong>
+Subtotal: 12.60
+Tax: 0.63
+Total: 13.23</pre>
+```
+
+```{=html}
+<pre class="run">Quantity and unit price: <strong>2</strong> <strong>9.99</strong>
+Subtotal: 19.98
+Tax: 1.00
+Total: 20.98</pre>
+```
+:::
+::: {.column .fragment .answer width="56%"}
+**A solution**
+
+```{.cpp .code-a}
+#include <iostream>
+#include <iomanip>
+using namespace std;
+
+int main()
+{
+    int qty;
+    double price;
+    cout << "Quantity and unit price: ";
+    cin >> qty >> price;
+    double subtotal = qty * price;
+    double tax = subtotal * 0.05;            // 5% tax
+    cout << fixed << setprecision(2);  // 2 decimals
+    cout << "Subtotal: " << subtotal << endl;
+    cout << "Tax: " << tax << endl;
+    cout << "Total: " << subtotal + tax << endl;
+    return 0;
+}
+```
+:::
+::::
+
+::: {.notes}
+**Write the program**: Compare structure, names and comments, not only the output.
 :::

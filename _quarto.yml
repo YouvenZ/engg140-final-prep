@@ -8,19 +8,19 @@ project:
     - template.qmd
 
 website:
-  title: "ENGG 140 Midterm Practice"
+  title: "ENGG 140 Final Practice"
   navbar:
     left:
       - href: index.qmd
         text: Decks
       - href: guide.qmd
-        text: How this app is built
+        text: How this site is built
   page-footer:
-    center: "ENGG 140 Introduction to Programming · midterm practice"
+    center: "ENGG 140 Introduction to Programming · final exam practice · every answer compiled and checked"
 
 format:
   html:
-    theme: cosmo
+    theme: [cosmo, assets/site.scss]
     toc: true
     code-copy: true
     highlight-style: github

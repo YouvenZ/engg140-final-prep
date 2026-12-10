@@ -1,0 +1,628 @@
+---
+title: "Arrays and vectors"
+subtitle: "Deck 8 · 14 exercises · answers on click"
+title-slide-attributes:
+  data-background-gradient: "linear-gradient(135deg, #0b1530 0%, #14213d 45%, #1d4ed8 100%)"
+format:
+  revealjs:
+    theme: [simple, ../assets/slides.scss]
+    width: 1600
+    height: 900
+    margin: 0.04
+    slide-number: c/t
+    hash-type: number
+    transition: none
+    highlight-style: github
+    code-line-numbers: false
+    html-math-method: plain
+    menu:
+      side: left
+    footer: "ENGG 140 final practice · click or → to reveal the answer · S = speaker notes · O = overview"
+---
+
+## How to use this deck {.howto}
+
+- ✏️ Each slide is **one exercise**. Try it on paper (or in your editor) **before** revealing.
+- 👉 Press **→** or click: the **answer** card appears on the right.
+- 🗣️ **S** = full explanation (speaker notes) · **O** = overview · **F** = full screen · **M** = menu.
+- 🏷️ [Predict the output]{.tag .k-predict} [Write the program]{.tag .k-write} [Find and fix the bug]{.tag .k-bug} [Trace it]{.tag .k-trace} [Count the steps]{.tag .k-count} [Think and answer]{.tag .k-concept}
+
+## [8.1]{.num} [Array indexes start at 0]{.ttl} {.ex}
+
+[Predict the output]{.tag .k-predict} [Easy]{.tag .lvl .lvl-Easy}
+
+:::: {.columns}
+::: {.column width="52%"}
+What does this print?
+
+<span class="hint">(inside `main`)</span>
+
+```{.cpp .code-q}
+int a[5] = {4, 8, 15, 16, 23};
+cout << a[0] << " " << a[4] << endl;
+a[2] = a[1] + a[3];
+cout << a[2] << endl;
+int b[4] = {7};
+cout << b[0] << " " << b[3] << endl;
+```
+:::
+::: {.column .fragment .answer width="48%"}
+**Output**
+
+```text
+4 23
+24
+7 0
+```
+
+An array of 5 has indexes 0 to 4, so `a[4]` is the last one. With `{7}` only `b[0]` is given; the other elements are set to 0.
+:::
+::::
+
+::: {.notes}
+**Predict the output**: An array of 5 has indexes 0 to 4, so `a[4]` is the last one. With `{7}` only `b[0]` is given; the other elements are set to 0.
+:::
+
+## [8.2]{.num} [push_back and size]{.ttl} {.ex}
+
+[Predict the output]{.tag .k-predict} [Easy]{.tag .lvl .lvl-Easy}
+
+:::: {.columns}
+::: {.column width="52%"}
+What does this print?
+
+<span class="hint">(inside `main`)</span>
+
+```{.cpp .code-q}
+vector<int> v;
+cout << v.size() << endl;
+v.push_back(3);
+v.push_back(9);
+v.push_back(1);
+cout << v.size() << " " << v[1] << endl;
+v.pop_back();
+cout << v.size() << " " << v[v.size() - 1] << endl;
+```
+:::
+::: {.column .fragment .answer width="48%"}
+**Output**
+
+```text
+0
+3 9
+2 9
+```
+
+A vector starts empty and `push_back` adds at the end, so v is {3, 9, 1}. `pop_back` removes the last element; the last index is always `size() - 1`.
+:::
+::::
+
+::: {.notes}
+**Predict the output**: A vector starts empty and `push_back` adds at the end, so v is {3, 9, 1}. `pop_back` removes the last element; the last index is always `size() - 1`.
+:::
+
+## [8.3]{.num} [Range-for: copy or reference?]{.ttl} {.ex}
+
+[Predict the output]{.tag .k-predict} [Medium]{.tag .lvl .lvl-Medium}
+
+:::: {.columns}
+::: {.column width="52%"}
+What does this print?
+
+<span class="hint">(inside `main`)</span>
+
+```{.cpp .code-q}
+vector<int> v = {1, 2, 3};
+for (int x : v)
+    x = x * 10;
+for (int x : v)
+    cout << x << " ";
+cout << endl;
+for (int& x : v)
+    x = x * 10;
+for (int x : v)
+    cout << x << " ";
+cout << endl;
+```
+:::
+::: {.column .fragment .answer width="48%"}
+**Output**
+
+```text
+1 2 3·
+10 20 30·
+```
+
+<small>· marks a trailing space.</small>
+
+`int x` is a **copy** of each element, so changing it leaves v unchanged. `int& x` is a reference to the element itself, so the vector really changes.
+:::
+::::
+
+::: {.notes}
+**Predict the output**: `int x` is a **copy** of each element, so changing it leaves v unchanged. `int& x` is a reference to the element itself, so the vector really changes.
+:::
+
+## [8.4]{.num} [Shift left by one]{.ttl} {.ex}
+
+[Predict the output]{.tag .k-predict} [Medium]{.tag .lvl .lvl-Medium}
+
+:::: {.columns}
+::: {.column width="52%"}
+What does this print?
+
+<span class="hint">(inside `main`)</span>
+
+```{.cpp .code-q}
+int a[5] = {1, 2, 3, 4, 5};
+int first = a[0];
+for (int i = 0; i < 4; i++)
+    a[i] = a[i + 1];
+a[4] = first;
+for (int i = 0; i < 5; i++)
+    cout << a[i] << " ";
+cout << endl;
+```
+:::
+::: {.column .fragment .answer width="48%"}
+**Output**
+
+```text
+2 3 4 5 1·
+```
+
+<small>· marks a trailing space.</small>
+
+Each element takes the value of its right neighbour, and the saved first value goes to the end: a left rotation. The loop stops at `i < 4` so that `a[i + 1]` never goes past index 4.
+:::
+::::
+
+::: {.notes}
+**Predict the output**: Each element takes the value of its right neighbour, and the saved first value goes to the end: a left rotation. The loop stops at `i < 4` so that `a[i + 1]` never goes past index 4.
+:::
+
+## [8.5]{.num} [Counting with a frequency array]{.ttl} {.ex}
+
+[Predict the output]{.tag .k-predict} [Hard]{.tag .lvl .lvl-Hard}
+
+:::: {.columns}
+::: {.column width="52%"}
+Each mark is 0 to 3. What does this print?
+
+<span class="hint">(inside `main`)</span>
+
+```{.cpp .code-q}
+int marks[8] = {3, 1, 3, 0, 2, 3, 1, 3};
+int freq[4] = {0};
+for (int i = 0; i < 8; i++)
+    freq[marks[i]]++;
+for (int k = 0; k < 4; k++)
+    cout << k << ":" << freq[k] << " ";
+cout << endl;
+```
+:::
+::: {.column .fragment .answer width="48%"}
+**Output**
+
+```text
+0:1 1:2 2:1 3:4·
+```
+
+<small>· marks a trailing space.</small>
+
+Each mark is used as an **index** into `freq`, so `freq[k]` counts how many times k appears. There is one 0, two 1s, one 2 and four 3s.
+:::
+::::
+
+::: {.notes}
+**Predict the output**: Each mark is used as an **index** into `freq`, so `freq[k]` counts how many times k appears. There is one 0, two 1s, one 2 and four 3s.
+:::
+
+## [8.6]{.num} [Sum and average of 5 marks]{.ttl} {.ex}
+
+[Write the program]{.tag .k-write} [Easy]{.tag .lvl .lvl-Easy}
+
+:::: {.columns}
+::: {.column width="44%"}
+Read 5 whole-number marks into an array, then display their sum and their average (with decimals).
+
+**Sample runs** <span class="hint">(bold = typed by the user)</span>
+
+```{=html}
+<pre class="run">Enter 5 marks: <strong>12</strong> <strong>15</strong> <strong>9</strong> <strong>18</strong> <strong>14</strong>
+Sum: 68
+Average: 13.6</pre>
+```
+
+```{=html}
+<pre class="run">Enter 5 marks: <strong>10</strong> <strong>10</strong> <strong>10</strong> <strong>10</strong> <strong>11</strong>
+Sum: 51
+Average: 10.2</pre>
+```
+:::
+::: {.column .fragment .answer width="56%"}
+**A solution**
+
+```{.cpp .code-a}
+#include <iostream>
+using namespace std;
+
+int main()
+{
+    const int N = 5;
+    int marks[N];
+    cout << "Enter 5 marks: ";
+    for (int i = 0; i < N; i++)  // indexes 0 to 4
+        cin >> marks[i];
+    int sum = 0;
+    for (int i = 0; i < N; i++)
+        sum += marks[i];
+    double avg = (double)sum / N;  // decimal division
+    cout << "Sum: " << sum << endl;
+    cout << "Average: " << avg << endl;
+    return 0;
+}
+```
+:::
+::::
+
+::: {.notes}
+**Write the program**: Compare structure, names and comments, not only the output.
+:::
+
+## [8.7]{.num} [Smallest value and its position]{.ttl} {.ex}
+
+[Write the program]{.tag .k-write} [Medium]{.tag .lvl .lvl-Medium}
+
+:::: {.columns}
+::: {.column width="44%"}
+Read 6 whole numbers into an array. Display the smallest one and its index (the first one if it appears twice).
+
+**Sample runs** <span class="hint">(bold = typed by the user)</span>
+
+```{=html}
+<pre class="run">Enter 6 numbers: <strong>7</strong> <strong>3</strong> <strong>9</strong> <strong>-2</strong> <strong>5</strong> <strong>-2</strong>
+Smallest: -2 at index 3</pre>
+```
+
+```{=html}
+<pre class="run">Enter 6 numbers: <strong>4</strong> <strong>8</strong> <strong>6</strong> <strong>5</strong> <strong>9</strong> <strong>7</strong>
+Smallest: 4 at index 0</pre>
+```
+:::
+::: {.column .fragment .answer width="56%"}
+**A solution**
+
+```{.cpp .code-a}
+#include <iostream>
+using namespace std;
+
+int main()
+{
+    const int N = 6;
+    int a[N];
+    cout << "Enter 6 numbers: ";
+    for (int i = 0; i < N; i++)
+        cin >> a[i];
+    int pos = 0;  // start with the first one
+    for (int i = 1; i < N; i++)
+        if (a[i] < a[pos])  // < keeps the first
+            pos = i;
+    cout << "Smallest: " << a[pos];
+    cout << " at index " << pos << endl;
+    return 0;
+}
+```
+:::
+::::
+
+::: {.notes}
+**Write the program**: Compare structure, names and comments, not only the output.
+:::
+
+## [8.8]{.num} [Price lookup with parallel arrays]{.ttl} {.ex}
+
+[Write the program]{.tag .k-write} [Medium]{.tag .lvl .lvl-Medium}
+
+:::: {.columns}
+::: {.column width="44%"}
+Two parallel arrays hold 4 items (pen, book, ruler, bag) and their prices (1.5, 12, 2.25, 30). Read an item name and display its price, or "Not found".
+
+**Sample runs** <span class="hint">(bold = typed by the user)</span>
+
+```{=html}
+<pre class="run">Item: <strong>ruler</strong>
+Price: 2.25</pre>
+```
+
+```{=html}
+<pre class="run">Item: <strong>glue</strong>
+Not found</pre>
+```
+:::
+::: {.column .fragment .answer width="56%"}
+**A solution**
+
+```{.cpp .code-a}
+#include <iostream>
+#include <string>
+using namespace std;
+
+int main()
+{
+    const int N = 4;
+    string items[N] = {"pen", "book", "ruler", "bag"};
+    // prices[i] is the price of items[i]
+    double prices[N] = {1.5, 12, 2.25, 30};
+    string name;
+    cout << "Item: ";
+    cin >> name;
+    int found = -1;  // -1 means not found yet
+    for (int i = 0; i < N; i++)
+        if (items[i] == name)
+            found = i;
+    if (found == -1)
+        cout << "Not found" << endl;
+    else
+        cout << "Price: " << prices[found] << endl;
+    return 0;
+}
+```
+:::
+::::
+
+::: {.notes}
+**Write the program**: Compare structure, names and comments, not only the output.
+:::
+
+## [8.9]{.num} [Above the average (vector)]{.ttl} {.ex}
+
+[Write the program]{.tag .k-write} [Hard]{.tag .lvl .lvl-Hard}
+
+:::: {.columns}
+::: {.column width="44%"}
+Read positive numbers until 0 into a vector with `push_back`. Display how many there are, their average, and how many are above the average.
+
+**Sample runs** <span class="hint">(bold = typed by the user)</span>
+
+```{=html}
+<pre class="run">Numbers (0 to stop): <strong>4</strong> <strong>8</strong> <strong>6</strong> <strong>2</strong> <strong>10</strong> <strong>0</strong>
+5 numbers, average 6
+2 above the average</pre>
+```
+
+```{=html}
+<pre class="run">Numbers (0 to stop): <strong>5</strong> <strong>5</strong> <strong>0</strong>
+2 numbers, average 5
+0 above the average</pre>
+```
+:::
+::: {.column .fragment .answer width="56%"}
+**A solution**
+
+```{.cpp .code-a}
+#include <iostream>
+#include <vector>
+using namespace std;
+
+int main()
+{
+    vector<double> v;
+    double x;
+    cout << "Numbers (0 to stop): ";
+    cin >> x;
+    while (x != 0)
+    {
+        v.push_back(x);  // grows by one each time
+        cin >> x;
+    }
+    double sum = 0;
+    for (double y : v)
+        sum += y;
+    double avg = sum / v.size();
+    int above = 0;
+    for (double y : v)  // second pass over the data
+        if (y > avg)
+            above++;
+    cout << v.size() << " numbers, average " << avg << endl;
+    cout << above << " above the average" << endl;
+    return 0;
+}
+```
+:::
+::::
+
+::: {.notes}
+**Write the program**: The data must be stored: the average is only known after reading everything, so a second loop is needed to compare each number with it.
+:::
+
+## [8.10]{.num} [One step past the end]{.ttl} {.ex}
+
+[Find and fix the bug]{.tag .k-bug} [Easy]{.tag .lvl .lvl-Easy}
+
+:::: {.columns}
+::: {.column width="52%"}
+This should print the sum of the 5 values (50), but its result is unpredictable. What is wrong? Fix it.
+
+<span class="hint">(inside `main`)</span>
+
+```{.cpp .code-q}
+int a[5] = {10, 20, 5, 7, 8};
+int sum = 0;
+for (int i = 0; i <= 5; i++)
+    sum += a[i];
+cout << sum << endl;
+```
+:::
+::: {.column .fragment .answer width="48%"}
+**Fixed**
+
+```{.cpp .code-a}
+int a[5] = {10, 20, 5, 7, 8};
+int sum = 0;
+for (int i = 0; i < 5; i++)  // last index is 4
+    sum += a[i];
+cout << sum << endl;
+```
+
+Valid indexes are 0 to 4; `i <= 5` also reads `a[5]`, which is outside the array (undefined behaviour). C++ does not check bounds, so the loop must use `i < 5`.
+:::
+::::
+
+::: {.notes}
+**Find and fix the bug**: Valid indexes are 0 to 4; `i <= 5` also reads `a[5]`, which is outside the array (undefined behaviour). C++ does not check bounds, so the loop must use `i < 5`.
+:::
+
+## [8.11]{.num} [The maximum starts at 0]{.ttl} {.ex}
+
+[Find and fix the bug]{.tag .k-bug} [Medium]{.tag .lvl .lvl-Medium}
+
+:::: {.columns}
+::: {.column width="52%"}
+This should print the warmest temperature, -2. What is wrong? Fix it.
+
+<span class="hint">(inside `main`)</span>
+
+```{.cpp .code-q}
+int t[5] = {-8, -3, -12, -2, -5};
+int best = 0;
+for (int i = 0; i < 5; i++)
+    if (t[i] > best)
+        best = t[i];
+cout << best << endl;
+```
+:::
+::: {.column .fragment .answer width="48%"}
+**Fixed**
+
+```{.cpp .code-a}
+int t[5] = {-8, -3, -12, -2, -5};
+int best = t[0];  // start with a real value
+for (int i = 1; i < 5; i++)
+    if (t[i] > best)
+        best = t[i];
+cout << best << endl;
+```
+
+0 is larger than every value, so no element ever replaces it and 0 is printed, though it is not in the array. Start the maximum (or minimum) with the first element.
+:::
+::::
+
+::: {.notes}
+**Find and fix the bug**: 0 is larger than every value, so no element ever replaces it and 0 is printed, though it is not in the array. Start the maximum (or minimum) with the first element.
+:::
+
+## [8.12]{.num} [Trace counting matches]{.ttl} {.ex}
+
+[Trace it]{.tag .k-trace} [Easy]{.tag .lvl .lvl-Easy}
+
+:::: {.columns}
+::: {.column width="44%"}
+Trace `i`, `v[i]`, the test and `count` for each pass. What is printed?
+
+<span class="hint">(inside `main`)</span>
+
+```{.cpp .code-q}
+vector<int> v = {5, 12, 7, 20, 9};
+int count = 0;
+for (int i = 0; i < (int)v.size(); i++)
+    if (v[i] >= 9)
+        count++;
+cout << count << endl;
+```
+:::
+::: {.column .fragment .answer width="56%"}
+**Trace**
+
+| i | v[i] | v[i] >= 9? | count |
+|---|---|---|---|
+| 0 | 5 | false | 0 |
+| 1 | 12 | true | 1 |
+| 2 | 7 | false | 1 |
+| 3 | 20 | true | 2 |
+| 4 | 9 | true | 3 |
+
+Output: **3**
+
+`count` goes up only when the test is true: for 12, 20 and 9. `(int)v.size()` avoids comparing an int with an unsigned size.
+:::
+::::
+
+::: {.notes}
+**Trace it**: `count` goes up only when the test is true: for 12, 20 and 9. `(int)v.size()` avoids comparing an int with an unsigned size.
+:::
+
+## [8.13]{.num} [Trace a reverse in place]{.ttl} {.ex}
+
+[Trace it]{.tag .k-trace} [Medium]{.tag .lvl .lvl-Medium}
+
+:::: {.columns}
+::: {.column width="44%"}
+Trace `i`, `j` and the array before each test of `i < j`. What is printed?
+
+<span class="hint">(inside `main`)</span>
+
+```{.cpp .code-q}
+int a[6] = {1, 2, 3, 4, 5, 6};
+int i = 0, j = 5;
+while (i < j)
+{
+    int temp = a[i];
+    a[i] = a[j];
+    a[j] = temp;
+    i++;
+    j--;
+}
+for (int k = 0; k < 6; k++)
+    cout << a[k];
+```
+:::
+::: {.column .fragment .answer width="56%"}
+**Trace**
+
+| i | j | a | i < j? |
+|---|---|---|---|
+| 0 | 5 | 1 2 3 4 5 6 | true: swap |
+| 1 | 4 | 6 2 3 4 5 1 | true: swap |
+| 2 | 3 | 6 5 3 4 2 1 | true: swap |
+| 3 | 2 | 6 5 4 3 2 1 | false: stop |
+
+Output: **654321**
+
+Each pass swaps the two ends and moves both indexes towards the middle. It stops when they cross, after 6 / 2 = 3 swaps.
+:::
+::::
+
+::: {.notes}
+**Trace it**: Each pass swaps the two ends and moves both indexes towards the middle. It stops when they cross, after 6 / 2 = 3 swaps.
+:::
+
+## [8.14]{.num} [How many pair comparisons?]{.ttl} {.ex}
+
+[Count the steps]{.tag .k-count} [Medium]{.tag .lvl .lvl-Medium}
+
+:::: {.columns}
+::: {.column width="52%"}
+This compares every pair of elements in an array of 6. How many times does the comparison run?
+
+<span class="hint">(inside `main`)</span>
+
+```{.cpp .code-q}
+const int N = 6;
+for (int i = 0; i < N; i++)
+    for (int j = i + 1; j < N; j++)
+    {
+        // compare a[i] with a[j]
+    }
+```
+:::
+::: {.column .fragment .answer width="48%"}
+**15 times**
+
+For i = 0, 1, 2, 3, 4, 5 the inner loop runs 5, 4, 3, 2, 1, 0 times: 15 in total, which is N(N - 1)/2 = 6 x 5 / 2.
+:::
+::::
+
+::: {.notes}
+**Count the steps**: For i = 0, 1, 2, 3, 4, 5 the inner loop runs 5, 4, 3, 2, 1, 0 times: 15 in total, which is N(N - 1)/2 = 6 x 5 / 2.
+:::

@@ -1,6 +1,6 @@
 ---
 title: "Template deck"
-subtitle: "Every reveal.js feature used in the midterm decks: copy what you need"
+subtitle: "Every reveal.js feature used in the practice decks: copy what you need"
 format:
   revealjs:
     theme: [simple, assets/slides.scss]

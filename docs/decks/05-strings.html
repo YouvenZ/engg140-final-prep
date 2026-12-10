@@ -6,20 +6,26 @@
 <script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
 <link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
 <link href="../site_libs/quarto-html/light-border.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-de84f8d6bb715db06a919283c2d1e787.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
-  <meta name="generator" content="quarto-1.6.42">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-bb62276ab45c84d9efd712f51ff97b5a.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
+  <meta name="generator" content="quarto-1.10.18">
 
-  <title>ENGG 140 Midterm Practice – Strings and characters</title>
+  <title>ENGG 140 Final Practice – Strings and characters</title>
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, minimal-ui">
   <link rel="stylesheet" href="../site_libs/revealjs/dist/reset.css">
   <link rel="stylesheet" href="../site_libs/revealjs/dist/reveal.css">
   <style>
-    code{white-space: pre-wrap;}
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
     span.smallcaps{font-variant: small-caps;}
-    div.columns{display: flex; gap: min(4vw, 1.5em);}
-    div.column{flex: auto; overflow-x: auto;}
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
     div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
     ul.task-list{list-style: none;}
     ul.task-list li input[type="checkbox"] {
@@ -29,8 +35,9 @@
     }
     .display.math{display: block; text-align: center; margin: 0.5rem auto;}
     /* CSS for syntax highlighting */
+    html { -webkit-text-size-adjust: 100%; }
     pre > code.sourceCode { white-space: pre; position: relative; }
-    pre > code.sourceCode > span { line-height: 1.25; }
+    pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
     pre > code.sourceCode > span:empty { height: 1.2em; }
     .sourceCode { overflow: visible; }
     code.sourceCode > span { color: inherit; text-decoration: inherit; }
@@ -41,7 +48,7 @@
     }
     @media print {
     pre > code.sourceCode { white-space: pre-wrap; }
-    pre > code.sourceCode > span { display: inline-block; text-indent: -5em; padding-left: 5em; }
+    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
     }
     pre.numberSource code
       { counter-reset: source-line 0; }
@@ -94,7 +101,7 @@
     code span.vs { color: #032f62; } /* VerbatimString */
     code span.wa { color: #ff5555; } /* Warning */
   </style>
-  <link rel="stylesheet" href="../site_libs/revealjs/dist/theme/quarto-0910f3e9fb9fa1025ed5295c77db652a.css">
+  <link rel="stylesheet" href="../site_libs/revealjs/dist/theme/quarto-8839fe953ea5a7635685854d73b97175.css">
   <link href="../site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
   <link href="../site_libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
   <link href="../site_libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
@@ -191,9 +198,9 @@
   <div class="reveal">
     <div class="slides">
 
-<section class="quarto-title-block center">
+<section data-background-gradient="linear-gradient(135deg, #0b1530 0%, #14213d 45%, #1d4ed8 100%)" class="quarto-title-block center">
   <h1 class="title">Strings and characters</h1>
-  <p class="subtitle">ENGG 140 · Midterm practice · deck 5 · 8 exercises</p>
+  <p class="subtitle">Deck 5 · 10 exercises · answers on click</p>
 
 <div class="quarto-title-authors">
 </div>
@@ -202,24 +209,24 @@
 <section class="slide level2 howto">
 <h2>How to use this deck</h2>
 <ul>
-<li>Each slide is <strong>one exercise</strong>. Try it on paper (or in your editor) first.</li>
-<li>Press <strong>→</strong> or click: the <strong>answer</strong> appears on the right.</li>
-<li>Press <strong>S</strong> for the full explanation (speaker notes), <strong>O</strong> for an overview of all slides, <strong>F</strong> for full screen.</li>
-<li>Exercise types: Predict the output · Write the program · Find and fix the bug · Trace it · Count the steps · Think and answer.</li>
+<li>✏️ Each slide is <strong>one exercise</strong>. Try it on paper (or in your editor) <strong>before</strong> revealing.</li>
+<li>👉 Press <strong>→</strong> or click: the <strong>answer</strong> card appears on the right.</li>
+<li>🗣️ <strong>S</strong> = full explanation (speaker notes) · <strong>O</strong> = overview · <strong>F</strong> = full screen · <strong>M</strong> = menu.</li>
+<li>🏷️ <span class="tag k-predict">Predict the output</span> <span class="tag k-write">Write the program</span> <span class="tag k-bug">Find and fix the bug</span> <span class="tag k-trace">Trace it</span> <span class="tag k-count">Count the steps</span> <span class="tag k-concept">Think and answer</span></li>
 </ul>
 </section>
 <section class="slide level2 ex">
-<h2>5.1 · length, substr, [ ]</h2>
-<p><span class="tag k-predict">Predict the output</span> <span class="tag lvl">Easy</span></p>
+<h2><span class="num">5.1</span> <span class="ttl">length, substr, [ ]</span></h2>
+<p><span class="tag k-predict">Predict the output</span> <span class="tag lvl lvl-Easy">Easy</span></p>
 <div class="columns">
 <div class="column" style="width:52%;">
 <p>What does this print?</p>
 <p><span class="hint">(inside <code>main</code>)</span></p>
-<div class="sourceCode" id="cb1"><pre class="sourceCode cpp code-q code-with-copy"><code class="sourceCode cpp"><span id="cb1-1"><a aria-hidden="true" tabindex="-1"></a>string s <span class="op">=</span> <span class="st">"ENGINEERING"</span><span class="op">;</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode cpp code-q code-with-copy"><code class="sourceCode cpp"><span id="cb1-1"><a aria-hidden="true" tabindex="-1"></a>string s <span class="op">=</span> <span class="st">"ENGINEERING"</span><span class="op">;</span></span>
 <span id="cb1-2"><a aria-hidden="true" tabindex="-1"></a>cout <span class="op">&lt;&lt;</span> s<span class="op">.</span>length<span class="op">()</span> <span class="op">&lt;&lt;</span> endl<span class="op">;</span></span>
 <span id="cb1-3"><a aria-hidden="true" tabindex="-1"></a>cout <span class="op">&lt;&lt;</span> s<span class="op">[</span><span class="dv">0</span><span class="op">]</span> <span class="op">&lt;&lt;</span> s<span class="op">[</span><span class="dv">6</span><span class="op">]</span> <span class="op">&lt;&lt;</span> endl<span class="op">;</span></span>
 <span id="cb1-4"><a aria-hidden="true" tabindex="-1"></a>cout <span class="op">&lt;&lt;</span> s<span class="op">.</span>substr<span class="op">(</span><span class="dv">3</span><span class="op">,</span> <span class="dv">4</span><span class="op">)</span> <span class="op">&lt;&lt;</span> endl<span class="op">;</span></span>
-<span id="cb1-5"><a aria-hidden="true" tabindex="-1"></a>cout <span class="op">&lt;&lt;</span> s<span class="op">.</span>substr<span class="op">(</span><span class="dv">8</span><span class="op">)</span> <span class="op">&lt;&lt;</span> endl<span class="op">;</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb1-5"><a aria-hidden="true" tabindex="-1"></a>cout <span class="op">&lt;&lt;</span> s<span class="op">.</span>substr<span class="op">(</span><span class="dv">8</span><span class="op">)</span> <span class="op">&lt;&lt;</span> endl<span class="op">;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div><div class="column fragment answer" style="width:48%;">
 <p><strong>Output</strong></p>
 <pre class="text"><code>11
@@ -243,17 +250,17 @@ ING</code></pre>
       }</style></aside>
 </section>
 <section class="slide level2 ex">
-<h2>5.2 · Joining strings</h2>
-<p><span class="tag k-predict">Predict the output</span> <span class="tag lvl">Easy</span></p>
+<h2><span class="num">5.2</span> <span class="ttl">Joining strings</span></h2>
+<p><span class="tag k-predict">Predict the output</span> <span class="tag lvl lvl-Easy">Easy</span></p>
 <div class="columns">
 <div class="column" style="width:52%;">
 <p>What does this print?</p>
 <p><span class="hint">(inside <code>main</code>)</span></p>
-<div class="sourceCode" id="cb3"><pre class="sourceCode cpp code-q code-with-copy"><code class="sourceCode cpp"><span id="cb3-1"><a aria-hidden="true" tabindex="-1"></a>string first <span class="op">=</span> <span class="st">"Ada"</span><span class="op">,</span> last <span class="op">=</span> <span class="st">"Lovelace"</span><span class="op">;</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode cpp code-q code-with-copy"><code class="sourceCode cpp"><span id="cb3-1"><a aria-hidden="true" tabindex="-1"></a>string first <span class="op">=</span> <span class="st">"Ada"</span><span class="op">,</span> last <span class="op">=</span> <span class="st">"Lovelace"</span><span class="op">;</span></span>
 <span id="cb3-2"><a aria-hidden="true" tabindex="-1"></a>string full <span class="op">=</span> first <span class="op">+</span> <span class="st">" "</span> <span class="op">+</span> last<span class="op">;</span></span>
 <span id="cb3-3"><a aria-hidden="true" tabindex="-1"></a>cout <span class="op">&lt;&lt;</span> full <span class="op">&lt;&lt;</span> <span class="st">" "</span> <span class="op">&lt;&lt;</span> full<span class="op">.</span>length<span class="op">()</span> <span class="op">&lt;&lt;</span> endl<span class="op">;</span></span>
 <span id="cb3-4"><a aria-hidden="true" tabindex="-1"></a>string initials <span class="op">=</span> full<span class="op">.</span>substr<span class="op">(</span><span class="dv">0</span><span class="op">,</span> <span class="dv">1</span><span class="op">)</span> <span class="op">+</span> last<span class="op">.</span>substr<span class="op">(</span><span class="dv">0</span><span class="op">,</span> <span class="dv">1</span><span class="op">);</span></span>
-<span id="cb3-5"><a aria-hidden="true" tabindex="-1"></a>cout <span class="op">&lt;&lt;</span> initials <span class="op">&lt;&lt;</span> endl<span class="op">;</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb3-5"><a aria-hidden="true" tabindex="-1"></a>cout <span class="op">&lt;&lt;</span> initials <span class="op">&lt;&lt;</span> endl<span class="op">;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div><div class="column fragment answer" style="width:48%;">
 <p><strong>Output</strong></p>
 <pre class="text"><code>Ada Lovelace 12
@@ -275,17 +282,17 @@ AL</code></pre>
       }</style></aside>
 </section>
 <section class="slide level2 ex">
-<h2>5.3 · find</h2>
-<p><span class="tag k-predict">Predict the output</span> <span class="tag lvl">Medium</span></p>
+<h2><span class="num">5.3</span> <span class="ttl">find</span></h2>
+<p><span class="tag k-predict">Predict the output</span> <span class="tag lvl lvl-Medium">Medium</span></p>
 <div class="columns">
 <div class="column" style="width:52%;">
 <p>What does this print?</p>
 <p><span class="hint">(inside <code>main</code>)</span></p>
-<div class="sourceCode" id="cb5"><pre class="sourceCode cpp code-q code-with-copy"><code class="sourceCode cpp"><span id="cb5-1"><a aria-hidden="true" tabindex="-1"></a>string email <span class="op">=</span> <span class="st">"s2026@uni.ae"</span><span class="op">;</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode cpp code-q code-with-copy"><code class="sourceCode cpp"><span id="cb5-1"><a aria-hidden="true" tabindex="-1"></a>string email <span class="op">=</span> <span class="st">"s2026@uni.ae"</span><span class="op">;</span></span>
 <span id="cb5-2"><a aria-hidden="true" tabindex="-1"></a><span class="dt">int</span> at <span class="op">=</span> email<span class="op">.</span>find<span class="op">(</span><span class="ch">'@'</span><span class="op">);</span></span>
 <span id="cb5-3"><a aria-hidden="true" tabindex="-1"></a>cout <span class="op">&lt;&lt;</span> at <span class="op">&lt;&lt;</span> endl<span class="op">;</span></span>
 <span id="cb5-4"><a aria-hidden="true" tabindex="-1"></a>cout <span class="op">&lt;&lt;</span> email<span class="op">.</span>substr<span class="op">(</span><span class="dv">0</span><span class="op">,</span> at<span class="op">)</span> <span class="op">&lt;&lt;</span> endl<span class="op">;</span></span>
-<span id="cb5-5"><a aria-hidden="true" tabindex="-1"></a>cout <span class="op">&lt;&lt;</span> email<span class="op">.</span>substr<span class="op">(</span>at <span class="op">+</span> <span class="dv">1</span><span class="op">)</span> <span class="op">&lt;&lt;</span> endl<span class="op">;</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb5-5"><a aria-hidden="true" tabindex="-1"></a>cout <span class="op">&lt;&lt;</span> email<span class="op">.</span>substr<span class="op">(</span>at <span class="op">+</span> <span class="dv">1</span><span class="op">)</span> <span class="op">&lt;&lt;</span> endl<span class="op">;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div><div class="column fragment answer" style="width:48%;">
 <p><strong>Output</strong></p>
 <pre class="text"><code>5
@@ -308,8 +315,8 @@ uni.ae</code></pre>
       }</style></aside>
 </section>
 <section class="slide level2 ex">
-<h2>5.4 · Count the vowels</h2>
-<p><span class="tag k-write">Write the program</span> <span class="tag lvl">Medium</span></p>
+<h2><span class="num">5.4</span> <span class="ttl">Count the vowels</span></h2>
+<p><span class="tag k-write">Write the program</span> <span class="tag lvl lvl-Medium">Medium</span></p>
 <div class="columns">
 <div class="column" style="width:44%;">
 <p>Read one word (lower case) and display how many vowels (a, e, i, o, u) it has.</p>
@@ -320,7 +327,7 @@ Vowels: 3</pre>
 Vowels: 0</pre>
 </div><div class="column fragment answer" style="width:56%;">
 <p><strong>A solution</strong></p>
-<div class="sourceCode" id="cb7"><pre class="sourceCode cpp code-a code-with-copy"><code class="sourceCode cpp"><span id="cb7-1"><a aria-hidden="true" tabindex="-1"></a><span class="pp">#include </span><span class="im">&lt;iostream&gt;</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode cpp code-a code-with-copy"><code class="sourceCode cpp"><span id="cb7-1"><a aria-hidden="true" tabindex="-1"></a><span class="pp">#include </span><span class="im">&lt;iostream&gt;</span></span>
 <span id="cb7-2"><a aria-hidden="true" tabindex="-1"></a><span class="pp">#include </span><span class="im">&lt;string&gt;</span></span>
 <span id="cb7-3"><a aria-hidden="true" tabindex="-1"></a><span class="kw">using</span> <span class="kw">namespace</span> std<span class="op">;</span></span>
 <span id="cb7-4"><a aria-hidden="true" tabindex="-1"></a></span>
@@ -338,7 +345,7 @@ Vowels: 0</pre>
 <span id="cb7-16"><a aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
 <span id="cb7-17"><a aria-hidden="true" tabindex="-1"></a>    cout <span class="op">&lt;&lt;</span> <span class="st">"Vowels: "</span> <span class="op">&lt;&lt;</span> vowels <span class="op">&lt;&lt;</span> endl<span class="op">;</span></span>
 <span id="cb7-18"><a aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="dv">0</span><span class="op">;</span></span>
-<span id="cb7-19"><a aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb7-19"><a aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div></div>
 <aside class="notes">
 <p><strong>Write the program</strong>: Compare structure, names and comments, not only the output.</p>
@@ -355,8 +362,8 @@ Vowels: 0</pre>
       }</style></aside>
 </section>
 <section class="slide level2 ex">
-<h2>5.5 · Reverse a word</h2>
-<p><span class="tag k-write">Write the program</span> <span class="tag lvl">Medium</span></p>
+<h2><span class="num">5.5</span> <span class="ttl">Reverse a word</span></h2>
+<p><span class="tag k-write">Write the program</span> <span class="tag lvl lvl-Medium">Medium</span></p>
 <div class="columns">
 <div class="column" style="width:44%;">
 <p>Read a word and display it backwards.</p>
@@ -365,7 +372,7 @@ Vowels: 0</pre>
 Reversed: desserts</pre>
 </div><div class="column fragment answer" style="width:56%;">
 <p><strong>A solution</strong></p>
-<div class="sourceCode" id="cb8"><pre class="sourceCode cpp code-a code-with-copy"><code class="sourceCode cpp"><span id="cb8-1"><a aria-hidden="true" tabindex="-1"></a><span class="pp">#include </span><span class="im">&lt;iostream&gt;</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode cpp code-a code-with-copy"><code class="sourceCode cpp"><span id="cb8-1"><a aria-hidden="true" tabindex="-1"></a><span class="pp">#include </span><span class="im">&lt;iostream&gt;</span></span>
 <span id="cb8-2"><a aria-hidden="true" tabindex="-1"></a><span class="pp">#include </span><span class="im">&lt;string&gt;</span></span>
 <span id="cb8-3"><a aria-hidden="true" tabindex="-1"></a><span class="kw">using</span> <span class="kw">namespace</span> std<span class="op">;</span></span>
 <span id="cb8-4"><a aria-hidden="true" tabindex="-1"></a></span>
@@ -378,7 +385,7 @@ Reversed: desserts</pre>
 <span id="cb8-11"><a aria-hidden="true" tabindex="-1"></a>        r <span class="op">+=</span> w<span class="op">[</span>i<span class="op">];</span>                           <span class="co">// add characters from the end</span></span>
 <span id="cb8-12"><a aria-hidden="true" tabindex="-1"></a>    cout <span class="op">&lt;&lt;</span> <span class="st">"Reversed: "</span> <span class="op">&lt;&lt;</span> r <span class="op">&lt;&lt;</span> endl<span class="op">;</span></span>
 <span id="cb8-13"><a aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="dv">0</span><span class="op">;</span></span>
-<span id="cb8-14"><a aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb8-14"><a aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div></div>
 <aside class="notes">
 <p><strong>Write the program</strong>: Compare structure, names and comments, not only the output.</p>
@@ -395,8 +402,8 @@ Reversed: desserts</pre>
       }</style></aside>
 </section>
 <section class="slide level2 ex">
-<h2>5.6 · Palindrome</h2>
-<p><span class="tag k-write">Write the program</span> <span class="tag lvl">Hard</span></p>
+<h2><span class="num">5.6</span> <span class="ttl">Palindrome</span></h2>
+<p><span class="tag k-write">Write the program</span> <span class="tag lvl lvl-Hard">Hard</span></p>
 <div class="columns">
 <div class="column" style="width:44%;">
 <p>Read a word and display “palindrome” if it reads the same both ways, otherwise “not a palindrome”. Use two positions moving inwards.</p>
@@ -407,7 +414,7 @@ palindrome</pre>
 not a palindrome</pre>
 </div><div class="column fragment answer" style="width:56%;">
 <p><strong>A solution</strong></p>
-<div class="sourceCode" id="cb9"><pre class="sourceCode cpp code-a code-with-copy"><code class="sourceCode cpp"><span id="cb9-1"><a aria-hidden="true" tabindex="-1"></a><span class="pp">#include </span><span class="im">&lt;iostream&gt;</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode cpp code-a code-with-copy"><code class="sourceCode cpp"><span id="cb9-1"><a aria-hidden="true" tabindex="-1"></a><span class="pp">#include </span><span class="im">&lt;iostream&gt;</span></span>
 <span id="cb9-2"><a aria-hidden="true" tabindex="-1"></a><span class="pp">#include </span><span class="im">&lt;string&gt;</span></span>
 <span id="cb9-3"><a aria-hidden="true" tabindex="-1"></a><span class="kw">using</span> <span class="kw">namespace</span> std<span class="op">;</span></span>
 <span id="cb9-4"><a aria-hidden="true" tabindex="-1"></a></span>
@@ -426,7 +433,7 @@ not a palindrome</pre>
 <span id="cb9-17"><a aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
 <span id="cb9-18"><a aria-hidden="true" tabindex="-1"></a>    cout <span class="op">&lt;&lt;</span> <span class="op">(</span>same <span class="op">?</span> <span class="st">"palindrome"</span> <span class="op">:</span> <span class="st">"not a palindrome"</span><span class="op">)</span> <span class="op">&lt;&lt;</span> endl<span class="op">;</span></span>
 <span id="cb9-19"><a aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="dv">0</span><span class="op">;</span></span>
-<span id="cb9-20"><a aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb9-20"><a aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div></div>
 <aside class="notes">
 <p><strong>Write the program</strong>: Compare structure, names and comments, not only the output.</p>
@@ -443,17 +450,17 @@ not a palindrome</pre>
       }</style></aside>
 </section>
 <section class="slide level2 ex">
-<h2>5.7 · Looping over characters</h2>
-<p><span class="tag k-predict">Predict the output</span> <span class="tag lvl">Medium</span></p>
+<h2><span class="num">5.7</span> <span class="ttl">Looping over characters</span></h2>
+<p><span class="tag k-predict">Predict the output</span> <span class="tag lvl lvl-Medium">Medium</span></p>
 <div class="columns">
 <div class="column" style="width:52%;">
 <p>What does this print?</p>
 <p><span class="hint">(inside <code>main</code>)</span></p>
-<div class="sourceCode" id="cb10"><pre class="sourceCode cpp code-q code-with-copy"><code class="sourceCode cpp"><span id="cb10-1"><a aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> <span class="op">(</span><span class="dt">char</span> c <span class="op">=</span> <span class="ch">'a'</span><span class="op">;</span> c <span class="op">&lt;=</span> <span class="ch">'e'</span><span class="op">;</span> c<span class="op">++)</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode cpp code-q code-with-copy"><code class="sourceCode cpp"><span id="cb10-1"><a aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> <span class="op">(</span><span class="dt">char</span> c <span class="op">=</span> <span class="ch">'a'</span><span class="op">;</span> c <span class="op">&lt;=</span> <span class="ch">'e'</span><span class="op">;</span> c<span class="op">++)</span></span>
 <span id="cb10-2"><a aria-hidden="true" tabindex="-1"></a>    cout <span class="op">&lt;&lt;</span> c<span class="op">;</span></span>
 <span id="cb10-3"><a aria-hidden="true" tabindex="-1"></a>cout <span class="op">&lt;&lt;</span> endl<span class="op">;</span></span>
 <span id="cb10-4"><a aria-hidden="true" tabindex="-1"></a>string code <span class="op">=</span> <span class="st">"B7"</span><span class="op">;</span></span>
-<span id="cb10-5"><a aria-hidden="true" tabindex="-1"></a>cout <span class="op">&lt;&lt;</span> <span class="op">(</span><span class="dt">char</span><span class="op">)(</span>code<span class="op">[</span><span class="dv">0</span><span class="op">]</span> <span class="op">+</span> <span class="dv">1</span><span class="op">)</span> <span class="op">&lt;&lt;</span> code<span class="op">[</span><span class="dv">1</span><span class="op">]</span> <span class="op">-</span> <span class="ch">'0'</span> <span class="op">+</span> <span class="dv">1</span> <span class="op">&lt;&lt;</span> endl<span class="op">;</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb10-5"><a aria-hidden="true" tabindex="-1"></a>cout <span class="op">&lt;&lt;</span> <span class="op">(</span><span class="dt">char</span><span class="op">)(</span>code<span class="op">[</span><span class="dv">0</span><span class="op">]</span> <span class="op">+</span> <span class="dv">1</span><span class="op">)</span> <span class="op">&lt;&lt;</span> code<span class="op">[</span><span class="dv">1</span><span class="op">]</span> <span class="op">-</span> <span class="ch">'0'</span> <span class="op">+</span> <span class="dv">1</span> <span class="op">&lt;&lt;</span> endl<span class="op">;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div><div class="column fragment answer" style="width:48%;">
 <p><strong>Output</strong></p>
 <pre class="text"><code>abcde
@@ -475,8 +482,8 @@ C8</code></pre>
       }</style></aside>
 </section>
 <section class="slide level2 ex">
-<h2>5.8 · Capitalise the first letter</h2>
-<p><span class="tag k-write">Write the program</span> <span class="tag lvl">Easy</span></p>
+<h2><span class="num">5.8</span> <span class="ttl">Capitalise the first letter</span></h2>
+<p><span class="tag k-write">Write the program</span> <span class="tag lvl lvl-Easy">Easy</span></p>
 <div class="columns">
 <div class="column" style="width:44%;">
 <p>Read a word in lower case and display it with a capital first letter. Use <code>toupper</code> from <code>&lt;cctype&gt;</code>.</p>
@@ -485,7 +492,7 @@ C8</code></pre>
 Dubai</pre>
 </div><div class="column fragment answer" style="width:56%;">
 <p><strong>A solution</strong></p>
-<div class="sourceCode" id="cb12"><pre class="sourceCode cpp code-a code-with-copy"><code class="sourceCode cpp"><span id="cb12-1"><a aria-hidden="true" tabindex="-1"></a><span class="pp">#include </span><span class="im">&lt;iostream&gt;</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode cpp code-a code-with-copy"><code class="sourceCode cpp"><span id="cb12-1"><a aria-hidden="true" tabindex="-1"></a><span class="pp">#include </span><span class="im">&lt;iostream&gt;</span></span>
 <span id="cb12-2"><a aria-hidden="true" tabindex="-1"></a><span class="pp">#include </span><span class="im">&lt;string&gt;</span></span>
 <span id="cb12-3"><a aria-hidden="true" tabindex="-1"></a><span class="pp">#include </span><span class="im">&lt;cctype&gt;</span></span>
 <span id="cb12-4"><a aria-hidden="true" tabindex="-1"></a><span class="kw">using</span> <span class="kw">namespace</span> std<span class="op">;</span></span>
@@ -498,7 +505,92 @@ Dubai</pre>
 <span id="cb12-11"><a aria-hidden="true" tabindex="-1"></a>    w<span class="op">[</span><span class="dv">0</span><span class="op">]</span> <span class="op">=</span> toupper<span class="op">(</span>w<span class="op">[</span><span class="dv">0</span><span class="op">]);</span>                    <span class="co">// change only position 0</span></span>
 <span id="cb12-12"><a aria-hidden="true" tabindex="-1"></a>    cout <span class="op">&lt;&lt;</span> w <span class="op">&lt;&lt;</span> endl<span class="op">;</span></span>
 <span id="cb12-13"><a aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="dv">0</span><span class="op">;</span></span>
-<span id="cb12-14"><a aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb12-14"><a aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div></div>
+<aside class="notes">
+<p><strong>Write the program</strong>: Compare structure, names and comments, not only the output.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section class="slide level2 ex">
+<h2><span class="num">5.9</span> <span class="ttl">replace, insert, erase</span></h2>
+<p><span class="tag k-predict">Predict the output</span> <span class="tag lvl lvl-Medium">Medium</span></p>
+<div class="columns">
+<div class="column" style="width:52%;">
+<p>What does this print? (positions start at 0)</p>
+<p><span class="hint">(inside <code>main</code>)</span></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode cpp code-q code-with-copy"><code class="sourceCode cpp"><span id="cb13-1"><a aria-hidden="true" tabindex="-1"></a>string s <span class="op">=</span> <span class="st">"C++ is hard"</span><span class="op">;</span></span>
+<span id="cb13-2"><a aria-hidden="true" tabindex="-1"></a>s<span class="op">.</span>replace<span class="op">(</span><span class="dv">7</span><span class="op">,</span> <span class="dv">4</span><span class="op">,</span> <span class="st">"fun"</span><span class="op">);</span></span>
+<span id="cb13-3"><a aria-hidden="true" tabindex="-1"></a>cout <span class="op">&lt;&lt;</span> s <span class="op">&lt;&lt;</span> endl<span class="op">;</span></span>
+<span id="cb13-4"><a aria-hidden="true" tabindex="-1"></a>s<span class="op">.</span>insert<span class="op">(</span><span class="dv">7</span><span class="op">,</span> <span class="st">"so "</span><span class="op">);</span></span>
+<span id="cb13-5"><a aria-hidden="true" tabindex="-1"></a>cout <span class="op">&lt;&lt;</span> s <span class="op">&lt;&lt;</span> endl<span class="op">;</span></span>
+<span id="cb13-6"><a aria-hidden="true" tabindex="-1"></a>s<span class="op">.</span>erase<span class="op">(</span><span class="dv">0</span><span class="op">,</span> <span class="dv">4</span><span class="op">);</span></span>
+<span id="cb13-7"><a aria-hidden="true" tabindex="-1"></a>cout <span class="op">&lt;&lt;</span> s <span class="op">&lt;&lt;</span> <span class="st">" "</span> <span class="op">&lt;&lt;</span> s<span class="op">.</span>length<span class="op">()</span> <span class="op">&lt;&lt;</span> endl<span class="op">;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div><div class="column fragment answer" style="width:48%;">
+<p><strong>Output</strong></p>
+<pre class="text"><code>C++ is fun
+C++ is so fun
+is so fun 9</code></pre>
+<p><code>replace(pos, n, t)</code> swaps n characters from pos for t; <code>insert(pos, t)</code> puts t before position pos; <code>erase(pos, n)</code> removes n characters. Here “C++” is removed, leaving 9 characters.</p>
+</div></div>
+<aside class="notes">
+<p><strong>Predict the output</strong>: <code>replace(pos, n, t)</code> swaps n characters from pos for t; <code>insert(pos, t)</code> puts t before position pos; <code>erase(pos, n)</code> removes n characters. Here “C++” is removed, leaving 9 characters.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section class="slide level2 ex">
+<h2><span class="num">5.10</span> <span class="ttl">Shout it: uppercase a line</span></h2>
+<p><span class="tag k-write">Write the program</span> <span class="tag lvl lvl-Easy">Easy</span></p>
+<div class="columns">
+<div class="column" style="width:44%;">
+<p>Read a whole line (it may contain spaces). Display it in uppercase, then how many letters it contains.</p>
+<p><strong>Sample runs</strong> <span class="hint">(bold = typed by the user)</span></p>
+<pre class="run">Type a line: <strong>hello</strong> <strong>world</strong> <strong>2026</strong>
+HELLO WORLD 2026
+Letters: 10</pre>
+<pre class="run">Type a line: <strong>C++</strong> <strong>rocks</strong>
+C++ ROCKS
+Letters: 6</pre>
+</div><div class="column fragment answer" style="width:56%;">
+<p><strong>A solution</strong></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15"><pre class="sourceCode cpp code-a code-with-copy"><code class="sourceCode cpp"><span id="cb15-1"><a aria-hidden="true" tabindex="-1"></a><span class="pp">#include </span><span class="im">&lt;iostream&gt;</span></span>
+<span id="cb15-2"><a aria-hidden="true" tabindex="-1"></a><span class="pp">#include </span><span class="im">&lt;string&gt;</span></span>
+<span id="cb15-3"><a aria-hidden="true" tabindex="-1"></a><span class="pp">#include </span><span class="im">&lt;cctype&gt;</span></span>
+<span id="cb15-4"><a aria-hidden="true" tabindex="-1"></a><span class="kw">using</span> <span class="kw">namespace</span> std<span class="op">;</span></span>
+<span id="cb15-5"><a aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-6"><a aria-hidden="true" tabindex="-1"></a><span class="dt">int</span> main<span class="op">()</span></span>
+<span id="cb15-7"><a aria-hidden="true" tabindex="-1"></a><span class="op">{</span></span>
+<span id="cb15-8"><a aria-hidden="true" tabindex="-1"></a>    string line<span class="op">;</span></span>
+<span id="cb15-9"><a aria-hidden="true" tabindex="-1"></a>    cout <span class="op">&lt;&lt;</span> <span class="st">"Type a line: "</span><span class="op">;</span></span>
+<span id="cb15-10"><a aria-hidden="true" tabindex="-1"></a>    getline<span class="op">(</span>cin<span class="op">,</span> line<span class="op">);</span>         <span class="co">// keeps the spaces</span></span>
+<span id="cb15-11"><a aria-hidden="true" tabindex="-1"></a>    <span class="dt">int</span> letters <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb15-12"><a aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> i <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> i <span class="op">&lt;</span> <span class="op">(</span><span class="dt">int</span><span class="op">)</span>line<span class="op">.</span>length<span class="op">();</span> i<span class="op">++)</span></span>
+<span id="cb15-13"><a aria-hidden="true" tabindex="-1"></a>    <span class="op">{</span></span>
+<span id="cb15-14"><a aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> <span class="op">(</span>isalpha<span class="op">(</span>line<span class="op">[</span>i<span class="op">]))</span> letters<span class="op">++;</span>  <span class="co">// a-z, A-Z</span></span>
+<span id="cb15-15"><a aria-hidden="true" tabindex="-1"></a>        line<span class="op">[</span>i<span class="op">]</span> <span class="op">=</span> toupper<span class="op">(</span>line<span class="op">[</span>i<span class="op">]);</span>  <span class="co">// others unchanged</span></span>
+<span id="cb15-16"><a aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb15-17"><a aria-hidden="true" tabindex="-1"></a>    cout <span class="op">&lt;&lt;</span> line <span class="op">&lt;&lt;</span> endl<span class="op">;</span></span>
+<span id="cb15-18"><a aria-hidden="true" tabindex="-1"></a>    cout <span class="op">&lt;&lt;</span> <span class="st">"Letters: "</span> <span class="op">&lt;&lt;</span> letters <span class="op">&lt;&lt;</span> endl<span class="op">;</span></span>
+<span id="cb15-19"><a aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb15-20"><a aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div></div>
 <aside class="notes">
 <p><strong>Write the program</strong>: Compare structure, names and comments, not only the output.</p>
@@ -519,7 +611,7 @@ Dubai</pre>
     </div>
   <div class="quarto-auto-generated-content" style="display: none;">
 <div class="footer footer-default">
-<p>ENGG 140 midterm practice · click or → to reveal the answer · S = speaker notes · O = overview</p>
+<p>ENGG 140 final practice · click or → to reveal the answer · S = speaker notes · O = overview</p>
 </div>
 </div></div>
 
@@ -713,190 +805,173 @@ Dubai</pre>
       });
     </script>
     <script id="quarto-html-after-body" type="application/javascript">
-    window.document.addEventListener("DOMContentLoaded", function (event) {
-      const toggleBodyColorMode = (bsSheetEl) => {
-        const mode = bsSheetEl.getAttribute("data-mode");
-        const bodyEl = window.document.querySelector("body");
-        if (mode === "dark") {
-          bodyEl.classList.add("quarto-dark");
-          bodyEl.classList.remove("quarto-light");
-        } else {
-          bodyEl.classList.add("quarto-light");
-          bodyEl.classList.remove("quarto-dark");
-        }
-      }
-      const toggleBodyColorPrimary = () => {
-        const bsSheetEl = window.document.querySelector("link#quarto-bootstrap");
-        if (bsSheetEl) {
-          toggleBodyColorMode(bsSheetEl);
-        }
-      }
-      toggleBodyColorPrimary();  
-      const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")
-      tabsets.forEach(function(tabset) {
-        const tabby = new Tabby('#' + tabset.id);
-      });
-      const isCodeAnnotation = (el) => {
-        for (const clz of el.classList) {
-          if (clz.startsWith('code-annotation-')) {                     
-            return true;
+      window.document.addEventListener("DOMContentLoaded", function (event) {
+        const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")
+        tabsets.forEach(function(tabset) {
+          const tabby = new Tabby('#' + tabset.id);
+        });
+        const isCodeAnnotation = (el) => {
+          for (const clz of el.classList) {
+            if (clz.startsWith('code-annotation-')) {                     
+              return true;
+            }
           }
+          return false;
         }
-        return false;
-      }
-      const onCopySuccess = function(e) {
-        // button target
-        const button = e.trigger;
-        // don't keep focus
-        button.blur();
-        // flash "checked"
-        button.classList.add('code-copy-button-checked');
-        var currentTitle = button.getAttribute("title");
-        button.setAttribute("title", "Copied!");
-        let tooltip;
-        if (window.bootstrap) {
-          button.setAttribute("data-bs-toggle", "tooltip");
-          button.setAttribute("data-bs-placement", "left");
-          button.setAttribute("data-bs-title", "Copied!");
-          tooltip = new bootstrap.Tooltip(button, 
-            { trigger: "manual", 
-              customClass: "code-copy-button-tooltip",
-              offset: [0, -8]});
-          tooltip.show();    
-        }
-        setTimeout(function() {
-          if (tooltip) {
-            tooltip.hide();
-            button.removeAttribute("data-bs-title");
-            button.removeAttribute("data-bs-toggle");
-            button.removeAttribute("data-bs-placement");
+        const onCopySuccess = function(e) {
+          // button target
+          const button = e.trigger;
+          // don't keep focus
+          button.blur();
+          // flash "checked"
+          button.classList.add('code-copy-button-checked');
+          var currentTitle = button.getAttribute("title");
+          button.setAttribute("title", "Copied!");
+          let tooltip;
+          if (window.bootstrap) {
+            button.setAttribute("data-bs-toggle", "tooltip");
+            button.setAttribute("data-bs-placement", "left");
+            button.setAttribute("data-bs-title", "Copied!");
+            tooltip = new bootstrap.Tooltip(button, 
+              { trigger: "manual", 
+                customClass: "code-copy-button-tooltip",
+                offset: [0, -8]});
+            tooltip.show();    
           }
-          button.setAttribute("title", currentTitle);
-          button.classList.remove('code-copy-button-checked');
-        }, 1000);
-        // clear code selection
-        e.clearSelection();
-      }
-      const getTextToCopy = function(trigger) {
-          const codeEl = trigger.previousElementSibling.cloneNode(true);
+          setTimeout(function() {
+            if (tooltip) {
+              tooltip.hide();
+              button.removeAttribute("data-bs-title");
+              button.removeAttribute("data-bs-toggle");
+              button.removeAttribute("data-bs-placement");
+            }
+            button.setAttribute("title", currentTitle);
+            button.classList.remove('code-copy-button-checked');
+          }, 1000);
+          // clear code selection
+          e.clearSelection();
+        }
+        const getTextToCopy = function(trigger) {
+          const outerScaffold = trigger.parentElement.cloneNode(true);
+          const codeEl = outerScaffold.querySelector('code');
           for (const childEl of codeEl.children) {
             if (isCodeAnnotation(childEl)) {
               childEl.remove();
             }
           }
           return codeEl.innerText;
-      }
-      const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
-        text: getTextToCopy
-      });
-      clipboard.on('success', onCopySuccess);
-      if (window.document.getElementById('quarto-embedded-source-code-modal')) {
-        const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
-          text: getTextToCopy,
-          container: window.document.getElementById('quarto-embedded-source-code-modal')
-        });
-        clipboardModal.on('success', onCopySuccess);
-      }
-        var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
-        var mailtoRegex = new RegExp(/^mailto:/);
-          var filterRegex = new RegExp('/' + window.location.host + '/');
-        var isInternal = (href) => {
-            return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
         }
-        // Inspect non-navigation links and adorn them if external
-     	var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
-        for (var i=0; i<links.length; i++) {
-          const link = links[i];
-          if (!isInternal(link.href)) {
-            // undo the damage that might have been done by quarto-nav.js in the case of
-            // links that we want to consider external
-            if (link.dataset.originalHref !== undefined) {
-              link.href = link.dataset.originalHref;
+        const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+          text: getTextToCopy
+        });
+        clipboard.on('success', onCopySuccess);
+        if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+          const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+            text: getTextToCopy,
+            container: window.document.getElementById('quarto-embedded-source-code-modal')
+          });
+          clipboardModal.on('success', onCopySuccess);
+        }
+          var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+          var mailtoRegex = new RegExp(/^mailto:/);
+            var filterRegex = new RegExp('/' + window.location.host + '/');
+          var isInternal = (href) => {
+              return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+          }
+          // Inspect non-navigation links and adorn them if external
+         var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+          for (var i=0; i<links.length; i++) {
+            const link = links[i];
+            if (!isInternal(link.href)) {
+              // undo the damage that might have been done by quarto-nav.js in the case of
+              // links that we want to consider external
+              if (link.dataset.originalHref !== undefined) {
+                link.href = link.dataset.originalHref;
+              }
             }
           }
-        }
-      function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
-        const config = {
-          allowHTML: true,
-          maxWidth: 500,
-          delay: 100,
-          arrow: false,
-          appendTo: function(el) {
-              return el.closest('section.slide') || el.parentElement;
-          },
-          interactive: true,
-          interactiveBorder: 10,
-          theme: 'light-border',
-          placement: 'bottom-start',
-        };
-        if (contentFn) {
-          config.content = contentFn;
-        }
-        if (onTriggerFn) {
-          config.onTrigger = onTriggerFn;
-        }
-        if (onUntriggerFn) {
-          config.onUntrigger = onUntriggerFn;
-        }
-          config['offset'] = [0,0];
-          config['maxWidth'] = 700;
-        window.tippy(el, config); 
-      }
-      const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
-      for (var i=0; i<noterefs.length; i++) {
-        const ref = noterefs[i];
-        tippyHover(ref, function() {
-          // use id or data attribute instead here
-          let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
-          try { href = new URL(href).hash; } catch {}
-          const id = href.replace(/^#\/?/, "");
-          const note = window.document.getElementById(id);
-          if (note) {
-            return note.innerHTML;
-          } else {
-            return "";
+        function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+          const config = {
+            allowHTML: true,
+            maxWidth: 500,
+            delay: 100,
+            arrow: false,
+            appendTo: function(el) {
+                return el.closest('section.slide') || el.parentElement;
+            },
+            interactive: true,
+            interactiveBorder: 10,
+            theme: 'light-border',
+            placement: 'bottom-start',
+          };
+          if (contentFn) {
+            config.content = contentFn;
           }
-        });
-      }
-      const findCites = (el) => {
-        const parentEl = el.parentElement;
-        if (parentEl) {
-          const cites = parentEl.dataset.cites;
-          if (cites) {
-            return {
-              el,
-              cites: cites.split(' ')
-            };
-          } else {
-            return findCites(el.parentElement)
+          if (onTriggerFn) {
+            config.onTrigger = onTriggerFn;
           }
-        } else {
-          return undefined;
+          if (onUntriggerFn) {
+            config.onUntrigger = onUntriggerFn;
+          }
+            config['offset'] = [0,0];
+            config['maxWidth'] = 700;
+          window.tippy(el, config); 
         }
-      };
-      var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
-      for (var i=0; i<bibliorefs.length; i++) {
-        const ref = bibliorefs[i];
-        const citeInfo = findCites(ref);
-        if (citeInfo) {
-          tippyHover(citeInfo.el, function() {
-            var popup = window.document.createElement('div');
-            citeInfo.cites.forEach(function(cite) {
-              var citeDiv = window.document.createElement('div');
-              citeDiv.classList.add('hanging-indent');
-              citeDiv.classList.add('csl-entry');
-              var biblioDiv = window.document.getElementById('ref-' + cite);
-              if (biblioDiv) {
-                citeDiv.innerHTML = biblioDiv.innerHTML;
-              }
-              popup.appendChild(citeDiv);
-            });
-            return popup.innerHTML;
+        const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+        for (var i=0; i<noterefs.length; i++) {
+          const ref = noterefs[i];
+          tippyHover(ref, function() {
+            // use id or data attribute instead here
+            let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+            try { href = new URL(href).hash; } catch {}
+            const id = href.replace(/^#\/?/, "");
+            const note = window.document.getElementById(id);
+            if (note) {
+              return note.innerHTML;
+            } else {
+              return "";
+            }
           });
         }
-      }
-    });
-    </script>
+        const findCites = (el) => {
+          const parentEl = el.parentElement;
+          if (parentEl) {
+            const cites = parentEl.dataset.cites;
+            if (cites) {
+              return {
+                el,
+                cites: cites.split(' ')
+              };
+            } else {
+              return findCites(el.parentElement)
+            }
+          } else {
+            return undefined;
+          }
+        };
+        var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+        for (var i=0; i<bibliorefs.length; i++) {
+          const ref = bibliorefs[i];
+          const citeInfo = findCites(ref);
+          if (citeInfo) {
+            tippyHover(citeInfo.el, function() {
+              var popup = window.document.createElement('div');
+              citeInfo.cites.forEach(function(cite) {
+                var citeDiv = window.document.createElement('div');
+                citeDiv.classList.add('hanging-indent');
+                citeDiv.classList.add('csl-entry');
+                var biblioDiv = window.document.getElementById('ref-' + cite);
+                if (biblioDiv) {
+                  citeDiv.innerHTML = biblioDiv.innerHTML;
+                }
+                popup.appendChild(citeDiv);
+              });
+              return popup.innerHTML;
+            });
+          }
+        }
+      });
+      </script>
     
 
 </body></html>

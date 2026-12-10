@@ -1,6 +1,8 @@
 ---
 title: "Problem solving: trace, pseudocode, flowcharts, loop work"
-subtitle: "ENGG 140 · Midterm practice · deck 6 · 8 exercises"
+subtitle: "Deck 6 · 10 exercises · answers on click"
+title-slide-attributes:
+  data-background-gradient: "linear-gradient(135deg, #0b1530 0%, #14213d 45%, #1d4ed8 100%)"
 format:
   revealjs:
     theme: [simple, ../assets/slides.scss]
@@ -15,19 +17,19 @@ format:
     html-math-method: plain
     menu:
       side: left
-    footer: "ENGG 140 midterm practice · click or → to reveal the answer · S = speaker notes · O = overview"
+    footer: "ENGG 140 final practice · click or → to reveal the answer · S = speaker notes · O = overview"
 ---
 
 ## How to use this deck {.howto}
 
-- Each slide is **one exercise**. Try it on paper (or in your editor) first.
-- Press **→** or click: the **answer** appears on the right.
-- Press **S** for the full explanation (speaker notes), **O** for an overview of all slides, **F** for full screen.
-- Exercise types: Predict the output · Write the program · Find and fix the bug · Trace it · Count the steps · Think and answer.
+- ✏️ Each slide is **one exercise**. Try it on paper (or in your editor) **before** revealing.
+- 👉 Press **→** or click: the **answer** card appears on the right.
+- 🗣️ **S** = full explanation (speaker notes) · **O** = overview · **F** = full screen · **M** = menu.
+- 🏷️ [Predict the output]{.tag .k-predict} [Write the program]{.tag .k-write} [Find and fix the bug]{.tag .k-bug} [Trace it]{.tag .k-trace} [Count the steps]{.tag .k-count} [Think and answer]{.tag .k-concept}
 
-## 6.1 · Trace pseudocode with a WHILE {.ex}
+## [6.1]{.num} [Trace pseudocode with a WHILE]{.ttl} {.ex}
 
-[Trace it]{.tag .k-trace} [Medium]{.tag .lvl}
+[Trace it]{.tag .k-trace} [Medium]{.tag .lvl .lvl-Medium}
 
 :::: {.columns}
 ::: {.column width="44%"}
@@ -70,9 +72,9 @@ Halve even numbers, triple-plus-one odd numbers, until n is 1.
 **Trace it**: Halve even numbers, triple-plus-one odd numbers, until n is 1.
 :::
 
-## 6.2 · From pseudocode to C++ {.ex}
+## [6.2]{.num} [From pseudocode to C++]{.ttl} {.ex}
 
-[Write the program]{.tag .k-write} [Medium]{.tag .lvl}
+[Write the program]{.tag .k-write} [Medium]{.tag .lvl .lvl-Medium}
 
 :::: {.columns}
 ::: {.column width="44%"}
@@ -126,9 +128,9 @@ int main()
 **Write the program**: Compare structure, names and comments, not only the output.
 :::
 
-## 6.3 · Write the pseudocode {.ex}
+## [6.3]{.num} [Write the pseudocode]{.ttl} {.ex}
 
-[Think and answer]{.tag .k-concept} [Medium]{.tag .lvl}
+[Think and answer]{.tag .k-concept} [Medium]{.tag .lvl .lvl-Medium}
 
 :::: {.columns}
 ::: {.column width="52%"}
@@ -160,9 +162,9 @@ Two counters start at 0 before the loop; one decision with two branches inside t
 **Think and answer**: Two counters start at 0 before the loop; one decision with two branches inside the loop.
 :::
 
-## 6.4 · Read a flowchart {.ex}
+## [6.4]{.num} [Read a flowchart]{.ttl} {.ex}
 
-[Think and answer]{.tag .k-concept} [Easy]{.tag .lvl}
+[Think and answer]{.tag .k-concept} [Easy]{.tag .lvl .lvl-Easy}
 
 :::: {.columns}
 ::: {.column width="52%"}
@@ -183,9 +185,9 @@ The diamond `i MOD 2 = 1` sends only odd values of i to the box that adds them.
 **Think and answer**: The diamond `i MOD 2 = 1` sends only odd values of i to the box that adds them.
 :::
 
-## 6.5 · Counting the work of nested loops {.ex}
+## [6.5]{.num} [Counting the work of nested loops]{.ttl} {.ex}
 
-[Count the steps]{.tag .k-count} [Medium]{.tag .lvl}
+[Count the steps]{.tag .k-count} [Medium]{.tag .lvl .lvl-Medium}
 
 :::: {.columns}
 ::: {.column width="52%"}
@@ -211,9 +213,9 @@ The inner loop runs n times for each of the n values of i: n x n = 64. Doubling 
 **Count the steps**: The inner loop runs n times for each of the n values of i: n x n = 64. Doubling n makes the work 4 times bigger.
 :::
 
-## 6.6 · Counting a halving loop {.ex}
+## [6.6]{.num} [Counting a halving loop]{.ttl} {.ex}
 
-[Count the steps]{.tag .k-count} [Medium]{.tag .lvl}
+[Count the steps]{.tag .k-count} [Medium]{.tag .lvl .lvl-Medium}
 
 :::: {.columns}
 ::: {.column width="52%"}
@@ -241,9 +243,9 @@ n: 500, 250, 125, 62, 31, 15, 7, 3, 1. Halving needs about log2(n) steps: very f
 **Count the steps**: n: 500, 250, 125, 62, 31, 15, 7, 3, 1. Halving needs about log2(n) steps: very few even for a large n.
 :::
 
-## 6.7 · Find the error in the pseudocode {.ex}
+## [6.7]{.num} [Find the error in the pseudocode]{.ttl} {.ex}
 
-[Think and answer]{.tag .k-concept} [Medium]{.tag .lvl}
+[Think and answer]{.tag .k-concept} [Medium]{.tag .lvl .lvl-Medium}
 
 :::: {.columns}
 ::: {.column width="52%"}
@@ -272,9 +274,9 @@ Every counter or total must be **initialised** before the loop that updates it.
 **Think and answer**: Every counter or total must be **initialised** before the loop that updates it.
 :::
 
-## 6.8 · Algorithm properties {.ex}
+## [6.8]{.num} [Algorithm properties]{.ttl} {.ex}
 
-[Think and answer]{.tag .k-concept} [Easy]{.tag .lvl}
+[Think and answer]{.tag .k-concept} [Easy]{.tag .lvl .lvl-Easy}
 
 :::: {.columns}
 ::: {.column width="52%"}
@@ -291,4 +293,72 @@ These are the usual textbook properties: finiteness, definiteness, input, output
 
 ::: {.notes}
 **Think and answer**: These are the usual textbook properties: finiteness, definiteness, input, output, effectiveness.
+:::
+
+## [6.9]{.num} [A doubling loop inside a loop]{.ttl} {.ex}
+
+[Count the steps]{.tag .k-count} [Hard]{.tag .lvl .lvl-Hard}
+
+:::: {.columns}
+::: {.column width="52%"}
+For n = 16, how many times does `count++` run? Roughly how does the work grow with n?
+
+<span class="hint">(inside `main`)</span>
+
+```{.cpp .code-q}
+int count = 0;
+for (int i = 0; i < n; i++)
+    for (int j = 1; j < n; j = j * 2)
+        count++;
+```
+:::
+::: {.column .fragment .answer width="48%"}
+**64 times**
+
+The inner j takes 1, 2, 4, 8 (4 = log2(16) times) for each of the 16 values of i: 16 x 4 = 64. The work grows like n x log2(n), much less than the n x n of two counting loops.
+:::
+::::
+
+::: {.notes}
+**Count the steps**: The inner j takes 1, 2, 4, 8 (4 = log2(16) times) for each of the 16 values of i: 16 x 4 = 64. The work grows like n x log2(n), much less than the n x n of two counting loops.
+:::
+
+## [6.10]{.num} [Trace pseudocode: sum of digits]{.ttl} {.ex}
+
+[Trace it]{.tag .k-trace} [Medium]{.tag .lvl .lvl-Medium}
+
+:::: {.columns}
+::: {.column width="44%"}
+Trace n, d and total for the input n = 4071. What is the output?
+
+```text
+INPUT n
+SET total = 0
+WHILE n > 0
+    SET d = n MOD 10
+    SET total = total + d
+    SET n = n DIV 10
+ENDWHILE
+OUTPUT total
+```
+:::
+::: {.column .fragment .answer width="56%"}
+**Trace**
+
+| n | d | total |
+|---|---|---|
+| 4071 |   | 0 |
+| 407 | 1 | 1 |
+| 40 | 7 | 8 |
+| 4 | 0 | 8 |
+| 0 | 4 | 12 |
+
+Output: **12**
+
+`MOD 10` takes the last digit and `DIV 10` removes it, so each pass handles one digit. The loop stops when n reaches 0: 1 + 7 + 0 + 4 = 12.
+:::
+::::
+
+::: {.notes}
+**Trace it**: `MOD 10` takes the last digit and `DIV 10` removes it, so each pass handles one digit. The loop stops when n reaches 0: 1 + 7 + 0 + 4 = 12.
 :::

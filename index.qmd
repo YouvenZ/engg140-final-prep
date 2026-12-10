@@ -1,32 +1,69 @@
 ---
-title: "ENGG 140 Midterm Practice"
-subtitle: "74 exercises, one slide each, with answers and explanations"
+title: "ENGG 140 Final Exam Practice"
 toc: false
+page-layout: full
+title-block-style: none
 ---
 
-Open a deck, try each exercise on paper or in your editor, then click to reveal the answer.
-Press **S** in a deck for the full explanation, **O** for an overview, **F** for full screen.
+```{=html}
+<div class="hero">
+  <div class="hero-kicker">ENGG 140 · Introduction to Programming (C++)</div>
+  <h1 class="hero-title">Final exam practice</h1>
+  <p class="hero-sub">149 exercises in 12 slide decks. One exercise per slide, the answer on the next click,
+  a full explanation in the speaker notes. Every answer was checked by compiling and running the code.</p>
+  <div class="hero-stats">
+    <div><b>149</b><span>exercises</span></div>
+    <div><b>12</b><span>decks</span></div>
+    <div><b>39</b><span>easy</span></div>
+    <div><b>82</b><span>medium</span></div>
+    <div><b>28</b><span>hard</span></div>
+  </div>
+  <a class="hero-btn" href="decks/12-mock-final.html">Take the mock final →</a>
+  <a class="hero-btn ghost" href="decks/08-arrays.html">Start with arrays</a>
+</div>
+```
 
-| # | Deck | Exercises | Kinds |
-|---|---|---|---|
-| 1 | [Basics: variables, input/output, arithmetic](decks/01-basics.qmd) | 12 | 1 bug, 1 concept, 5 predict, 1 trace, 4 write |
-| 2 | [Conditions: if, else, logical operators, switch](decks/02-conditions.qmd) | 13 | 1 bug, 1 concept, 5 predict, 6 write |
-| 3 | [Loops: for, while, do-while, nested loops](decks/03-loops.qmd) | 16 | 2 bug, 2 count, 5 predict, 1 trace, 6 write |
-| 4 | [Functions](decks/04-functions.qmd) | 10 | 1 bug, 4 predict, 5 write |
-| 5 | [Strings and characters](decks/05-strings.qmd) | 8 | 4 predict, 4 write |
-| 6 | [Problem solving: trace, pseudocode, flowcharts, loop work](decks/06-problem-solving.qmd) | 8 | 4 concept, 2 count, 1 trace, 1 write |
-| 7 | [Mock midterm: mixed exercises](decks/07-mock-midterm.qmd) | 7 | 1 bug, 2 predict, 1 trace, 3 write |
+## Final topics <span class="part-badge new">new</span>
 
-## Exercise kinds
+```{=html}
+<div class="deck-grid">
+<a class="deck-card" href="decks/08-arrays.html"><div class="deck-top"><span class="deck-icon">📦</span><span class="deck-num">Deck 8</span><span class="deck-count">14 exercises</span></div><div class="deck-title">Arrays and vectors</div><div class="deck-pitch">1D arrays, vectors, sums, min/max, counting</div><div class="deck-chips"><span class="chip k-predict">Predict 5</span> <span class="chip k-write">Write 4</span> <span class="chip k-bug">Find 2</span> <span class="chip k-trace">Trace 2</span> <span class="chip k-count">Count 1</span></div></a>
+<a class="deck-card" href="decks/09-2d-arrays.html"><div class="deck-top"><span class="deck-icon">🧮</span><span class="deck-num">Deck 9</span><span class="deck-count">11 exercises</span></div><div class="deck-title">2D arrays and tables</div><div class="deck-pitch">Tables, rows and columns, nested loops</div><div class="deck-chips"><span class="chip k-predict">Predict 4</span> <span class="chip k-write">Write 3</span> <span class="chip k-bug">Find 2</span> <span class="chip k-trace">Trace 1</span> <span class="chip k-count">Count 1</span></div></a>
+<a class="deck-card" href="decks/10-search-sort.html"><div class="deck-top"><span class="deck-icon">🔎</span><span class="deck-num">Deck 10</span><span class="deck-count">12 exercises</span></div><div class="deck-title">Searching and sorting</div><div class="deck-pitch">Linear and binary search, bubble and selection sort</div><div class="deck-chips"><span class="chip k-predict">Predict 3</span> <span class="chip k-write">Write 3</span> <span class="chip k-bug">Find 2</span> <span class="chip k-trace">Trace 3</span> <span class="chip k-concept">Think 1</span></div></a>
+<a class="deck-card" href="decks/11-functions-2.html"><div class="deck-top"><span class="deck-icon">🪆</span><span class="deck-num">Deck 11</span><span class="deck-count">13 exercises</span></div><div class="deck-title">Functions II: references, arrays as parameters, recursion</div><div class="deck-pitch">References, arrays as parameters, recursion</div><div class="deck-chips"><span class="chip k-predict">Predict 5</span> <span class="chip k-write">Write 4</span> <span class="chip k-bug">Find 2</span> <span class="chip k-trace">Trace 1</span> <span class="chip k-count">Count 1</span></div></a>
+<a class="deck-card" href="decks/12-mock-final.html"><div class="deck-top"><span class="deck-icon">🎓</span><span class="deck-num">Deck 12</span><span class="deck-count">10 exercises</span></div><div class="deck-title">Mock final: mixed exercises</div><div class="deck-pitch">Full mock final: everything mixed</div><div class="deck-chips"><span class="chip k-predict">Predict 3</span> <span class="chip k-write">Write 4</span> <span class="chip k-bug">Find 1</span> <span class="chip k-trace">Trace 2</span></div></a>
+</div>
+```
 
-- **Predict the output**: read code and write exactly what it prints.
-- **Write the program**: a task with sample runs; the solution appears on the next click.
-- **Find and fix the bug**: code that compiles but is wrong.
-- **Trace it**: a table of the variables, step by step.
-- **Count the steps**: how many times a loop runs.
-- **Think and answer**: types, test inputs, pseudocode, flowcharts.
+## Midterm topics <span class="part-badge review">review</span>
 
-Every answer in these decks was checked by compiling and running the code.
+```{=html}
+<div class="deck-grid">
+<a class="deck-card" href="decks/01-basics.html"><div class="deck-top"><span class="deck-icon">🔢</span><span class="deck-num">Deck 1</span><span class="deck-count">14 exercises</span></div><div class="deck-title">Basics: variables, input/output, arithmetic</div><div class="deck-pitch">Types, input/output, integer division, casts</div><div class="deck-chips"><span class="chip k-predict">Predict 6</span> <span class="chip k-write">Write 5</span> <span class="chip k-bug">Find 1</span> <span class="chip k-trace">Trace 1</span> <span class="chip k-concept">Think 1</span></div></a>
+<a class="deck-card" href="decks/02-conditions.html"><div class="deck-top"><span class="deck-icon">🔀</span><span class="deck-num">Deck 2</span><span class="deck-count">15 exercises</span></div><div class="deck-title">Conditions: if, else, logical operators, switch</div><div class="deck-pitch">if / else if, logical operators, switch</div><div class="deck-chips"><span class="chip k-predict">Predict 6</span> <span class="chip k-write">Write 6</span> <span class="chip k-bug">Find 2</span> <span class="chip k-concept">Think 1</span></div></a>
+<a class="deck-card" href="decks/03-loops.html"><div class="deck-top"><span class="deck-icon">🔁</span><span class="deck-num">Deck 3</span><span class="deck-count">18 exercises</span></div><div class="deck-title">Loops: for, while, do-while, nested loops</div><div class="deck-pitch">for, while, do-while, nested loops, break</div><div class="deck-chips"><span class="chip k-predict">Predict 5</span> <span class="chip k-write">Write 7</span> <span class="chip k-bug">Find 3</span> <span class="chip k-trace">Trace 1</span> <span class="chip k-count">Count 2</span></div></a>
+<a class="deck-card" href="decks/04-functions.html"><div class="deck-top"><span class="deck-icon">🧩</span><span class="deck-num">Deck 4</span><span class="deck-count">12 exercises</span></div><div class="deck-title">Functions</div><div class="deck-pitch">Parameters, return values, scope</div><div class="deck-chips"><span class="chip k-predict">Predict 5</span> <span class="chip k-write">Write 5</span> <span class="chip k-bug">Find 1</span> <span class="chip k-concept">Think 1</span></div></a>
+<a class="deck-card" href="decks/05-strings.html"><div class="deck-top"><span class="deck-icon">🔤</span><span class="deck-num">Deck 5</span><span class="deck-count">10 exercises</span></div><div class="deck-title">Strings and characters</div><div class="deck-pitch">string methods, characters, loops over text</div><div class="deck-chips"><span class="chip k-predict">Predict 5</span> <span class="chip k-write">Write 5</span></div></a>
+<a class="deck-card" href="decks/06-problem-solving.html"><div class="deck-top"><span class="deck-icon">🧠</span><span class="deck-num">Deck 6</span><span class="deck-count">10 exercises</span></div><div class="deck-title">Problem solving: trace, pseudocode, flowcharts, loop work</div><div class="deck-pitch">Tracing, pseudocode, flowcharts, counting work</div><div class="deck-chips"><span class="chip k-write">Write 1</span> <span class="chip k-trace">Trace 2</span> <span class="chip k-count">Count 3</span> <span class="chip k-concept">Think 4</span></div></a>
+<a class="deck-card" href="decks/07-mock-midterm.html"><div class="deck-top"><span class="deck-icon">📝</span><span class="deck-num">Deck 7</span><span class="deck-count">10 exercises</span></div><div class="deck-title">Mock midterm: mixed exercises</div><div class="deck-pitch">Mixed exam-style review of the first half</div><div class="deck-chips"><span class="chip k-predict">Predict 2</span> <span class="chip k-write">Write 4</span> <span class="chip k-bug">Find 2</span> <span class="chip k-trace">Trace 2</span></div></a>
+</div>
+```
+
+## How to study with it
+
+::: {.grid}
+::: {.g-col-12 .g-col-md-4}
+**1 · Try first.** Do each exercise on paper or in your editor before pressing **→**. Reading answers is not practice.
+:::
+::: {.g-col-12 .g-col-md-4}
+**2 · Read the why.** Press **S** for the explanation. Write down every mistake pattern you make (int division, off-by-one, `=` vs `==` ...).
+:::
+::: {.g-col-12 .g-col-md-4}
+**3 · Time yourself.** Do the mock final in one sitting, then redo the decks where you lost points.
+:::
+:::
+
+**Keys in a deck:** → reveal / next · **S** notes · **O** overview · **F** full screen · **M** menu.
 
 ::: {.callout-tip}
 ## Print or save as PDF

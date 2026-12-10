@@ -20,7 +20,7 @@ sys.path.insert(0, HERE)
 from runlib import compile_cpp, plain, run  # noqa: E402
 import exercises  # noqa: E402
 
-PRE = "#include <iostream>\n#include <string>\n#include <cmath>\nusing namespace std;\n\nint main()\n{\n"
+PRE = "#include <iostream>\n#include <string>\n#include <cmath>\n#include <vector>\n#include <iomanip>\n#include <algorithm>\nusing namespace std;\n\nint main()\n{\n"
 POST = "\n    return 0;\n}\n"
 KIND_LABEL = {"predict": "Predict the output", "write": "Write the program", "bug": "Find and fix the bug",
               "trace": "Trace it", "count": "Count the steps", "concept": "Think and answer"}
@@ -169,11 +169,11 @@ def slide(e, num):
     q_md = question_side(e)
     wide_answer = e["kind"] in ("write", "trace") or (e["kind"] == "bug" and e.get("fixed_full"))
     lw, rw = ("44%", "56%") if wide_answer else ("52%", "48%")
-    tag = f'[{KIND_LABEL[e["kind"]]}]{{.tag .k-{e["kind"]}}} [{e["level"]}]{{.tag .lvl}}'
+    tag = f'[{KIND_LABEL[e["kind"]]}]{{.tag .k-{e["kind"]}}} [{e["level"]}]{{.tag .lvl .lvl-{e["level"]}}}'
     level = FIT.get(f"{e['deck']}/{e['title']}", 0)
     fitcls = f" .fit{level}" if level else ""
     return f"""
-## {num} · {e['title']} {{.ex{fitcls}}}
+## [{num}]{{.num}} [{e['title']}]{{.ttl}} {{.ex{fitcls}}}
 
 {tag}
 
@@ -195,7 +195,9 @@ def slide(e, num):
 def deck(deck_id, title, items, number):
     head = f"""---
 title: "{title}"
-subtitle: "ENGG 140 · Midterm practice · deck {number} · {len(items)} exercises"
+subtitle: "Deck {number} · {len(items)} exercises · answers on click"
+title-slide-attributes:
+  data-background-gradient: "linear-gradient(135deg, #0b1530 0%, #14213d 45%, #1d4ed8 100%)"
 format:
   revealjs:
     theme: [simple, ../assets/slides.scss]
@@ -210,15 +212,15 @@ format:
     html-math-method: plain
     menu:
       side: left
-    footer: "ENGG 140 midterm practice · click or → to reveal the answer · S = speaker notes · O = overview"
+    footer: "ENGG 140 final practice · click or → to reveal the answer · S = speaker notes · O = overview"
 ---
 
 ## How to use this deck {{.howto}}
 
-- Each slide is **one exercise**. Try it on paper (or in your editor) first.
-- Press **→** or click: the **answer** appears on the right.
-- Press **S** for the full explanation (speaker notes), **O** for an overview of all slides, **F** for full screen.
-- Exercise types: Predict the output · Write the program · Find and fix the bug · Trace it · Count the steps · Think and answer.
+- ✏️ Each slide is **one exercise**. Try it on paper (or in your editor) **before** revealing.
+- 👉 Press **→** or click: the **answer** card appears on the right.
+- 🗣️ **S** = full explanation (speaker notes) · **O** = overview · **F** = full screen · **M** = menu.
+- 🏷️ [Predict the output]{{.tag .k-predict}} [Write the program]{{.tag .k-write}} [Find and fix the bug]{{.tag .k-bug}} [Trace it]{{.tag .k-trace}} [Count the steps]{{.tag .k-count}} [Think and answer]{{.tag .k-concept}}
 """
     body = "".join(slide(e, f"{number}.{i}") for i, e in enumerate(items, 1))
     path = os.path.join(ROOT, "decks", f"{deck_id}.qmd")
@@ -253,6 +255,94 @@ def render_flows():
         b.close()
 
 
+DECK_INFO = {  # icon, one-line pitch, part of the course
+    "01-basics": ("🔢", "Types, input/output, integer division, casts", "Midterm topics"),
+    "02-conditions": ("🔀", "if / else if, logical operators, switch", "Midterm topics"),
+    "03-loops": ("🔁", "for, while, do-while, nested loops, break", "Midterm topics"),
+    "04-functions": ("🧩", "Parameters, return values, scope", "Midterm topics"),
+    "05-strings": ("🔤", "string methods, characters, loops over text", "Midterm topics"),
+    "06-problem-solving": ("🧠", "Tracing, pseudocode, flowcharts, counting work", "Midterm topics"),
+    "07-mock-midterm": ("📝", "Mixed exam-style review of the first half", "Midterm topics"),
+    "08-arrays": ("📦", "1D arrays, vectors, sums, min/max, counting", "Final topics"),
+    "09-2d-arrays": ("🧮", "Tables, rows and columns, nested loops", "Final topics"),
+    "10-search-sort": ("🔎", "Linear and binary search, bubble and selection sort", "Final topics"),
+    "11-functions-2": ("🪆", "References, arrays as parameters, recursion", "Final topics"),
+    "12-mock-final": ("🎓", "Full mock final: everything mixed", "Final topics"),
+}
+
+
+def write_index():
+    from collections import Counter
+    EX = exercises.EX
+    lv = Counter(e["level"] for e in EX)
+    cards = {}
+    for n, (deck_id, title) in enumerate(exercises.DECKS, 1):
+        items = [e for e in EX if e["deck"] == deck_id]
+        icon, pitch, part = DECK_INFO.get(deck_id, ("📘", "", "More"))
+        kinds = Counter(KIND_LABEL[e["kind"]] for e in items)
+        chips = " ".join(f'<span class="chip k-{k}">{KIND_LABEL[k].split()[0]} {sum(1 for e in items if e["kind"] == k)}</span>'
+                         for k in KIND_LABEL if any(e["kind"] == k for e in items))
+        cards.setdefault(part, []).append(
+            f'<a class="deck-card" href="decks/{deck_id}.html"><div class="deck-top"><span class="deck-icon">{icon}</span>'
+            f'<span class="deck-num">Deck {n}</span><span class="deck-count">{len(items)} exercises</span></div>'
+            f'<div class="deck-title">{html.escape(title)}</div><div class="deck-pitch">{pitch}</div>'
+            f'<div class="deck-chips">{chips}</div></a>')
+    sections = ""
+    for part in ("Final topics", "Midterm topics", "More"):
+        if part in cards:
+            badge = "new" if part == "Final topics" else "review"
+            sections += (f'\n## {part} <span class="part-badge {badge}">{badge}</span>\n\n```{{=html}}\n'
+                         f'<div class="deck-grid">\n' + "\n".join(cards[part]) + "\n</div>\n```\n")
+    page = f"""---
+title: "ENGG 140 Final Exam Practice"
+toc: false
+page-layout: full
+title-block-style: none
+---
+
+```{{=html}}
+<div class="hero">
+  <div class="hero-kicker">ENGG 140 · Introduction to Programming (C++)</div>
+  <h1 class="hero-title">Final exam practice</h1>
+  <p class="hero-sub">{len(EX)} exercises in {len(exercises.DECKS)} slide decks. One exercise per slide, the answer on the next click,
+  a full explanation in the speaker notes. Every answer was checked by compiling and running the code.</p>
+  <div class="hero-stats">
+    <div><b>{len(EX)}</b><span>exercises</span></div>
+    <div><b>{len(exercises.DECKS)}</b><span>decks</span></div>
+    <div><b>{lv.get("Easy", 0)}</b><span>easy</span></div>
+    <div><b>{lv.get("Medium", 0)}</b><span>medium</span></div>
+    <div><b>{lv.get("Hard", 0)}</b><span>hard</span></div>
+  </div>
+  <a class="hero-btn" href="decks/12-mock-final.html">Take the mock final →</a>
+  <a class="hero-btn ghost" href="decks/08-arrays.html">Start with arrays</a>
+</div>
+```
+{sections}
+## How to study with it
+
+::: {{.grid}}
+::: {{.g-col-12 .g-col-md-4}}
+**1 · Try first.** Do each exercise on paper or in your editor before pressing **→**. Reading answers is not practice.
+:::
+::: {{.g-col-12 .g-col-md-4}}
+**2 · Read the why.** Press **S** for the explanation. Write down every mistake pattern you make (int division, off-by-one, `=` vs `==` ...).
+:::
+::: {{.g-col-12 .g-col-md-4}}
+**3 · Time yourself.** Do the mock final in one sitting, then redo the decks where you lost points.
+:::
+:::
+
+**Keys in a deck:** → reveal / next · **S** notes · **O** overview · **F** full screen · **M** menu.
+
+::: {{.callout-tip}}
+## Print or save as PDF
+Open a deck, add `?print-pdf` to the address (before any `#`), then print to PDF from the browser:
+each slide becomes a page with its answer shown.
+:::
+"""
+    open(os.path.join(ROOT, "index.qmd"), "w").write(page)
+
+
 if __name__ == "__main__":
     os.makedirs(os.path.join(ROOT, "decks"), exist_ok=True)
     render_flows()
@@ -263,3 +353,4 @@ if __name__ == "__main__":
         total += len(items)
         print(f"deck {n}: {deck_id:<22} {len(items):>2} exercises, all answers checked")
     print(f"total: {total} exercises")
+    write_index()

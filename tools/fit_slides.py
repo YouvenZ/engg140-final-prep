@@ -13,7 +13,7 @@ MEASURE = """() => { const s = Reveal.getCurrentSlide();
   const f = document.querySelector('.footer'); const limit = f ? f.getBoundingClientRect().top : innerHeight;
   let m = 0; s.querySelectorAll('*').forEach(e => { const r = e.getBoundingClientRect(); if (r.height > 0 && r.bottom > m) m = r.bottom; });
   let wide = 0; s.querySelectorAll('pre').forEach(p => { if (p.scrollWidth > p.clientWidth + 2) wide = 1; });
-  return [(s.querySelector('h2') || {}).textContent || '', m - limit, wide]; }"""
+  return [(s.querySelector('h2 .ttl') || s.querySelector('h2') || {}).textContent || '', m - limit, wide]; }"""
 
 
 def measure():
@@ -32,7 +32,7 @@ def measure():
                 pg.wait_for_timeout(100)
                 title, o, wide = pg.evaluate(MEASURE)
                 if o > 0 or wide:
-                    name = title.split(" · ", 1)[-1]
+                    name = title.strip()
                     over[f"{deck_id}/{name}"] = (round(o), wide)
         b.close()
     srv.shutdown()
@@ -40,7 +40,7 @@ def measure():
 
 
 def build():
-    subprocess.run([sys.executable, os.path.join(HERE, "build_slides.py")], check=True, stdout=subprocess.DEVNULL)
+    subprocess.run([os.environ.get('BUILD_PY', 'python3'), os.path.join(HERE, 'build_slides.py')], check=True, stdout=subprocess.DEVNULL)
     subprocess.run(["quarto", "render"], cwd=ROOT, check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 
 

@@ -1,6 +1,8 @@
 ---
 title: "Strings and characters"
-subtitle: "ENGG 140 · Midterm practice · deck 5 · 8 exercises"
+subtitle: "Deck 5 · 10 exercises · answers on click"
+title-slide-attributes:
+  data-background-gradient: "linear-gradient(135deg, #0b1530 0%, #14213d 45%, #1d4ed8 100%)"
 format:
   revealjs:
     theme: [simple, ../assets/slides.scss]
@@ -15,19 +17,19 @@ format:
     html-math-method: plain
     menu:
       side: left
-    footer: "ENGG 140 midterm practice · click or → to reveal the answer · S = speaker notes · O = overview"
+    footer: "ENGG 140 final practice · click or → to reveal the answer · S = speaker notes · O = overview"
 ---
 
 ## How to use this deck {.howto}
 
-- Each slide is **one exercise**. Try it on paper (or in your editor) first.
-- Press **→** or click: the **answer** appears on the right.
-- Press **S** for the full explanation (speaker notes), **O** for an overview of all slides, **F** for full screen.
-- Exercise types: Predict the output · Write the program · Find and fix the bug · Trace it · Count the steps · Think and answer.
+- ✏️ Each slide is **one exercise**. Try it on paper (or in your editor) **before** revealing.
+- 👉 Press **→** or click: the **answer** card appears on the right.
+- 🗣️ **S** = full explanation (speaker notes) · **O** = overview · **F** = full screen · **M** = menu.
+- 🏷️ [Predict the output]{.tag .k-predict} [Write the program]{.tag .k-write} [Find and fix the bug]{.tag .k-bug} [Trace it]{.tag .k-trace} [Count the steps]{.tag .k-count} [Think and answer]{.tag .k-concept}
 
-## 5.1 · length, substr, [ ] {.ex}
+## [5.1]{.num} [length, substr, [ ]]{.ttl} {.ex}
 
-[Predict the output]{.tag .k-predict} [Easy]{.tag .lvl}
+[Predict the output]{.tag .k-predict} [Easy]{.tag .lvl .lvl-Easy}
 
 :::: {.columns}
 ::: {.column width="52%"}
@@ -61,9 +63,9 @@ Positions start at **0**. `substr(start, length)`; `substr(start)` goes to the e
 **Predict the output**: Positions start at **0**. `substr(start, length)`; `substr(start)` goes to the end.
 :::
 
-## 5.2 · Joining strings {.ex}
+## [5.2]{.num} [Joining strings]{.ttl} {.ex}
 
-[Predict the output]{.tag .k-predict} [Easy]{.tag .lvl}
+[Predict the output]{.tag .k-predict} [Easy]{.tag .lvl .lvl-Easy}
 
 :::: {.columns}
 ::: {.column width="52%"}
@@ -95,9 +97,9 @@ AL
 **Predict the output**: `+` joins strings. The space counts in the length: 3 + 1 + 8 = 12.
 :::
 
-## 5.3 · find {.ex}
+## [5.3]{.num} [find]{.ttl} {.ex}
 
-[Predict the output]{.tag .k-predict} [Medium]{.tag .lvl}
+[Predict the output]{.tag .k-predict} [Medium]{.tag .lvl .lvl-Medium}
 
 :::: {.columns}
 ::: {.column width="52%"}
@@ -130,9 +132,9 @@ uni.ae
 **Predict the output**: `find` returns the position of the first match. Everything before it is `substr(0, at)`, everything after is `substr(at + 1)`.
 :::
 
-## 5.4 · Count the vowels {.ex}
+## [5.4]{.num} [Count the vowels]{.ttl} {.ex}
 
-[Write the program]{.tag .k-write} [Medium]{.tag .lvl}
+[Write the program]{.tag .k-write} [Medium]{.tag .lvl .lvl-Medium}
 
 :::: {.columns}
 ::: {.column width="44%"}
@@ -181,9 +183,9 @@ int main()
 **Write the program**: Compare structure, names and comments, not only the output.
 :::
 
-## 5.5 · Reverse a word {.ex}
+## [5.5]{.num} [Reverse a word]{.ttl} {.ex}
 
-[Write the program]{.tag .k-write} [Medium]{.tag .lvl}
+[Write the program]{.tag .k-write} [Medium]{.tag .lvl .lvl-Medium}
 
 :::: {.columns}
 ::: {.column width="44%"}
@@ -222,9 +224,9 @@ int main()
 **Write the program**: Compare structure, names and comments, not only the output.
 :::
 
-## 5.6 · Palindrome {.ex}
+## [5.6]{.num} [Palindrome]{.ttl} {.ex}
 
-[Write the program]{.tag .k-write} [Hard]{.tag .lvl}
+[Write the program]{.tag .k-write} [Hard]{.tag .lvl .lvl-Hard}
 
 :::: {.columns}
 ::: {.column width="44%"}
@@ -274,9 +276,9 @@ int main()
 **Write the program**: Compare structure, names and comments, not only the output.
 :::
 
-## 5.7 · Looping over characters {.ex}
+## [5.7]{.num} [Looping over characters]{.ttl} {.ex}
 
-[Predict the output]{.tag .k-predict} [Medium]{.tag .lvl}
+[Predict the output]{.tag .k-predict} [Medium]{.tag .lvl .lvl-Medium}
 
 :::: {.columns}
 ::: {.column width="52%"}
@@ -308,9 +310,9 @@ chars can be counted like numbers. 'B' + 1 is 'C'; the digit '7' minus '0' is 7,
 **Predict the output**: chars can be counted like numbers. 'B' + 1 is 'C'; the digit '7' minus '0' is 7, plus 1 is 8.
 :::
 
-## 5.8 · Capitalise the first letter {.ex}
+## [5.8]{.num} [Capitalise the first letter]{.ttl} {.ex}
 
-[Write the program]{.tag .k-write} [Easy]{.tag .lvl}
+[Write the program]{.tag .k-write} [Easy]{.tag .lvl .lvl-Easy}
 
 :::: {.columns}
 ::: {.column width="44%"}
@@ -339,6 +341,97 @@ int main()
     cin >> w;
     w[0] = toupper(w[0]);                    // change only position 0
     cout << w << endl;
+    return 0;
+}
+```
+:::
+::::
+
+::: {.notes}
+**Write the program**: Compare structure, names and comments, not only the output.
+:::
+
+## [5.9]{.num} [replace, insert, erase]{.ttl} {.ex}
+
+[Predict the output]{.tag .k-predict} [Medium]{.tag .lvl .lvl-Medium}
+
+:::: {.columns}
+::: {.column width="52%"}
+What does this print? (positions start at 0)
+
+<span class="hint">(inside `main`)</span>
+
+```{.cpp .code-q}
+string s = "C++ is hard";
+s.replace(7, 4, "fun");
+cout << s << endl;
+s.insert(7, "so ");
+cout << s << endl;
+s.erase(0, 4);
+cout << s << " " << s.length() << endl;
+```
+:::
+::: {.column .fragment .answer width="48%"}
+**Output**
+
+```text
+C++ is fun
+C++ is so fun
+is so fun 9
+```
+
+`replace(pos, n, t)` swaps n characters from pos for t; `insert(pos, t)` puts t before position pos; `erase(pos, n)` removes n characters. Here "C++ " is removed, leaving 9 characters.
+:::
+::::
+
+::: {.notes}
+**Predict the output**: `replace(pos, n, t)` swaps n characters from pos for t; `insert(pos, t)` puts t before position pos; `erase(pos, n)` removes n characters. Here "C++ " is removed, leaving 9 characters.
+:::
+
+## [5.10]{.num} [Shout it: uppercase a line]{.ttl} {.ex}
+
+[Write the program]{.tag .k-write} [Easy]{.tag .lvl .lvl-Easy}
+
+:::: {.columns}
+::: {.column width="44%"}
+Read a whole line (it may contain spaces). Display it in uppercase, then how many letters it contains.
+
+**Sample runs** <span class="hint">(bold = typed by the user)</span>
+
+```{=html}
+<pre class="run">Type a line: <strong>hello</strong> <strong>world</strong> <strong>2026</strong>
+HELLO WORLD 2026
+Letters: 10</pre>
+```
+
+```{=html}
+<pre class="run">Type a line: <strong>C++</strong> <strong>rocks</strong>
+C++ ROCKS
+Letters: 6</pre>
+```
+:::
+::: {.column .fragment .answer width="56%"}
+**A solution**
+
+```{.cpp .code-a}
+#include <iostream>
+#include <string>
+#include <cctype>
+using namespace std;
+
+int main()
+{
+    string line;
+    cout << "Type a line: ";
+    getline(cin, line);         // keeps the spaces
+    int letters = 0;
+    for (int i = 0; i < (int)line.length(); i++)
+    {
+        if (isalpha(line[i])) letters++;  // a-z, A-Z
+        line[i] = toupper(line[i]);  // others unchanged
+    }
+    cout << line << endl;
+    cout << "Letters: " << letters << endl;
     return 0;
 }
 ```

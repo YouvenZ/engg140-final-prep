@@ -1,6 +1,8 @@
 ---
 title: "Loops: for, while, do-while, nested loops"
-subtitle: "ENGG 140 · Midterm practice · deck 3 · 16 exercises"
+subtitle: "Deck 3 · 18 exercises · answers on click"
+title-slide-attributes:
+  data-background-gradient: "linear-gradient(135deg, #0b1530 0%, #14213d 45%, #1d4ed8 100%)"
 format:
   revealjs:
     theme: [simple, ../assets/slides.scss]
@@ -15,19 +17,19 @@ format:
     html-math-method: plain
     menu:
       side: left
-    footer: "ENGG 140 midterm practice · click or → to reveal the answer · S = speaker notes · O = overview"
+    footer: "ENGG 140 final practice · click or → to reveal the answer · S = speaker notes · O = overview"
 ---
 
 ## How to use this deck {.howto}
 
-- Each slide is **one exercise**. Try it on paper (or in your editor) first.
-- Press **→** or click: the **answer** appears on the right.
-- Press **S** for the full explanation (speaker notes), **O** for an overview of all slides, **F** for full screen.
-- Exercise types: Predict the output · Write the program · Find and fix the bug · Trace it · Count the steps · Think and answer.
+- ✏️ Each slide is **one exercise**. Try it on paper (or in your editor) **before** revealing.
+- 👉 Press **→** or click: the **answer** card appears on the right.
+- 🗣️ **S** = full explanation (speaker notes) · **O** = overview · **F** = full screen · **M** = menu.
+- 🏷️ [Predict the output]{.tag .k-predict} [Write the program]{.tag .k-write} [Find and fix the bug]{.tag .k-bug} [Trace it]{.tag .k-trace} [Count the steps]{.tag .k-count} [Think and answer]{.tag .k-concept}
 
-## 3.1 · A for loop that adds {.ex}
+## [3.1]{.num} [A for loop that adds]{.ttl} {.ex}
 
-[Predict the output]{.tag .k-predict} [Easy]{.tag .lvl}
+[Predict the output]{.tag .k-predict} [Easy]{.tag .lvl .lvl-Easy}
 
 :::: {.columns}
 ::: {.column width="52%"}
@@ -57,9 +59,9 @@ It adds 2 + 4 + 6 + 8 + 10 = 30.
 **Predict the output**: It adds 2 + 4 + 6 + 8 + 10 = 30.
 :::
 
-## 3.2 · How many times? (step 3) {.ex}
+## [3.2]{.num} [How many times? (step 3)]{.ttl} {.ex}
 
-[Count the steps]{.tag .k-count} [Easy]{.tag .lvl}
+[Count the steps]{.tag .k-count} [Easy]{.tag .lvl .lvl-Easy}
 
 :::: {.columns}
 ::: {.column width="52%"}
@@ -86,9 +88,9 @@ i takes 0, 3, 6, 9, 12, 15, 18: **7 runs**. Then i becomes 21, the test 21 < 20 
 **Count the steps**: i takes 0, 3, 6, 9, 12, 15, 18: **7 runs**. Then i becomes 21, the test 21 < 20 fails and the loop stops with i = 21.
 :::
 
-## 3.3 · while: doubling {.ex}
+## [3.3]{.num} [while: doubling]{.ttl} {.ex}
 
-[Predict the output]{.tag .k-predict} [Easy]{.tag .lvl}
+[Predict the output]{.tag .k-predict} [Easy]{.tag .lvl .lvl-Easy}
 
 :::: {.columns}
 ::: {.column width="52%"}
@@ -121,9 +123,9 @@ x: 2, 4, 8, 16, 32, 64, 128. After 7 steps x = 128 and 128 < 100 is false.
 **Predict the output**: x: 2, 4, 8, 16, 32, 64, 128. After 7 steps x = 128 and 128 < 100 is false.
 :::
 
-## 3.4 · do-while runs at least once {.ex}
+## [3.4]{.num} [do-while runs at least once]{.ttl} {.ex}
 
-[Predict the output]{.tag .k-predict} [Medium]{.tag .lvl}
+[Predict the output]{.tag .k-predict} [Medium]{.tag .lvl .lvl-Medium}
 
 :::: {.columns}
 ::: {.column width="52%"}
@@ -166,9 +168,9 @@ A `do ... while` runs the body **before** testing, so it prints 50 once. The `wh
 **Predict the output**: A `do ... while` runs the body **before** testing, so it prints 50 once. The `while` tests first and never runs.
 :::
 
-## 3.5 · Trace a while loop {.ex}
+## [3.5]{.num} [Trace a while loop]{.ttl} {.ex}
 
-[Trace it]{.tag .k-trace} [Medium]{.tag .lvl}
+[Trace it]{.tag .k-trace} [Medium]{.tag .lvl .lvl-Medium}
 
 :::: {.columns}
 ::: {.column width="44%"}
@@ -207,9 +209,9 @@ This is Euclid's algorithm: it prints the greatest common divisor of 48 and 18, 
 **Trace it**: This is Euclid's algorithm: it prints the greatest common divisor of 48 and 18, which is 6.
 :::
 
-## 3.6 · Off by one {.ex}
+## [3.6]{.num} [Off by one]{.ttl} {.ex}
 
-[Find and fix the bug]{.tag .k-bug} [Easy]{.tag .lvl}
+[Find and fix the bug]{.tag .k-bug} [Easy]{.tag .lvl .lvl-Easy}
 
 :::: {.columns}
 ::: {.column width="52%"}
@@ -240,9 +242,9 @@ cout << endl;
 **Find and fix the bug**: `i < 10` stops **before** 10. Count the runs: from 1 to 10 inclusive needs `<=`.
 :::
 
-## 3.7 · The loop never ends {.ex}
+## [3.7]{.num} [The loop never ends]{.ttl} {.ex}
 
-[Find and fix the bug]{.tag .k-bug} [Medium]{.tag .lvl}
+[Find and fix the bug]{.tag .k-bug} [Medium]{.tag .lvl .lvl-Medium}
 
 :::: {.columns}
 ::: {.column width="52%"}
@@ -280,9 +282,9 @@ Nothing inside the loop changes `n`, so `n > 0` stays true for ever. Every loop 
 **Find and fix the bug**: Nothing inside the loop changes `n`, so `n > 0` stays true for ever. Every loop needs a step towards its end.
 :::
 
-## 3.8 · Sum from 1 to n {.ex}
+## [3.8]{.num} [Sum from 1 to n]{.ttl} {.ex}
 
-[Write the program]{.tag .k-write} [Easy]{.tag .lvl}
+[Write the program]{.tag .k-write} [Easy]{.tag .lvl .lvl-Easy}
 
 :::: {.columns}
 ::: {.column width="44%"}
@@ -325,9 +327,9 @@ int main()
 **Write the program**: Compare structure, names and comments, not only the output.
 :::
 
-## 3.9 · Factorial {.ex}
+## [3.9]{.num} [Factorial]{.ttl} {.ex}
 
-[Write the program]{.tag .k-write} [Easy]{.tag .lvl}
+[Write the program]{.tag .k-write} [Easy]{.tag .lvl .lvl-Easy}
 
 :::: {.columns}
 ::: {.column width="44%"}
@@ -371,9 +373,9 @@ int main()
 **Write the program**: Compare structure, names and comments, not only the output.
 :::
 
-## 3.10 · Count the digits {.ex}
+## [3.10]{.num} [Count the digits]{.ttl} {.ex}
 
-[Write the program]{.tag .k-write} [Medium]{.tag .lvl}
+[Write the program]{.tag .k-write} [Medium]{.tag .lvl .lvl-Medium}
 
 :::: {.columns}
 ::: {.column width="44%"}
@@ -419,9 +421,9 @@ int main()
 **Write the program**: Compare structure, names and comments, not only the output.
 :::
 
-## 3.11 · Ask again until valid {.ex}
+## [3.11]{.num} [Ask again until valid]{.ttl} {.ex}
 
-[Write the program]{.tag .k-write} [Medium]{.tag .lvl}
+[Write the program]{.tag .k-write} [Medium]{.tag .lvl .lvl-Medium}
 
 :::: {.columns}
 ::: {.column width="44%"}
@@ -462,9 +464,9 @@ int main()
 **Write the program**: Compare structure, names and comments, not only the output.
 :::
 
-## 3.12 · Average until -1 {.ex}
+## [3.12]{.num} [Average until -1]{.ttl} {.ex}
 
-[Write the program]{.tag .k-write} [Medium]{.tag .lvl}
+[Write the program]{.tag .k-write} [Medium]{.tag .lvl .lvl-Medium}
 
 :::: {.columns}
 ::: {.column width="44%"}
@@ -514,9 +516,9 @@ int main()
 **Write the program**: Compare structure, names and comments, not only the output.
 :::
 
-## 3.13 · Nested loops: a pattern {.ex}
+## [3.13]{.num} [Nested loops: a pattern]{.ttl} {.ex}
 
-[Predict the output]{.tag .k-predict} [Medium]{.tag .lvl}
+[Predict the output]{.tag .k-predict} [Medium]{.tag .lvl .lvl-Medium}
 
 :::: {.columns}
 ::: {.column width="52%"}
@@ -551,9 +553,9 @@ The inner loop runs i times, so row i has i stars. `endl` is outside the inner l
 **Predict the output**: The inner loop runs i times, so row i has i stars. `endl` is outside the inner loop: one per row.
 :::
 
-## 3.14 · Nested loops: how many? {.ex}
+## [3.14]{.num} [Nested loops: how many?]{.ttl} {.ex}
 
-[Count the steps]{.tag .k-count} [Medium]{.tag .lvl}
+[Count the steps]{.tag .k-count} [Medium]{.tag .lvl .lvl-Medium}
 
 :::: {.columns}
 ::: {.column width="52%"}
@@ -579,9 +581,9 @@ For i = 1 the inner loop runs 6 times, then 5, 4, 3, 2, 1: 6 + 5 + 4 + 3 + 2 + 1
 **Count the steps**: For i = 1 the inner loop runs 6 times, then 5, 4, 3, 2, 1: 6 + 5 + 4 + 3 + 2 + 1 = 21 = 6 x 7 / 2.
 :::
 
-## 3.15 · break and continue {.ex}
+## [3.15]{.num} [break and continue]{.ttl} {.ex}
 
-[Predict the output]{.tag .k-predict} [Hard]{.tag .lvl}
+[Predict the output]{.tag .k-predict} [Hard]{.tag .lvl .lvl-Hard}
 
 :::: {.columns}
 ::: {.column width="52%"}
@@ -618,9 +620,9 @@ cout << endl;
 **Predict the output**: `continue` skips the rest of this run (3 and 6 are not printed). At i = 8, `break` leaves the loop.
 :::
 
-## 3.16 · Multiplication table {.ex}
+## [3.16]{.num} [Multiplication table]{.ttl} {.ex}
 
-[Write the program]{.tag .k-write} [Easy]{.tag .lvl}
+[Write the program]{.tag .k-write} [Easy]{.tag .lvl .lvl-Easy}
 
 :::: {.columns}
 ::: {.column width="44%"}
@@ -664,4 +666,112 @@ int main()
 
 ::: {.notes}
 **Write the program**: Compare structure, names and comments, not only the output.
+:::
+
+## [3.17]{.num} [Bank menu with do-while]{.ttl} {.ex}
+
+[Write the program]{.tag .k-write} [Medium]{.tag .lvl .lvl-Medium}
+
+:::: {.columns}
+::: {.column width="44%"}
+Show a menu: 1) Deposit 2) Balance 3) Quit. Repeat until the user picks 3. A deposit asks for an amount and adds it to the balance (starting at 0).
+
+**Sample runs** <span class="hint">(bold = typed by the user)</span>
+
+```{=html}
+<pre class="run">1) Deposit 2) Balance 3) Quit: <strong>1</strong>
+Amount: <strong>50</strong>
+1) Deposit 2) Balance 3) Quit: <strong>1</strong>
+Amount: <strong>25.5</strong>
+1) Deposit 2) Balance 3) Quit: <strong>2</strong>
+Balance: 75.5
+1) Deposit 2) Balance 3) Quit: <strong>3</strong>
+Bye!</pre>
+```
+
+```{=html}
+<pre class="run">1) Deposit 2) Balance 3) Quit: <strong>7</strong>
+Invalid choice.
+1) Deposit 2) Balance 3) Quit: <strong>3</strong>
+Bye!</pre>
+```
+:::
+::: {.column .fragment .answer width="56%"}
+**A solution**
+
+```{.cpp .code-a}
+#include <iostream>
+using namespace std;
+
+int main()
+{
+    int choice;
+    double balance = 0;
+    do
+    {
+        cout << "1) Deposit 2) Balance 3) Quit: ";
+        cin >> choice;
+        if (choice == 1)
+        {
+            double amount;
+            cout << "Amount: ";
+            cin >> amount;
+            balance += amount;
+        }
+        else if (choice == 2)
+            cout << "Balance: " << balance << endl;
+        else if (choice != 3)
+            cout << "Invalid choice." << endl;
+    } while (choice != 3);      // menu shown at least once
+    cout << "Bye!" << endl;
+    return 0;
+}
+```
+:::
+::::
+
+::: {.notes}
+**Write the program**: Compare structure, names and comments, not only the output.
+:::
+
+## [3.18]{.num} [The sentinel is added]{.ttl} {.ex}
+
+[Find and fix the bug]{.tag .k-bug} [Medium]{.tag .lvl .lvl-Medium}
+
+:::: {.columns}
+::: {.column width="52%"}
+It should add numbers until -1 (not counted). With 4 6 5 -1 it prints 14 instead of 15. Fix it.
+
+<span class="hint">(inside `main`)</span>
+
+```{.cpp .code-q}
+int x, sum = 0;
+do
+{
+    cin >> x;
+    sum += x;
+} while (x != -1);
+cout << sum << endl;
+```
+:::
+::: {.column .fragment .answer width="48%"}
+**Fixed**
+
+```{.cpp .code-a}
+int x, sum = 0;
+cin >> x;                  // read the first value
+while (x != -1)            // test BEFORE using it
+{
+    sum += x;
+    cin >> x;              // read the next value
+}
+cout << sum << endl;
+```
+
+The do-while adds x **before** checking it, so the -1 is added too. Read once before the loop and again at the end of the body, so the test happens before each use.
+:::
+::::
+
+::: {.notes}
+**Find and fix the bug**: The do-while adds x **before** checking it, so the -1 is added too. Read once before the loop and again at the end of the body, so the test happens before each use.
 :::
