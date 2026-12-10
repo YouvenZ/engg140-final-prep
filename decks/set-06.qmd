@@ -1,0 +1,574 @@
+---
+title: "Practice final · Set 6"
+subtitle: "Part 1: Theory Q1-Q3 + bonus essay · Part 2: Coding Q1-Q2"
+title-slide-attributes:
+  data-background-gradient: "linear-gradient(135deg, #0b1530 0%, #14213d 45%, #1d4ed8 100%)"
+format:
+  revealjs:
+    theme: [simple, ../assets/slides.scss]
+    width: 1600
+    height: 900
+    margin: 0.04
+    slide-number: c/t
+    hash-type: number
+    transition: none
+    highlight-style: github
+    code-line-numbers: false
+    html-math-method: plain
+    include-after-body: ../assets/buttons.html
+    menu:
+      side: left
+    footer: "ENGG 140 final practice · 👁 Show solution (or →) · 🎲 Another version · S = notes · O = overview"
+---
+
+## How to use this deck {.howto}
+
+- ✏️ One slide = one exam question. Answer it **first**: on paper for Part 1 (theory), in your editor for Part 2 (coding).
+- 👁 **Show solution** (or →) reveals the answer; press it again to hide it.
+- 🎲 **Another version** opens the same question in another practice set: same skills, new problem.
+- ⏱ Real exam: Part 1 is 60 min for 100 marks (+10 bonus essay). Part 2: Coding Q1 ≈ 20 min, Q2 ≈ 15 min, with **5 marks per coding question for comments**.
+- 🖊 Read the verb: *write an algorithm* = pseudocode / flowchart, *write a program* = C++.
+
+## [Theory Q1]{.num} [Halving inside a loop · 20 marks]{.ttl} {.ex .fx .exam}
+
+[Counting work]{.tag .k-count} [Hard]{.tag .lvl .lvl-Hard}
+
+```{=html}
+<div class="qbar"><button class="show-sol">👁 Show solution</button><button class="another" title="The same question in another practice set">🎲 Another version</button></div>
+```
+:::: {.columns}
+::: {.column .qcol width="50%"}
+**Algorithm L5**
+
+```text
+SET count = 0
+FOR i = 1 TO n
+    SET k = i
+    WHILE k > 1
+        SET k = k / 2          (whole division)
+        SET count = count + 1
+    ENDWHILE
+ENDFOR
+OUTPUT count
+```
+
+**(a)** What does Algorithm L5 output for n = 8? Explain how you found it. *(10 marks)*
+
+**(b)** A loop starts with SET j = 3 and repeats SET j = j * 2 while j < n. How many times does it run for n = 50? *(10 marks)*
+:::
+::: {.column .fragment .answer .acol width="50%"}
+**(a)** **13.** The WHILE loop runs 0 times for i = 1, 1 time for i = 2 and 3, 2 times for i = 4 to 7, and 3 times for i = 8 (8, 4, 2, 1): 0 + 1 + 1 + 2 + 2 + 2 + 2 + 3 = 13.
+
+**(b)** **5 times.** j takes 3, 6, 12, 24, 48, 96: five doublings (48 < 50 still runs), then 96 < 50 is false.
+:::
+::::
+
+::: {.notes}
+The inner WHILE depends on i, so count it separately for each i and add. Halving i reaches 1 in about log2(i) steps.
+:::
+
+## [Theory Q2(a)]{.num} [Pages of a book · 20 marks]{.ttl} {.ex .fx .exam}
+
+
+[Predict the output]{.tag .k-predict} [Medium]{.tag .lvl .lvl-Medium}
+
+```{=html}
+<div class="qbar"><button class="show-sol">👁 Show solution</button><button class="another" title="The same question in another practice set">🎲 Another version</button></div>
+```
+
+:::: {.columns}
+::: {.column .qcol width="52%"}
+Write the exact output of this program, one line for each comment (i) to (v).
+
+<span class="hint">(`#include` and `using namespace std;` not shown)</span>
+
+```{.cpp .code-q}
+int main()
+{
+    int pages = 365;                       // pages in the book
+    cout << pages / 30 << " " << pages % 30 << endl;   // (i)
+
+    string isbn = "978-1-23";
+    cout << isbn.length() << " " << isbn.substr(4, 1) << isbn.substr(6) << " " << isbn[3] << endl;   // (ii)
+
+    int left = 365, nights = 0;
+    while (left > 40) { left = left / 2; nights++; }
+    cout << nights << " " << left << endl; // (iii)
+
+    int read = 0, day = 0;
+    do { day++; read += day * 10; } while (read < 50);
+    cout << day << " " << read << endl;    // (iv)
+
+    bool done = (read >= 60) && (day != 3) || !(left > 20);
+    cout << done << endl;                  // (v)
+    return 0;
+}
+```
+:::
+::: {.column .fragment .answer .acol width="48%"}
+**Output**
+
+```text
+12 5
+8 123 -
+4 22
+3 60
+0
+```
+
+\(i) 12 * 30 = 360, remainder 5. (ii) "1" and "23" are printed side by side; isbn[3] is the first '-'. (iii) int division: 182, 91, 45, 22. (iv) read grows by 10, 20, 30: 10, 30, 60. (v) true && false = false; !(22 > 20) = false; false || false = 0.
+:::
+::::
+
+::: {.notes}
+**Predict the output**: \(i) 12 * 30 = 360, remainder 5. (ii) "1" and "23" are printed side by side; isbn[3] is the first '-'. (iii) int division: 182, 91, 45, 22. (iv) read grows by 10, 20, 30: 10, 30, 60. (v) true && false = false; !(22 > 20) = false; false || false = 0.
+:::
+
+## [Theory Q2(b)]{.num} [Century of a year · 25 marks]{.ttl} {.ex .fx .exam}
+
+[Write the program]{.tag .k-write} [Hard]{.tag .lvl .lvl-Hard}
+
+```{=html}
+<div class="qbar"><button class="show-sol">👁 Show solution</button><button class="another" title="The same question in another practice set">🎲 Another version</button></div>
+```
+:::: {.columns}
+::: {.column .qcol width="50%"}
+Write a complete C++ program that reads a **4-digit year** (ask again while it is not from 1000 to 9999) and prints
+its century and its last two digits. The 21st century runs from 2001 to 2100, so 1900 is still in century 19.
+For 2026 it prints `Century 21, last two digits 26`.
+*Hint:* the century is (year + 99) / 100 with int division (this rounds up); the last two digits are year % 100.
+
+```{=html}
+<div class="tests"><b>Example runs</b> <span class="hint">(bold = typed by the user; each one is a separate run)</span><div class="test-label">Example 1 <span>(Easy, 10 marks)</span></div><pre class="run">Enter a year (1000 to 9999): <strong>2026</strong>
+Century 21, last two digits 26</pre><div class="test-label">Example 2: invalid first. <span>(Hard, 15 marks)</span></div><pre class="run">Enter a year (1000 to 9999): <strong>999</strong>
+Enter a year (1000 to 9999): <strong>12345</strong>
+Enter a year (1000 to 9999): <strong>1900</strong>
+Century 19, last two digits 0</pre></div>
+```
+:::
+::: {.column .fragment .answer .acol width="50%"}
+**A full-mark solution**
+
+```{.cpp .code-a}
+// Century of a year: reads a 4-digit year and prints its century and last two digits.
+#include <iostream>
+using namespace std;
+
+int main()
+{
+    int year;                              // year typed by the user
+    cout << "Enter a year (1000 to 9999): ";
+    cin >> year;
+    while (year < 1000 || year > 9999)     // ask again while not 4 digits
+    {
+        cout << "Enter a year (1000 to 9999): ";
+        cin >> year;
+    }
+    int century = (year + 99) / 100;       // century, rounded up
+    int last = year % 100;                 // last two digits
+    cout << "Century " << century << ", last two digits " << last << endl;
+    return 0;
+}
+```
+
+year / 100 + 1 would give 20 for 1900, which is wrong; adding 99 before the division rounds up only when there is a remainder. 1900 % 100 is 0.
+:::
+::::
+
+::: {.notes}
+year / 100 + 1 would give 20 for 1900, which is wrong; adding 99 before the division rounds up only when there is a remainder. 1900 % 100 is 0.
+:::
+
+## [Theory Q3(a)]{.num} [Common values of two sorted lists · 25 marks]{.ttl} {.ex .fx .exam .v-start}
+
+[Design an algorithm]{.tag .k-concept} [Hard]{.tag .lvl .lvl-Hard}
+
+```{=html}
+<div class="qbar"><button class="show-sol">👁 Show solution</button><button class="another" title="The same question in another practice set">🎲 Another version</button></div>
+```
+:::: {.columns}
+::: {.column .qcol width="36%"}
+Two lists `A[0..n-1]` and `B[0..m-1]` of student IDs are each sorted in **ascending** order, with no
+repeated value inside a list. The task is to count the IDs that appear in **both** lists, in one pass. The idea uses an index `i` in A and an index `j` in B:
+
+- while both indices are inside their lists, compare `A[i]` and `B[j]`;
+- if they are equal, count one common value and move both indices;
+- otherwise move only the index of the smaller value (it cannot match anything later in the other list).
+
+**(a)** Write this algorithm in pseudocode and draw its flowchart. It must output the number of common values. *(25 marks: pseudocode 15, flowchart 10)*
+:::
+::: {.column .fragment .answer .acol width="64%"}
+::: {.dual}
+::: {.d1}
+**Pseudocode**
+
+```text
+INPUT n, A[0..n-1], m, B[0..m-1]
+SET i = 0
+SET j = 0
+SET count = 0
+WHILE i < n AND j < m
+    IF A[i] == B[j] THEN
+        SET count = count + 1
+        SET i = i + 1
+        SET j = j + 1
+    ELSE IF A[i] < B[j] THEN
+        SET i = i + 1
+    ELSE
+        SET j = j + 1
+    ENDIF
+ENDWHILE
+OUTPUT count
+```
+:::
+::: {.d2}
+**Flowchart**
+
+```{mermaid}
+flowchart TD
+  S([Start]) --> I[/Input n, A, m, B/]
+  I --> Z["i = 0, j = 0, count = 0"]
+  Z --> C{"i < n and j < m?"}
+  C -- no --> O[/Output count/]
+  C -- yes --> D1{"A[i] == B[j]?"}
+  D1 -- yes --> K["count = count + 1, i = i + 1, j = j + 1"]
+  D1 -- no --> D2{"A[i] < B[j]?"}
+  D2 -- yes --> Pi["i = i + 1"]
+  D2 -- no --> Pj["j = j + 1"]
+  K --> C
+  Pi --> C
+  Pj --> C
+  O --> E([End])
+```
+:::
+:::
+:::
+::::
+
+::: {.notes}
+The common IDs are 5 and 11. When i reaches 5 the loop ends, even though 20 in B was never matched. The two lists are read only once (at most n + m steps), instead of comparing every pair (n x m).
+:::
+
+## [Theory Q3(b)]{.num} [Common values of two sorted lists · 10 marks]{.ttl} {.ex .fx .exam .v-cont}
+
+[Trace it]{.tag .k-trace} [Hard]{.tag .lvl .lvl-Hard}
+
+```{=html}
+<div class="qbar"><button class="show-sol">👁 Show solution</button><button class="another" title="The same question in another practice set">🎲 Another version</button></div>
+```
+:::: {.columns}
+::: {.column .qcol width="50%"}
+Two lists `A[0..n-1]` and `B[0..m-1]` of student IDs are each sorted in **ascending** order, with no
+repeated value inside a list. The task is to count the IDs that appear in **both** lists, in one pass. The idea uses an index `i` in A and an index `j` in B:
+
+- while both indices are inside their lists, compare `A[i]` and `B[j]`;
+- if they are equal, count one common value and move both indices;
+- otherwise move only the index of the smaller value (it cannot match anything later in the other list).
+
+**(b)** Trace it on A = 2, 5, 8, 11, 14 and B = 3, 5, 9, 11, 20: list i, j, A[i], B[j], the decision and the count at each step. *(10 marks)*
+:::
+::: {.column .fragment .answer .acol width="50%"}
+**Trace**
+
+| i | j | A[i] | B[j] | decision | count |
+|---|---|---|---|---|---|
+| 0 | 0 | 2 | 3 | A smaller: i + 1 | 0 |
+| 1 | 0 | 5 | 3 | B smaller: j + 1 | 0 |
+| 1 | 1 | 5 | 5 | equal: count, i + 1, j + 1 | 1 |
+| 2 | 2 | 8 | 9 | A smaller: i + 1 | 1 |
+| 3 | 2 | 11 | 9 | B smaller: j + 1 | 1 |
+| 3 | 3 | 11 | 11 | equal: count, i + 1, j + 1 | 2 |
+| 4 | 4 | 14 | 20 | A smaller: i + 1 | 2 |
+
+Result: **2**
+
+The common IDs are 5 and 11. When i reaches 5 the loop ends, even though 20 in B was never matched. The two lists are read only once (at most n + m steps), instead of comparing every pair (n x m).
+:::
+::::
+
+::: {.notes}
+The common IDs are 5 and 11. When i reaches 5 the loop ends, even though 20 in B was never matched. The two lists are read only once (at most n + m steps), instead of comparing every pair (n x m).
+:::
+
+## [Bonus]{.num} [One function, one job · +10 marks]{.ttl} {.ex .fx .exam .essay}
+
+[Essay]{.tag .k-concept} [Medium]{.tag .lvl .lvl-Medium}
+
+```{=html}
+<div class="qbar"><button class="show-sol">👁 Show solution</button><button class="another" title="The same question in another practice set">🎲 Another version</button></div>
+```
+:::: {.columns}
+::: {.column .qcol width="50%"}
+*Optional: its marks are added on top of the 100 marks of the paper.* Write an essay of about 10 to 12 sentences on this statement:
+
+> “Putting everything in main is faster to write: splitting a program into functions only makes it longer.”
+
+Your essay should:
+
+- explain what a function with parameters and a return value is, and what “one function, one job” means;
+- explain why a function that does no input/output is easier to test, with an example call and expected result;
+- explain how functions allow code to be reused instead of copied;
+- say honestly when a single main is acceptable and when it becomes a problem;
+- give two concrete examples from two different labs, or your own examples.
+
+Write in continuous prose, not a bullet list.
+:::
+::: {.column .fragment .answer .acol width="50%"}
+**A model essay**
+
+A function is a named block of code that receives values through its parameters and gives back a result
+with `return`, and the best functions do exactly one job that their name describes. A program written entirely in `main`
+may be a few lines shorter, but every part of it depends on every other part, so a mistake anywhere means reading
+everything. When `int factorial(int n)` only computes and does not read or print, I can test it directly: `factorial(0)`
+should be 1, `factorial(1)` should be 1 and `factorial(5)` should be 120, and I can check those values before the rest of
+the program even exists. This is why the exam asks that the required functions do no input or output and leave the
+`cin` and `cout` work to `main`. Functions also stop copy-and-paste: if I need the average of two arrays, calling
+`average(list, n)` twice is better than two copies of the same loop, because a bug fixed in the function is fixed
+everywhere. In the functions lab I first wrote the temperature conversion three times inside `main`, and when I found the
+wrong formula `(f - 32) * 5 / 9` with integer division I had to fix it in three places and missed one. In the sorting lab
+I wrote `sortAscending` once and then reused it for both the scores and the ages, and I could test it alone on the list
+5, 2, 2, 9. For a program of ten lines a single `main` is perfectly acceptable. Once the program has several tasks, a menu or
+repeated calculations, functions make it shorter overall, easier to read and much easier to test. So I disagree with the
+statement: functions cost a few lines but save far more time than they cost.
+
+**What earns the marks**
+
+- Explains parameters, return value and one job per function (2)
+- Pure functions are testable, with a call and expected result (2)
+- Reuse instead of copy-and-paste (2)
+- Balanced view of when main alone is acceptable (2)
+- Two concrete examples, continuous prose (2)
+:::
+::::
+
+::: {.notes}
+Plan 5 short paragraphs, one per bullet, each with a concrete example.
+:::
+
+## [Coding Q1]{.num} [Fuel Prices · 50 marks]{.ttl} {.ex .fx .exam}
+
+[Write the program]{.tag .k-write} [Medium]{.tag .lvl .lvl-Medium}
+
+```{=html}
+<div class="qbar"><button class="show-sol">👁 Show solution</button><button class="another" title="The same question in another practice set">🎲 Another version</button></div>
+```
+:::: {.columns}
+::: {.column .qcol width="50%"}
+Sort the fuel prices of several petrol stations, or find where a price was last seen.
+
+**Input**
+
+- Ask "Enter number of stations (1 to 6): ". If it is not from 1 to 6, display "Invalid number of stations." and end.
+- Otherwise ask "Enter the prices in fils: " and read one integer for each station, then ask "Choose report (1 to 2): ". Assume the report is valid.
+
+**What your program must do**
+
+- Read the prices into an array in `main`. The functions do not read input or display anything; `main` does that.
+- `sortAscending` sorts the first n elements from the lowest to the highest using **selection sort** (your own code; no library sort).
+- `lastPosition` returns the index of the **last** element equal to key, or -1 if key is not in the list.
+- Report 1: sort and display "Sorted:" followed by the prices, each one after a space.
+- Report 2: ask "Enter price: ". Search the prices **in the order they were typed** (do not sort). Display "Last seen at position p." where p is the index + 1, or "Price not found." if it is absent.
+
+```{=html}
+<div class="req"><b>Required functions</b> (exact names, parameters and return types):<ul><li><code>void sortAscending(int list[], int n)</code></li><li><code>int lastPosition(const int list[], int n, int key)</code></li></ul></div><div class="tests"><b>Published tests</b> <span class="hint">(bold = typed by the user; each one is a separate run)</span><div class="test-label">Test 1: 7 stations. <span>(Easy, 3 marks)</span></div><pre class="run">Enter number of stations (1 to 6): <strong>7</strong>
+Invalid number of stations.</pre><div class="test-label">Test 2: report 2, price appears twice. <span>(Easy, 14 marks)</span></div><pre class="run">Enter number of stations (1 to 6): <strong>5</strong>
+Enter the prices in fils: <strong>285</strong> <strong>290</strong> <strong>285</strong> <strong>301</strong> <strong>279</strong>
+Choose report (1 to 2): <strong>2</strong>
+Enter price: <strong>285</strong>
+Last seen at position 3.</pre><div class="test-label">Test 3: report 2, price not found. <span>(Easy, 11 marks)</span></div><pre class="run">Enter number of stations (1 to 6): <strong>3</strong>
+Enter the prices in fils: <strong>300</strong> <strong>310</strong> <strong>295</strong>
+Choose report (1 to 2): <strong>2</strong>
+Enter price: <strong>305</strong>
+Price not found.</pre><div class="test-label">Test 4: report 1, equal values. <span>(Hard, 17 marks)</span></div><pre class="run">Enter number of stations (1 to 6): <strong>6</strong>
+Enter the prices in fils: <strong>290</strong> <strong>285</strong> <strong>301</strong> <strong>285</strong> <strong>290</strong> <strong>279</strong>
+Choose report (1 to 2): <strong>1</strong>
+Sorted: 279 285 285 290 290 301</pre></div>
+```
+:::
+::: {.column .fragment .answer .acol width="50%"}
+**A full-mark solution**
+
+```{.cpp .code-a}
+// Fuel Prices: sorts the fuel prices of up to 6 stations or finds where a price was last seen.
+#include <iostream>
+using namespace std;
+
+// Sorts the first n values from lowest to highest (selection sort).
+void sortAscending(int list[], int n)
+{
+    for (int i = 0; i < n - 1; i++)
+    {
+        int smallest = i;                      // index of the smallest value found so far
+        for (int j = i + 1; j < n; j++)
+            if (list[j] < list[smallest])
+                smallest = j;
+        int temp = list[i];                    // swap it into position i
+        list[i] = list[smallest];
+        list[smallest] = temp;
+    }
+}
+
+// Returns the index of the last value equal to key, or -1 if there is none.
+int lastPosition(const int list[], int n, int key)
+{
+    for (int i = n - 1; i >= 0; i--)           // search from the end
+        if (list[i] == key)
+            return i;
+    return -1;
+}
+
+int main()
+{
+    int n;                                     // number of stations
+    cout << "Enter number of stations (1 to 6): ";
+    cin >> n;
+    if (n < 1 || n > 6)                        // reject an invalid count
+    {
+        cout << "Invalid number of stations." << endl;
+        return 0;
+    }
+    int price[6];                              // price of each station in fils
+    cout << "Enter the prices in fils: ";
+    for (int i = 0; i < n; i++)
+        cin >> price[i];
+    int report;                                // 1 = sorted list, 2 = search
+    cout << "Choose report (1 to 2): ";
+    cin >> report;
+    if (report == 1)                           // report 1: sort and display
+    {
+        sortAscending(price, n);
+        cout << "Sorted:";
+        for (int i = 0; i < n; i++)
+            cout << " " << price[i];
+        cout << endl;
+    }
+    else                                       // report 2: search the unsorted prices
+    {
+        int key;                               // price to look for
+        cout << "Enter price: ";
+        cin >> key;
+        int pos = lastPosition(price, n, key); // index of the last match, or -1
+        if (pos == -1)
+            cout << "Price not found." << endl;
+        else
+            cout << "Last seen at position " << pos + 1 << "." << endl;
+    }
+    return 0;
+}
+```
+
+
+:::
+::::
+
+::: {.notes}
+Required functions with the exact headers, no input/output inside them, and comments: purpose header, variables, main steps.
+:::
+
+## [Coding Q2]{.num} [Power Tools · 50 marks]{.ttl} {.ex .fx .exam}
+
+[Write the program]{.tag .k-write} [Medium]{.tag .lvl .lvl-Medium}
+
+```{=html}
+<div class="qbar"><button class="show-sol">👁 Show solution</button><button class="another" title="The same question in another practice set">🎲 Another version</button></div>
+```
+:::: {.columns}
+::: {.column .qcol width="50%"}
+Write a menu program with three number tools.
+
+**Input**
+
+- Ask "Choose a tool (1 to 3): ". If it is not from 1 to 3, display "Invalid tool." and end.
+- Otherwise ask "Enter n (1 to 9): " and read n. Assume n is valid.
+
+**What your program must do**
+
+- Use a `switch` on the tool number in `main`. The functions do not read input or display anything; `main` does that.
+- Tool 1: `sumCubes` returns 1×1×1 + 2×2×2 + ... + n×n×n (use a loop). Display "Sum of cubes: " and the result.
+- Tool 2: `largestPowerOfTwo` returns the largest power of 2 (1, 2, 4, 8, ...) that is less than or equal to n × 100 (use a loop that doubles). Display "Largest power of 2: " and the result.
+- Tool 3: `countEvenProductPairs` returns how many pairs (i, j) with 1 <= i < j <= n have an even product i × j. Use two nested `for` loops. Display "Even product pairs: " and the result.
+
+```{=html}
+<div class="req"><b>Required functions</b> (exact names, parameters and return types):<ul><li><code>int sumCubes(int n)</code></li><li><code>int largestPowerOfTwo(int n)</code></li><li><code>int countEvenProductPairs(int n)</code></li></ul></div><div class="tests"><b>Published tests</b> <span class="hint">(bold = typed by the user; each one is a separate run)</span><div class="test-label">Test 1: tool 4. <span>(Easy, 3 marks)</span></div><pre class="run">Choose a tool (1 to 3): <strong>4</strong>
+Invalid tool.</pre><div class="test-label">Test 2: tool 1, n = 4. <span>(Easy, 12 marks)</span></div><pre class="run">Choose a tool (1 to 3): <strong>1</strong>
+Enter n (1 to 9): <strong>4</strong>
+Sum of cubes: 100</pre><div class="test-label">Test 3: tool 2, n = 5. <span>(Easy, 12 marks)</span></div><pre class="run">Choose a tool (1 to 3): <strong>2</strong>
+Enter n (1 to 9): <strong>5</strong>
+Largest power of 2: 256</pre><div class="test-label">Test 4: tool 3, n = 6. <span>(Hard, 18 marks)</span></div><pre class="run">Choose a tool (1 to 3): <strong>3</strong>
+Enter n (1 to 9): <strong>6</strong>
+Even product pairs: 12</pre></div>
+```
+:::
+::: {.column .fragment .answer .acol width="50%"}
+**A full-mark solution**
+
+```{.cpp .code-a}
+// Power Tools: sum of cubes, largest power of 2 up to n*100, or pairs with an even product.
+#include <iostream>
+using namespace std;
+
+// Returns 1^3 + 2^3 + ... + n^3.
+int sumCubes(int n)
+{
+    int sum = 0;                               // running total of the cubes
+    for (int k = 1; k <= n; k++)
+        sum += k * k * k;
+    return sum;
+}
+
+// Returns the largest power of 2 that is <= n * 100.
+int largestPowerOfTwo(int n)
+{
+    int power = 1;                             // current power of 2
+    while (power * 2 <= n * 100)
+        power *= 2;
+    return power;
+}
+
+// Returns how many pairs i < j (1..n) have an even product i * j.
+int countEvenProductPairs(int n)
+{
+    int count = 0;                             // pairs found so far
+    for (int i = 1; i <= n; i++)
+        for (int j = i + 1; j <= n; j++)
+            if ((i * j) % 2 == 0)
+                count++;
+    return count;
+}
+
+int main()
+{
+    int tool;                                  // tool chosen by the user
+    cout << "Choose a tool (1 to 3): ";
+    cin >> tool;
+    if (tool < 1 || tool > 3)                  // reject an invalid tool
+    {
+        cout << "Invalid tool." << endl;
+        return 0;
+    }
+    int n;                                     // the number the tool works on
+    cout << "Enter n (1 to 9): ";
+    cin >> n;
+    switch (tool)                              // run the chosen tool and display its result
+    {
+    case 1:
+        cout << "Sum of cubes: " << sumCubes(n) << endl;
+        break;
+    case 2:
+        cout << "Largest power of 2: " << largestPowerOfTwo(n) << endl;
+        break;
+    case 3:
+        cout << "Even product pairs: " << countEvenProductPairs(n) << endl;
+        break;
+    }
+    return 0;
+}
+```
+
+
+:::
+::::
+
+::: {.notes}
+Required functions with the exact headers, no input/output inside them, and comments: purpose header, variables, main steps.
+:::

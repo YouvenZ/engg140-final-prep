@@ -1,0 +1,573 @@
+---
+title: "Practice final · Set 10"
+subtitle: "Part 1: Theory Q1-Q3 + bonus essay · Part 2: Coding Q1-Q2"
+title-slide-attributes:
+  data-background-gradient: "linear-gradient(135deg, #0b1530 0%, #14213d 45%, #1d4ed8 100%)"
+format:
+  revealjs:
+    theme: [simple, ../assets/slides.scss]
+    width: 1600
+    height: 900
+    margin: 0.04
+    slide-number: c/t
+    hash-type: number
+    transition: none
+    highlight-style: github
+    code-line-numbers: false
+    html-math-method: plain
+    include-after-body: ../assets/buttons.html
+    menu:
+      side: left
+    footer: "ENGG 140 final practice · 👁 Show solution (or →) · 🎲 Another version · S = notes · O = overview"
+---
+
+## How to use this deck {.howto}
+
+- ✏️ One slide = one exam question. Answer it **first**: on paper for Part 1 (theory), in your editor for Part 2 (coding).
+- 👁 **Show solution** (or →) reveals the answer; press it again to hide it.
+- 🎲 **Another version** opens the same question in another practice set: same skills, new problem.
+- ⏱ Real exam: Part 1 is 60 min for 100 marks (+10 bonus essay). Part 2: Coding Q1 ≈ 20 min, Q2 ≈ 15 min, with **5 marks per coding question for comments**.
+- 🖊 Read the verb: *write an algorithm* = pseudocode / flowchart, *write a program* = C++.
+
+## [Theory Q1]{.num} [A square plus a line · 20 marks]{.ttl} {.ex .fx .exam}
+
+[Counting work]{.tag .k-count} [Easy]{.tag .lvl .lvl-Easy}
+
+```{=html}
+<div class="qbar"><button class="show-sol">👁 Show solution</button><button class="another" title="The same question in another practice set">🎲 Another version</button></div>
+```
+:::: {.columns}
+::: {.column .qcol width="50%"}
+**Algorithm Q4**
+
+```text
+SET count = 0
+FOR i = 1 TO n
+    FOR j = 1 TO n
+        SET count = count + 1
+    ENDFOR
+ENDFOR
+FOR k = 1 TO n
+    SET count = count + 1
+ENDFOR
+OUTPUT count
+```
+
+**(a)** What does Algorithm Q4 output for n = 12? Explain how you found it. *(10 marks)*
+
+**(b)** A loop starts with SET k = n and repeats SET k = k / 2 (whole division) while k > 1. How many times does it run for n = 100? *(10 marks)*
+:::
+::: {.column .fragment .answer .acol width="50%"}
+**(a)** **156.** The nested loops run 12 x 12 = 144 times; the second loop comes after them (it is not inside) and adds 12: 144 + 12 = 156.
+
+**(b)** **6 times.** k takes 100, 50, 25, 12, 6, 3, 1: six divisions, then 1 > 1 is false.
+:::
+::::
+
+::: {.notes}
+Loops one after the other add their counts; loops one inside the other multiply them. Halving 100 reaches 1 in about log2(100), so 6 steps.
+:::
+
+## [Theory Q2(a)]{.num} [Groups and marks · 20 marks]{.ttl} {.ex .fx .exam}
+
+
+[Predict the output]{.tag .k-predict} [Easy]{.tag .lvl .lvl-Easy}
+
+```{=html}
+<div class="qbar"><button class="show-sol">👁 Show solution</button><button class="another" title="The same question in another practice set">🎲 Another version</button></div>
+```
+
+:::: {.columns}
+::: {.column .qcol width="52%"}
+Write the exact output of this program, one line for each comment (i) to (v).
+
+<span class="hint">(`#include` and `using namespace std;` not shown)</span>
+
+```{.cpp .code-q}
+int main()
+{
+    int students = 53;                     // students in the class
+    cout << students / 4 << " groups of 4, " << students % 4 << " extra" << endl;   // (i)
+
+    string course = "ENGG140";
+    cout << course.substr(0, 4) << " " << course.substr(4) << " " << course.length() << " " << course[6] << endl;   // (ii)
+
+    int sum = 0;
+    for (int i = 1; i <= 9; i += 2) sum += i;
+    cout << sum << endl;                   // (iii)
+
+    int mark = 95, tries = 0;
+    do { mark -= 8; tries++; } while (mark >= 80);
+    cout << tries << " " << mark << endl;  // (iv)
+
+    bool pass = (mark >= 80) || (tries == 2) && (sum > 25);
+    cout << pass << endl;                  // (v)
+    return 0;
+}
+```
+:::
+::: {.column .fragment .answer .acol width="48%"}
+**Output**
+
+```text
+13 groups of 4, 1 extra
+ENGG 140 7 0
+25
+2 79
+0
+```
+
+\(i) 13 * 4 = 52, 1 extra. (ii) substr(4) runs to the end; course[6] is the last character '0'. (iii) 1 + 3 + 5 + 7 + 9 = 25. (iv) 87, then 79 ends the loop. (v) false || (true && false) = 0, since 25 > 25 is false.
+:::
+::::
+
+::: {.notes}
+**Predict the output**: \(i) 13 * 4 = 52, 1 extra. (ii) substr(4) runs to the end; course[6] is the last character '0'. (iii) 1 + 3 + 5 + 7 + 9 = 25. (iv) 87, then 79 ends the loop. (v) false || (true && false) = 0, since 25 > 25 is false.
+:::
+
+## [Theory Q2(b)]{.num} [Double-sided printing · 25 marks]{.ttl} {.ex .fx .exam}
+
+[Write the program]{.tag .k-write} [Easy]{.tag .lvl .lvl-Easy}
+
+```{=html}
+<div class="qbar"><button class="show-sol">👁 Show solution</button><button class="another" title="The same question in another practice set">🎲 Another version</button></div>
+```
+:::: {.columns}
+::: {.column .qcol width="50%"}
+A printer prints **double-sided**: each sheet holds 2 pages. Write a complete C++ program that reads the number of
+pages, from 1 to 500 (ask again while it is out of range), and prints the sheets needed and the number of blank sides.
+For 37 it prints `19 sheets, blank sides: 1`.
+*Hint:* sheets = (pages + 1) / 2 rounds up; an odd number of pages leaves pages % 2 = 1 blank side.
+
+```{=html}
+<div class="tests"><b>Example runs</b> <span class="hint">(bold = typed by the user; each one is a separate run)</span><div class="test-label">Example 1 <span>(Easy, 10 marks)</span></div><pre class="run">Enter pages (1 to 500): <strong>37</strong>
+19 sheets, blank sides: 1</pre><div class="test-label">Example 2: invalid first. <span>(Medium, 15 marks)</span></div><pre class="run">Enter pages (1 to 500): <strong>0</strong>
+Enter pages (1 to 500): <strong>-3</strong>
+Enter pages (1 to 500): <strong>120</strong>
+60 sheets, blank sides: 0</pre></div>
+```
+:::
+::: {.column .fragment .answer .acol width="50%"}
+**A full-mark solution**
+
+```{.cpp .code-a}
+// Double-sided printing: reads a number of pages and prints sheets needed and blank sides.
+#include <iostream>
+using namespace std;
+
+int main()
+{
+    int pages;                             // pages typed by the user
+    cout << "Enter pages (1 to 500): ";
+    cin >> pages;
+    while (pages < 1 || pages > 500)       // ask again while out of range
+    {
+        cout << "Enter pages (1 to 500): ";
+        cin >> pages;
+    }
+    int sheets = (pages + 1) / 2;          // sheets needed (rounded up)
+    int blank = pages % 2;                 // 1 if the last back side is empty
+    cout << sheets << " sheets, blank sides: " << blank << endl;
+    return 0;
+}
+```
+
+37 pages need 18 full sheets plus one more for page 37, whose back stays blank. Adding 1 before / 2 rounds up only for odd page counts.
+:::
+::::
+
+::: {.notes}
+37 pages need 18 full sheets plus one more for page 37, whose back stays blank. Adding 1 before / 2 rounds up only for odd page counts.
+:::
+
+## [Theory Q3(a)]{.num} [Two values that differ by D · 25 marks]{.ttl} {.ex .fx .exam .v-start}
+
+[Design an algorithm]{.tag .k-concept} [Hard]{.tag .lvl .lvl-Hard}
+
+```{=html}
+<div class="qbar"><button class="show-sol">👁 Show solution</button><button class="another" title="The same question in another practice set">🎲 Another version</button></div>
+```
+:::: {.columns}
+::: {.column .qcol width="36%"}
+A list `A[0..n-1]` is sorted in **ascending** order and a number `D > 0` is given. The task is to decide whether
+two elements differ by exactly `D` (A[j] - A[i] = D with i < j). The idea uses two indices that both move **right**:
+
+- start with `i = 0` and `j = 1`;
+- while `j < n`, compute `diff = A[j] - A[i]`;
+- if `diff` equals D, output the two indices and stop; if `diff` is smaller than D, move `j` right (to make it bigger); otherwise move `i` right (to make it smaller);
+- if `j` reaches n, no such pair exists.
+
+**(a)** Write this algorithm in pseudocode and draw its flowchart. It must output "i and j" for the pair found, or "no pair". *(25 marks: pseudocode 15, flowchart 10)*
+:::
+::: {.column .fragment .answer .acol width="64%"}
+::: {.dual}
+::: {.d1}
+**Pseudocode**
+
+```text
+INPUT n, A[0..n-1], D
+SET i = 0
+SET j = 1
+WHILE j < n
+    SET diff = A[j] - A[i]
+    IF diff == D THEN
+        OUTPUT i, " and ", j
+        STOP
+    ELSE IF diff < D THEN
+        SET j = j + 1
+    ELSE
+        SET i = i + 1
+    ENDIF
+ENDWHILE
+OUTPUT "no pair"
+```
+:::
+::: {.d2}
+**Flowchart**
+
+```{mermaid}
+flowchart TD
+  S([Start]) --> I[/Input n, A, D/]
+  I --> Z["i = 0, j = 1"]
+  Z --> C{"j < n?"}
+  C -- no --> O1[/Output no pair/]
+  C -- yes --> F["diff = A[j] - A[i]"]
+  F --> D1{"diff == D?"}
+  D1 -- yes --> O2[/Output i and j/]
+  D1 -- no --> D2{"diff < D?"}
+  D2 -- yes --> J["j = j + 1"]
+  D2 -- no --> K["i = i + 1"]
+  J --> C
+  K --> C
+  O1 --> E([End])
+  O2 --> E
+```
+:::
+:::
+:::
+::::
+
+::: {.notes}
+A[4] - A[1] = 15 - 4 = 11. Moving j makes the difference bigger and moving i makes it smaller, so each index only goes right and the search takes at most about 2n steps, not n x n.
+:::
+
+## [Theory Q3(b)]{.num} [Two values that differ by D · 10 marks]{.ttl} {.ex .fx .exam .v-cont}
+
+[Trace it]{.tag .k-trace} [Hard]{.tag .lvl .lvl-Hard}
+
+```{=html}
+<div class="qbar"><button class="show-sol">👁 Show solution</button><button class="another" title="The same question in another practice set">🎲 Another version</button></div>
+```
+:::: {.columns}
+::: {.column .qcol width="50%"}
+A list `A[0..n-1]` is sorted in **ascending** order and a number `D > 0` is given. The task is to decide whether
+two elements differ by exactly `D` (A[j] - A[i] = D with i < j). The idea uses two indices that both move **right**:
+
+- start with `i = 0` and `j = 1`;
+- while `j < n`, compute `diff = A[j] - A[i]`;
+- if `diff` equals D, output the two indices and stop; if `diff` is smaller than D, move `j` right (to make it bigger); otherwise move `i` right (to make it smaller);
+- if `j` reaches n, no such pair exists.
+
+**(b)** Trace it on A = 1, 4, 6, 9, 15, 17 with D = 11: list i, j, A[i], A[j], diff and the decision at each step. *(10 marks)*
+:::
+::: {.column .fragment .answer .acol width="50%"}
+**Trace**
+
+| i | j | A[i] | A[j] | diff | decision |
+|---|---|---|---|---|---|
+| 0 | 1 | 1 | 4 | 3 | too small: j + 1 |
+| 0 | 2 | 1 | 6 | 5 | too small: j + 1 |
+| 0 | 3 | 1 | 9 | 8 | too small: j + 1 |
+| 0 | 4 | 1 | 15 | 14 | too big: i + 1 |
+| 1 | 4 | 4 | 15 | 11 | equal to D: stop |
+
+Result: **1 and 4**
+
+A[4] - A[1] = 15 - 4 = 11. Moving j makes the difference bigger and moving i makes it smaller, so each index only goes right and the search takes at most about 2n steps, not n x n.
+:::
+::::
+
+::: {.notes}
+A[4] - A[1] = 15 - 4 = 11. Moving j makes the difference bigger and moving i makes it smaller, so each index only goes right and the search takes at most about 2n steps, not n x n.
+:::
+
+## [Bonus]{.num} [Simple beats clever · +10 marks]{.ttl} {.ex .fx .exam .essay}
+
+[Essay]{.tag .k-concept} [Medium]{.tag .lvl .lvl-Medium}
+
+```{=html}
+<div class="qbar"><button class="show-sol">👁 Show solution</button><button class="another" title="The same question in another practice set">🎲 Another version</button></div>
+```
+:::: {.columns}
+::: {.column .qcol width="50%"}
+*Optional: its marks are added on top of the 100 marks of the paper.* Write an essay of about 10 to 12 sentences on this statement:
+
+> “The shortest, cleverest solution is the best one: a good programmer fits the whole idea into one line.”
+
+Your essay should:
+
+- explain what “clever” code is (packed expressions, tricks, unclear shortcuts) and what simple code is;
+- explain how clever code hides bugs, for example operator precedence or a side effect inside a condition;
+- explain why simple code is easier to trace, test and change;
+- say when a short solution is also the clearest, so shorter is not always worse;
+- give two concrete examples from two different labs, or your own examples.
+
+Write in continuous prose, not a bullet list.
+:::
+::: {.column .fragment .answer .acol width="50%"}
+**A model essay**
+
+Clever code packs several ideas into one line or relies on a trick that the reader must decode, while simple
+code takes one clear step per line, with names that say what each value means. A one-line condition such as
+`bool ok = a > 0 || b > 0 && c > 0;` looks neat, but `&&` is evaluated before `||`, so it means `a > 0 || (b > 0 && c > 0)`,
+which is not what most readers expect. Tricks such as `if (count++ > max)` hide a change of a variable inside a test, so a
+trace table has to track two things at once and errors slip through. Simple code is easier to trace because every row of
+the table matches one line, easier to test because each step can be checked, and easier to change when the task changes.
+In the selection lab I wrote the grade in one long nested `?:` expression; it compiled, but I could not see why 80 printed
+"C" until I rewrote it as an `if ... else if` chain and found that I had compared with `> 80` instead of `>= 80`. In the
+strings lab I tried to reverse a word with a single loop that swapped from both ends, and an off-by-one made it swap the
+middle letters twice; a simple loop that built a new string from the last index down to 0 worked first time. Shorter is not
+always worse: `total += price;` is both shorter and clearer than `total = total + price;`, and a standard name like `swap`
+explains itself. Likewise, a well-named function such as `linearSearch(list, n, key)` is one short line in `main`
+and still perfectly clear. The goal is not the fewest characters but the fewest surprises for the reader. So I disagree with the
+statement: the best solution is the one that is correct and that someone else can understand at first reading.
+
+**What earns the marks**
+
+- Contrasts clever and simple code (2)
+- How clever code hides bugs, with code (precedence or side effect) (2)
+- Simple code is easier to trace, test and change (2)
+- Balanced: short can also be clear (2)
+- Two concrete examples, continuous prose (2)
+:::
+::::
+
+::: {.notes}
+Plan 5 short paragraphs, one per bullet, each with a concrete example.
+:::
+
+## [Coding Q1]{.num} [Weekly Steps · 50 marks]{.ttl} {.ex .fx .exam}
+
+[Write the program]{.tag .k-write} [Easy]{.tag .lvl .lvl-Easy}
+
+```{=html}
+<div class="qbar"><button class="show-sol">👁 Show solution</button><button class="another" title="The same question in another practice set">🎲 Another version</button></div>
+```
+:::: {.columns}
+::: {.column .qcol width="50%"}
+Sort the weekly step counts of a walker (in thousands of steps), or check that every week beat a goal.
+
+**Input**
+
+- Ask "Enter number of weeks (1 to 10): ". If it is not from 1 to 10, display "Invalid number of weeks." and end.
+- Otherwise ask "Enter the steps in thousands: " and read one integer for each week, then ask "Choose report (1 to 2): ". Assume the report is valid.
+
+**What your program must do**
+
+- Read the values into an array in `main`. The functions do not read input or display anything; `main` does that.
+- `bubbleSortDescending` sorts the first n elements from the **highest to the lowest** using **bubble sort** (your own code; no library sort).
+- `allAbove` returns true if **every one** of the first n elements is strictly greater than goal, and false otherwise.
+- Report 1: sort and display "Sorted:" followed by the values, each one after a space.
+- Report 2: ask "Enter goal: ". Display "Every week was above the goal." or "Not every week was above the goal."
+
+```{=html}
+<div class="req"><b>Required functions</b> (exact names, parameters and return types):<ul><li><code>void bubbleSortDescending(int list[], int n)</code></li><li><code>bool allAbove(const int list[], int n, int goal)</code></li></ul></div><div class="tests"><b>Published tests</b> <span class="hint">(bold = typed by the user; each one is a separate run)</span><div class="test-label">Test 1: 11 weeks. <span>(Easy, 3 marks)</span></div><pre class="run">Enter number of weeks (1 to 10): <strong>11</strong>
+Invalid number of weeks.</pre><div class="test-label">Test 2: report 2, every week above. <span>(Easy, 14 marks)</span></div><pre class="run">Enter number of weeks (1 to 10): <strong>4</strong>
+Enter the steps in thousands: <strong>52</strong> <strong>61</strong> <strong>48</strong> <strong>70</strong>
+Choose report (1 to 2): <strong>2</strong>
+Enter goal: <strong>45</strong>
+Every week was above the goal.</pre><div class="test-label">Test 3: report 2, one week below. <span>(Easy, 11 marks)</span></div><pre class="run">Enter number of weeks (1 to 10): <strong>5</strong>
+Enter the steps in thousands: <strong>52</strong> <strong>61</strong> <strong>40</strong> <strong>70</strong> <strong>55</strong>
+Choose report (1 to 2): <strong>2</strong>
+Enter goal: <strong>45</strong>
+Not every week was above the goal.</pre><div class="test-label">Test 4: report 1, equal values. <span>(Hard, 17 marks)</span></div><pre class="run">Enter number of weeks (1 to 10): <strong>6</strong>
+Enter the steps in thousands: <strong>48</strong> <strong>63</strong> <strong>48</strong> <strong>55</strong> <strong>63</strong> <strong>39</strong>
+Choose report (1 to 2): <strong>1</strong>
+Sorted: 63 63 55 48 48 39</pre></div>
+```
+:::
+::: {.column .fragment .answer .acol width="50%"}
+**A full-mark solution**
+
+```{.cpp .code-a}
+// Weekly Steps: sorts up to 10 weekly step counts or checks that every week beat a goal.
+#include <iostream>
+using namespace std;
+
+// Sorts the first n values from highest to lowest (bubble sort).
+void bubbleSortDescending(int list[], int n)
+{
+    for (int pass = 0; pass < n - 1; pass++)   // each pass moves the smallest remaining value to the end
+        for (int j = 0; j < n - 1 - pass; j++)
+            if (list[j] < list[j + 1])         // neighbours in the wrong order: swap them
+            {
+                int temp = list[j];
+                list[j] = list[j + 1];
+                list[j + 1] = temp;
+            }
+}
+
+// Returns true if every one of the first n values is greater than goal.
+bool allAbove(const int list[], int n, int goal)
+{
+    for (int i = 0; i < n; i++)
+        if (list[i] <= goal)                   // one week not above the goal is enough
+            return false;
+    return true;
+}
+
+int main()
+{
+    int n;                                     // number of weeks
+    cout << "Enter number of weeks (1 to 10): ";
+    cin >> n;
+    if (n < 1 || n > 10)                       // reject an invalid count
+    {
+        cout << "Invalid number of weeks." << endl;
+        return 0;
+    }
+    int steps[10];                             // steps of each week in thousands
+    cout << "Enter the steps in thousands: ";
+    for (int i = 0; i < n; i++)
+        cin >> steps[i];
+    int report;                                // 1 = sorted list, 2 = goal check
+    cout << "Choose report (1 to 2): ";
+    cin >> report;
+    if (report == 1)                           // report 1: sort and display
+    {
+        bubbleSortDescending(steps, n);
+        cout << "Sorted:";
+        for (int i = 0; i < n; i++)
+            cout << " " << steps[i];
+        cout << endl;
+    }
+    else                                       // report 2: check the goal
+    {
+        int goal;                              // goal typed by the user
+        cout << "Enter goal: ";
+        cin >> goal;
+        if (allAbove(steps, n, goal))
+            cout << "Every week was above the goal." << endl;
+        else
+            cout << "Not every week was above the goal." << endl;
+    }
+    return 0;
+}
+```
+
+
+:::
+::::
+
+::: {.notes}
+Required functions with the exact headers, no input/output inside them, and comments: purpose header, variables, main steps.
+:::
+
+## [Coding Q2]{.num} [Pattern Tools · 50 marks]{.ttl} {.ex .fx .exam}
+
+[Write the program]{.tag .k-write} [Medium]{.tag .lvl .lvl-Medium}
+
+```{=html}
+<div class="qbar"><button class="show-sol">👁 Show solution</button><button class="another" title="The same question in another practice set">🎲 Another version</button></div>
+```
+:::: {.columns}
+::: {.column .qcol width="50%"}
+Write a menu program with three tools about number patterns.
+
+**Input**
+
+- Ask "Choose a tool (1 to 3): ". If it is not from 1 to 3, display "Invalid tool." and end.
+- Otherwise ask "Enter n (1 to 9): " and read n. Assume n is valid.
+
+**What your program must do**
+
+- Use a `switch` on the tool number in `main`. The functions do not read input or display anything; `main` does that.
+- Tool 1: a pyramid has n rows and row r has 2r - 1 stars (1, 3, 5, ...). `countStars` returns the total number of stars, counting them one by one with two nested loops (do not draw them). Display "Stars: " and the result.
+- Tool 2: row n of the times table is n×1, n×2, ..., n×n. `rowSum` returns the sum of that row (use a loop). Display "Row sum: " and the result.
+- Tool 3: `countOddPairs` returns how many pairs (i, j) with 1 <= i < j <= n have both i and j odd. Use two nested `for` loops. Display "Odd pairs: " and the result.
+
+```{=html}
+<div class="req"><b>Required functions</b> (exact names, parameters and return types):<ul><li><code>int countStars(int n)</code></li><li><code>int rowSum(int n)</code></li><li><code>int countOddPairs(int n)</code></li></ul></div><div class="tests"><b>Published tests</b> <span class="hint">(bold = typed by the user; each one is a separate run)</span><div class="test-label">Test 1: tool 5. <span>(Easy, 3 marks)</span></div><pre class="run">Choose a tool (1 to 3): <strong>5</strong>
+Invalid tool.</pre><div class="test-label">Test 2: tool 1, n = 5. <span>(Easy, 12 marks)</span></div><pre class="run">Choose a tool (1 to 3): <strong>1</strong>
+Enter n (1 to 9): <strong>5</strong>
+Stars: 25</pre><div class="test-label">Test 3: tool 2, n = 4. <span>(Easy, 12 marks)</span></div><pre class="run">Choose a tool (1 to 3): <strong>2</strong>
+Enter n (1 to 9): <strong>4</strong>
+Row sum: 40</pre><div class="test-label">Test 4: tool 3, n = 9. <span>(Hard, 18 marks)</span></div><pre class="run">Choose a tool (1 to 3): <strong>3</strong>
+Enter n (1 to 9): <strong>9</strong>
+Odd pairs: 10</pre></div>
+```
+:::
+::: {.column .fragment .answer .acol width="50%"}
+**A full-mark solution**
+
+```{.cpp .code-a}
+// Pattern Tools: stars in a pyramid, sum of a times-table row, or pairs of odd numbers.
+#include <iostream>
+using namespace std;
+
+// Returns the stars in a pyramid of n rows (row r has 2r - 1 stars).
+int countStars(int n)
+{
+    int stars = 0;                             // stars counted so far
+    for (int r = 1; r <= n; r++)
+        for (int s = 1; s <= 2 * r - 1; s++)
+            stars++;
+    return stars;
+}
+
+// Returns n*1 + n*2 + ... + n*n.
+int rowSum(int n)
+{
+    int sum = 0;                               // running total of the row
+    for (int k = 1; k <= n; k++)
+        sum += n * k;
+    return sum;
+}
+
+// Returns how many pairs i < j (1..n) have both i and j odd.
+int countOddPairs(int n)
+{
+    int count = 0;                             // pairs found so far
+    for (int i = 1; i <= n; i++)
+        for (int j = i + 1; j <= n; j++)
+            if (i % 2 == 1 && j % 2 == 1)
+                count++;
+    return count;
+}
+
+int main()
+{
+    int tool;                                  // tool chosen by the user
+    cout << "Choose a tool (1 to 3): ";
+    cin >> tool;
+    if (tool < 1 || tool > 3)                  // reject an invalid tool
+    {
+        cout << "Invalid tool." << endl;
+        return 0;
+    }
+    int n;                                     // the number the tool works on
+    cout << "Enter n (1 to 9): ";
+    cin >> n;
+    switch (tool)                              // run the chosen tool and display its result
+    {
+    case 1:
+        cout << "Stars: " << countStars(n) << endl;
+        break;
+    case 2:
+        cout << "Row sum: " << rowSum(n) << endl;
+        break;
+    case 3:
+        cout << "Odd pairs: " << countOddPairs(n) << endl;
+        break;
+    }
+    return 0;
+}
+```
+
+
+:::
+::::
+
+::: {.notes}
+Required functions with the exact headers, no input/output inside them, and comments: purpose header, variables, main steps.
+:::

@@ -7,66 +7,76 @@ title-block-style: none
 
 ```{=html}
 <div class="hero">
-  <div class="hero-kicker">ENGG 140 · Introduction to Programming (C++)</div>
+  <div class="hero-kicker">ENGG 140 · Introduction to Programming · Final exam</div>
   <h1 class="hero-title">Final exam practice</h1>
-  <p class="hero-sub">149 exercises in 12 slide decks. One exercise per slide, the answer on the next click,
-  a full explanation in the speaker notes. Every answer was checked by compiling and running the code.</p>
+  <p class="hero-sub">10 practice finals in the exact format of the final: Part 1 on paper (counting work, C++ on paper,
+  designing an algorithm, bonus essay) and Part 2 on the computer (two coding questions with required functions).
+  One question per slide, the solution behind a button. Every program and every trace was compiled and run.</p>
   <div class="hero-stats">
-    <div><b>149</b><span>exercises</span></div>
-    <div><b>12</b><span>decks</span></div>
-    <div><b>39</b><span>easy</span></div>
-    <div><b>82</b><span>medium</span></div>
-    <div><b>28</b><span>hard</span></div>
+    <div><b>10</b><span>practice finals</span></div>
+    <div><b>70</b><span>questions</span></div>
+    <div><b>100</b><span>theory marks</span></div>
+    <div><b>+10</b><span>bonus essay</span></div>
+    <div><b>100</b><span>coding marks</span></div>
   </div>
-  <a class="hero-btn" href="decks/12-mock-final.html">Take the mock final →</a>
-  <a class="hero-btn ghost" href="decks/08-arrays.html">Start with arrays</a>
+  <a class="hero-btn" href="decks/set-01.html">Start practice final 1 →</a>
+  <a class="hero-btn ghost" id="random-set" href="decks/set-01.html">🎲 Random practice final</a>
 </div>
+<script>document.getElementById('random-set').href = 'decks/set-' + String(1 + Math.floor(Math.random() * 10)).padStart(2, '0') + '.html';</script>
 ```
 
-## Final topics <span class="part-badge new">new</span>
+## Full practice finals <span class="part-badge new">one set = the whole exam</span>
 
 ```{=html}
 <div class="deck-grid">
-<a class="deck-card" href="decks/08-arrays.html"><div class="deck-top"><span class="deck-icon">📦</span><span class="deck-num">Deck 8</span><span class="deck-count">14 exercises</span></div><div class="deck-title">Arrays and vectors</div><div class="deck-pitch">1D arrays, vectors, sums, min/max, counting</div><div class="deck-chips"><span class="chip k-predict">Predict 5</span> <span class="chip k-write">Write 4</span> <span class="chip k-bug">Find 2</span> <span class="chip k-trace">Trace 2</span> <span class="chip k-count">Count 1</span></div></a>
-<a class="deck-card" href="decks/09-2d-arrays.html"><div class="deck-top"><span class="deck-icon">🧮</span><span class="deck-num">Deck 9</span><span class="deck-count">11 exercises</span></div><div class="deck-title">2D arrays and tables</div><div class="deck-pitch">Tables, rows and columns, nested loops</div><div class="deck-chips"><span class="chip k-predict">Predict 4</span> <span class="chip k-write">Write 3</span> <span class="chip k-bug">Find 2</span> <span class="chip k-trace">Trace 1</span> <span class="chip k-count">Count 1</span></div></a>
-<a class="deck-card" href="decks/10-search-sort.html"><div class="deck-top"><span class="deck-icon">🔎</span><span class="deck-num">Deck 10</span><span class="deck-count">12 exercises</span></div><div class="deck-title">Searching and sorting</div><div class="deck-pitch">Linear and binary search, bubble and selection sort</div><div class="deck-chips"><span class="chip k-predict">Predict 3</span> <span class="chip k-write">Write 3</span> <span class="chip k-bug">Find 2</span> <span class="chip k-trace">Trace 3</span> <span class="chip k-concept">Think 1</span></div></a>
-<a class="deck-card" href="decks/11-functions-2.html"><div class="deck-top"><span class="deck-icon">🪆</span><span class="deck-num">Deck 11</span><span class="deck-count">13 exercises</span></div><div class="deck-title">Functions II: references, arrays as parameters, recursion</div><div class="deck-pitch">References, arrays as parameters, recursion</div><div class="deck-chips"><span class="chip k-predict">Predict 5</span> <span class="chip k-write">Write 4</span> <span class="chip k-bug">Find 2</span> <span class="chip k-trace">Trace 1</span> <span class="chip k-count">Count 1</span></div></a>
-<a class="deck-card" href="decks/12-mock-final.html"><div class="deck-top"><span class="deck-icon">🎓</span><span class="deck-num">Deck 12</span><span class="deck-count">10 exercises</span></div><div class="deck-title">Mock final: mixed exercises</div><div class="deck-pitch">Full mock final: everything mixed</div><div class="deck-chips"><span class="chip k-predict">Predict 3</span> <span class="chip k-write">Write 4</span> <span class="chip k-bug">Find 1</span> <span class="chip k-trace">Trace 2</span></div></a>
+<a class="deck-card" href="decks/set-01.html"><div class="deck-top"><span class="deck-icon">📝</span><span class="deck-num">Practice final 1</span><span class="deck-count">8 slides</span></div><div class="deck-title">Reverse a list in place</div><div class="deck-pitch">Coding: Marathon Times · Square Tools</div></a>
+<a class="deck-card" href="decks/set-02.html"><div class="deck-top"><span class="deck-icon">📝</span><span class="deck-num">Practice final 2</span><span class="deck-count">8 slides</span></div><div class="deck-title">Is the word a palindrome?</div><div class="deck-pitch">Coding: Room Temperatures · Odd Number Tools</div></a>
+<a class="deck-card" href="decks/set-03.html"><div class="deck-top"><span class="deck-icon">📝</span><span class="deck-num">Practice final 3</span><span class="deck-count">8 slides</span></div><div class="deck-title">Binary search for a code</div><div class="deck-pitch">Coding: Club Member Ages · Divisor Tools</div></a>
+<a class="deck-card" href="decks/set-04.html"><div class="deck-top"><span class="deck-icon">📝</span><span class="deck-num">Practice final 4</span><span class="deck-count">8 slides</span></div><div class="deck-title">Is the list a mountain?</div><div class="deck-pitch">Coding: Goals per Match · Sequence Tools</div></a>
+<a class="deck-card" href="decks/set-05.html"><div class="deck-top"><span class="deck-icon">📝</span><span class="deck-num">Practice final 5</span><span class="deck-count">8 slides</span></div><div class="deck-title">Count the values in a range</div><div class="deck-pitch">Coding: Book Page Counts · Counting Tools</div></a>
+<a class="deck-card" href="decks/set-06.html"><div class="deck-top"><span class="deck-icon">📝</span><span class="deck-num">Practice final 6</span><span class="deck-count">8 slides</span></div><div class="deck-title">Common values of two sorted lists</div><div class="deck-pitch">Coding: Fuel Prices · Power Tools</div></a>
+<a class="deck-card" href="decks/set-07.html"><div class="deck-top"><span class="deck-icon">📝</span><span class="deck-num">Practice final 7</span><span class="deck-count">8 slides</span></div><div class="deck-title">Count the different values</div><div class="deck-pitch">Coding: Exam Durations · Multiples and Gaps</div></a>
+<a class="deck-card" href="decks/set-08.html"><div class="deck-top"><span class="deck-icon">📝</span><span class="deck-num">Practice final 8</span><span class="deck-count">8 slides</span></div><div class="deck-title">One pass of bubble sort</div><div class="deck-pitch">Coding: Plant Heights · Series, Time and Grid</div></a>
+<a class="deck-card" href="decks/set-09.html"><div class="deck-top"><span class="deck-icon">📝</span><span class="deck-num">Practice final 9</span><span class="deck-count">8 slides</span></div><div class="deck-title">The cheapest offer</div><div class="deck-pitch">Coding: Delivery Times · Square and Odd Tools</div></a>
+<a class="deck-card" href="decks/set-10.html"><div class="deck-top"><span class="deck-icon">📝</span><span class="deck-num">Practice final 10</span><span class="deck-count">8 slides</span></div><div class="deck-title">Two values that differ by D</div><div class="deck-pitch">Coding: Weekly Steps · Pattern Tools</div></a>
 </div>
 ```
 
-## Midterm topics <span class="part-badge review">review</span>
+## Drill one question <span class="part-badge review">10 versions each</span>
+
+### Part 1 · Theory
 
 ```{=html}
 <div class="deck-grid">
-<a class="deck-card" href="decks/01-basics.html"><div class="deck-top"><span class="deck-icon">🔢</span><span class="deck-num">Deck 1</span><span class="deck-count">14 exercises</span></div><div class="deck-title">Basics: variables, input/output, arithmetic</div><div class="deck-pitch">Types, input/output, integer division, casts</div><div class="deck-chips"><span class="chip k-predict">Predict 6</span> <span class="chip k-write">Write 5</span> <span class="chip k-bug">Find 1</span> <span class="chip k-trace">Trace 1</span> <span class="chip k-concept">Think 1</span></div></a>
-<a class="deck-card" href="decks/02-conditions.html"><div class="deck-top"><span class="deck-icon">🔀</span><span class="deck-num">Deck 2</span><span class="deck-count">15 exercises</span></div><div class="deck-title">Conditions: if, else, logical operators, switch</div><div class="deck-pitch">if / else if, logical operators, switch</div><div class="deck-chips"><span class="chip k-predict">Predict 6</span> <span class="chip k-write">Write 6</span> <span class="chip k-bug">Find 2</span> <span class="chip k-concept">Think 1</span></div></a>
-<a class="deck-card" href="decks/03-loops.html"><div class="deck-top"><span class="deck-icon">🔁</span><span class="deck-num">Deck 3</span><span class="deck-count">18 exercises</span></div><div class="deck-title">Loops: for, while, do-while, nested loops</div><div class="deck-pitch">for, while, do-while, nested loops, break</div><div class="deck-chips"><span class="chip k-predict">Predict 5</span> <span class="chip k-write">Write 7</span> <span class="chip k-bug">Find 3</span> <span class="chip k-trace">Trace 1</span> <span class="chip k-count">Count 2</span></div></a>
-<a class="deck-card" href="decks/04-functions.html"><div class="deck-top"><span class="deck-icon">🧩</span><span class="deck-num">Deck 4</span><span class="deck-count">12 exercises</span></div><div class="deck-title">Functions</div><div class="deck-pitch">Parameters, return values, scope</div><div class="deck-chips"><span class="chip k-predict">Predict 5</span> <span class="chip k-write">Write 5</span> <span class="chip k-bug">Find 1</span> <span class="chip k-concept">Think 1</span></div></a>
-<a class="deck-card" href="decks/05-strings.html"><div class="deck-top"><span class="deck-icon">🔤</span><span class="deck-num">Deck 5</span><span class="deck-count">10 exercises</span></div><div class="deck-title">Strings and characters</div><div class="deck-pitch">string methods, characters, loops over text</div><div class="deck-chips"><span class="chip k-predict">Predict 5</span> <span class="chip k-write">Write 5</span></div></a>
-<a class="deck-card" href="decks/06-problem-solving.html"><div class="deck-top"><span class="deck-icon">🧠</span><span class="deck-num">Deck 6</span><span class="deck-count">10 exercises</span></div><div class="deck-title">Problem solving: trace, pseudocode, flowcharts, loop work</div><div class="deck-pitch">Tracing, pseudocode, flowcharts, counting work</div><div class="deck-chips"><span class="chip k-write">Write 1</span> <span class="chip k-trace">Trace 2</span> <span class="chip k-count">Count 3</span> <span class="chip k-concept">Think 4</span></div></a>
-<a class="deck-card" href="decks/07-mock-midterm.html"><div class="deck-top"><span class="deck-icon">📝</span><span class="deck-num">Deck 7</span><span class="deck-count">10 exercises</span></div><div class="deck-title">Mock midterm: mixed exercises</div><div class="deck-pitch">Mixed exam-style review of the first half</div><div class="deck-chips"><span class="chip k-predict">Predict 2</span> <span class="chip k-write">Write 4</span> <span class="chip k-bug">Find 2</span> <span class="chip k-trace">Trace 2</span></div></a>
+<a class="deck-card" href="decks/q-theory-q1.html"><div class="deck-top"><span class="deck-icon">🔢</span><span class="deck-num">Theory Q1</span><span class="deck-count">20 marks</span></div><div class="deck-title">Counting work: nested loops, doubling and halving loops</div><div class="deck-pitch">10 versions</div></a>
+<a class="deck-card" href="decks/q-theory-q2a.html"><div class="deck-top"><span class="deck-icon">🧠</span><span class="deck-num">Theory Q2(a)</span><span class="deck-count">20 marks</span></div><div class="deck-title">C++ on paper: write the exact output (i) to (v)</div><div class="deck-pitch">10 versions</div></a>
+<a class="deck-card" href="decks/q-theory-q2b.html"><div class="deck-top"><span class="deck-icon">✍️</span><span class="deck-num">Theory Q2(b)</span><span class="deck-count">25 marks</span></div><div class="deck-title">C++ on paper: write a complete program</div><div class="deck-pitch">10 versions</div></a>
+<a class="deck-card" href="decks/q-theory-q3.html"><div class="deck-top"><span class="deck-icon">🧭</span><span class="deck-num">Theory Q3</span><span class="deck-count">35 marks</span></div><div class="deck-title">Design an algorithm: pseudocode, flowchart and trace</div><div class="deck-pitch">10 versions</div></a>
+<a class="deck-card" href="decks/q-bonus.html"><div class="deck-top"><span class="deck-icon">⭐</span><span class="deck-num">Bonus</span><span class="deck-count">+10 marks</span></div><div class="deck-title">Essay about programming (optional)</div><div class="deck-pitch">10 versions</div></a>
 </div>
 ```
 
-## How to study with it
+### Part 2 · Coding
+
+```{=html}
+<div class="deck-grid">
+<a class="deck-card" href="decks/q-coding-q1.html"><div class="deck-top"><span class="deck-icon">🔎</span><span class="deck-num">Coding Q1</span><span class="deck-count">50 marks</span></div><div class="deck-title">Search and sort an array with required functions</div><div class="deck-pitch">10 versions</div></a>
+<a class="deck-card" href="decks/q-coding-q2.html"><div class="deck-top"><span class="deck-icon">🧰</span><span class="deck-num">Coding Q2</span><span class="deck-count">50 marks</span></div><div class="deck-title">A switch that calls tool functions with loops</div><div class="deck-pitch">10 versions</div></a>
+</div>
+```
+
+## How the final works
 
 ::: {.grid}
 ::: {.g-col-12 .g-col-md-4}
-**1 · Try first.** Do each exercise on paper or in your editor before pressing **→**. Reading answers is not practice.
+**Part 1 · Theory (60 min, 100 marks).** Q1 counting work (20), Q2 C++ on paper (45), Q3 design an algorithm (35), plus an optional essay (+10). Closed book, in pen. Show your working: no reasoning, no method marks.
 :::
 ::: {.g-col-12 .g-col-md-4}
-**2 · Read the why.** Press **S** for the explanation. Write down every mistake pattern you make (int division, off-by-one, `=` vs `==` ...).
+**Read the verb.** *Write an algorithm* means pseudocode (and a flowchart if asked); *write a program* means C++. A trace table lists every check of the loop, not only the result.
 :::
 ::: {.g-col-12 .g-col-md-4}
-**3 · Time yourself.** Do the mock final in one sitting, then redo the decks where you lost points.
+**Part 2 · Coding.** Use the required functions with the exact names, parameters and return types: the code is tested automatically. Results must be computed from the input. 5 marks per question for comments.
 :::
 :::
 
-**Keys in a deck:** → reveal / next · **S** notes · **O** overview · **F** full screen · **M** menu.
-
-::: {.callout-tip}
-## Print or save as PDF
-Open a deck, add `?print-pdf` to the address (before any `#`), then print to PDF from the browser:
-each slide becomes a page with its answer shown.
-:::
+**Keys in a deck:** 👁 or → = solution · 🎲 = another version · **S** notes · **O** overview · **F** full screen.

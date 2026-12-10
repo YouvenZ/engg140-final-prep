@@ -1,0 +1,573 @@
+---
+title: "Practice final · Set 7"
+subtitle: "Part 1: Theory Q1-Q3 + bonus essay · Part 2: Coding Q1-Q2"
+title-slide-attributes:
+  data-background-gradient: "linear-gradient(135deg, #0b1530 0%, #14213d 45%, #1d4ed8 100%)"
+format:
+  revealjs:
+    theme: [simple, ../assets/slides.scss]
+    width: 1600
+    height: 900
+    margin: 0.04
+    slide-number: c/t
+    hash-type: number
+    transition: none
+    highlight-style: github
+    code-line-numbers: false
+    html-math-method: plain
+    include-after-body: ../assets/buttons.html
+    menu:
+      side: left
+    footer: "ENGG 140 final practice · 👁 Show solution (or →) · 🎲 Another version · S = notes · O = overview"
+---
+
+## How to use this deck {.howto}
+
+- ✏️ One slide = one exam question. Answer it **first**: on paper for Part 1 (theory), in your editor for Part 2 (coding).
+- 👁 **Show solution** (or →) reveals the answer; press it again to hide it.
+- 🎲 **Another version** opens the same question in another practice set: same skills, new problem.
+- ⏱ Real exam: Part 1 is 60 min for 100 marks (+10 bonus essay). Part 2: Coding Q1 ≈ 20 min, Q2 ≈ 15 min, with **5 marks per coding question for comments**.
+- 🖊 Read the verb: *write an algorithm* = pseudocode / flowchart, *write a program* = C++.
+
+## [Theory Q1]{.num} [Multiples of 3 in a table · 20 marks]{.ttl} {.ex .fx .exam}
+
+[Counting work]{.tag .k-count} [Medium]{.tag .lvl .lvl-Medium}
+
+```{=html}
+<div class="qbar"><button class="show-sol">👁 Show solution</button><button class="another" title="The same question in another practice set">🎲 Another version</button></div>
+```
+:::: {.columns}
+::: {.column .qcol width="50%"}
+**Algorithm M8**
+
+```text
+SET count = 0
+FOR i = 1 TO n
+    FOR j = 1 TO n
+        IF (i * j) MOD 3 = 0 THEN
+            SET count = count + 1
+        ENDIF
+    ENDFOR
+ENDFOR
+OUTPUT count
+```
+
+**(a)** What does Algorithm M8 output for n = 6? Explain how you found it. *(10 marks)*
+
+**(b)** A loop starts with SET j = 1 and repeats SET j = j * 2 while j <= n. How many times does it run for n = 32? *(10 marks)*
+:::
+::: {.column .fragment .answer .acol width="50%"}
+**(a)** **20.** i * j is a multiple of 3 when i or j is 3 or 6. For i = 3 and i = 6 all 6 values of j count (12); for the other 4 values of i only j = 3 and j = 6 count (4 x 2 = 8): 12 + 8 = 20.
+
+**(b)** **6 times.** j takes 1, 2, 4, 8, 16, 32, 64: with <= the loop also runs for j = 32, so six doublings, then 64 <= 32 is false.
+:::
+::::
+
+::: {.notes}
+Another way for (a): 36 cells minus the 4 x 4 = 16 cells where neither i nor j is a multiple of 3 gives 20. With <= and n a power of 2 the loop runs one extra time.
+:::
+
+## [Theory Q2(a)]{.num} [Bottles, emails and Fibonacci · 20 marks]{.ttl} {.ex .fx .exam}
+
+
+[Predict the output]{.tag .k-predict} [Hard]{.tag .lvl .lvl-Hard}
+
+```{=html}
+<div class="qbar"><button class="show-sol">👁 Show solution</button><button class="another" title="The same question in another practice set">🎲 Another version</button></div>
+```
+
+:::: {.columns}
+::: {.column .qcol width="52%"}
+Write the exact output of this program, one line for each comment (i) to (v).
+
+<span class="hint">(`#include` and `using namespace std;` not shown)</span>
+
+```{.cpp .code-q}
+int main()
+{
+    int ml = 2680;                         // water in millilitres
+    cout << ml / 1000 << " " << ml % 1000 / 250 << " " << ml % 1000 % 250 << endl;   // (i)
+
+    string email = "lab7@engg.ae";
+    int at = email.find('@');
+    cout << email.length() << " " << at << " " << email.substr(at + 1) << " " << email[at - 1] << endl;   // (ii)
+
+    int a = 1, b = 1, count = 0;
+    while (b < 20) { int c = a + b; a = b; b = c; count++; }
+    cout << count << " " << b << endl;     // (iii)
+
+    int x = 50;
+    do { x = x - x / 3; } while (x > 20);
+    cout << x << endl;                     // (iv)
+
+    bool r = !(x > 15) || (count == 6) && (a + b == 34);
+    cout << r << endl;                     // (v)
+    return 0;
+}
+```
+:::
+::: {.column .fragment .answer .acol width="48%"}
+**Output**
+
+```text
+2 2 180
+12 4 engg.ae 7
+6 21
+16
+1
+```
+
+\(i) / and % have the same precedence, left to right: 680 / 250 = 2 and 680 % 250 = 180. (ii) '@' is at index 4; email[3] is '7'. (iii) b goes 2, 3, 5, 8, 13, 21 in 6 steps. (iv) 50 - 16 = 34, 34 - 11 = 23, 23 - 7 = 16. (v) !(true) = false; && first: true && (13 + 21 == 34) = true; false || true = 1.
+:::
+::::
+
+::: {.notes}
+**Predict the output**: \(i) / and % have the same precedence, left to right: 680 / 250 = 2 and 680 % 250 = 180. (ii) '@' is at index 4; email[3] is '7'. (iii) b goes 2, 3, 5, 8, 13, 21 in 6 steps. (iv) 50 - 16 = 34, 34 - 11 = 23, 23 - 7 = 16. (v) !(true) = false; && first: true && (13 + 21 == 34) = true; false || true = 1.
+:::
+
+## [Theory Q2(b)]{.num} [Laps of the track · 25 marks]{.ttl} {.ex .fx .exam}
+
+[Write the program]{.tag .k-write} [Medium]{.tag .lvl .lvl-Medium}
+
+```{=html}
+<div class="qbar"><button class="show-sol">👁 Show solution</button><button class="another" title="The same question in another practice set">🎲 Another version</button></div>
+```
+:::: {.columns}
+::: {.column .qcol width="50%"}
+A running track is **400 m** long. Write a complete C++ program that reads the distance a runner covered in metres
+(ask again while it is 0 or negative) and prints the number of full laps and the metres of the last unfinished lap.
+For 3000 it prints `7 laps and 200 m`.
+*Hint:* / 400 gives the full laps and % 400 the metres left.
+
+```{=html}
+<div class="tests"><b>Example runs</b> <span class="hint">(bold = typed by the user; each one is a separate run)</span><div class="test-label">Example 1 <span>(Easy, 10 marks)</span></div><pre class="run">Enter metres: <strong>3000</strong>
+7 laps and 200 m</pre><div class="test-label">Example 2: invalid first. <span>(Medium, 15 marks)</span></div><pre class="run">Enter metres: <strong>-5</strong>
+Enter metres: <strong>0</strong>
+Enter metres: <strong>1600</strong>
+4 laps and 0 m</pre></div>
+```
+:::
+::: {.column .fragment .answer .acol width="50%"}
+**A full-mark solution**
+
+```{.cpp .code-a}
+// Laps of the track: reads a distance in metres and prints full 400 m laps and metres left.
+#include <iostream>
+using namespace std;
+
+int main()
+{
+    int metres;                            // distance typed by the user
+    cout << "Enter metres: ";
+    cin >> metres;
+    while (metres <= 0)                    // ask again while invalid
+    {
+        cout << "Enter metres: ";
+        cin >> metres;
+    }
+    int laps = metres / 400;               // full laps
+    int left = metres % 400;               // metres of the last lap
+    cout << laps << " laps and " << left << " m" << endl;
+    return 0;
+}
+```
+
+7 * 400 = 2800, so 3000 m is 7 laps with 200 m left. Both 0 and -5 are rejected by the condition metres <= 0.
+:::
+::::
+
+::: {.notes}
+7 * 400 = 2800, so 3000 m is 7 laps with 200 m left. Both 0 and -5 are rejected by the condition metres <= 0.
+:::
+
+## [Theory Q3(a)]{.num} [Count the different values · 25 marks]{.ttl} {.ex .fx .exam .v-start}
+
+[Design an algorithm]{.tag .k-concept} [Easy]{.tag .lvl .lvl-Easy}
+
+```{=html}
+<div class="qbar"><button class="show-sol">👁 Show solution</button><button class="another" title="The same question in another practice set">🎲 Another version</button></div>
+```
+:::: {.columns}
+::: {.column .qcol width="36%"}
+A list `A[0..n-1]` (n at least 1) of ticket numbers is sorted in **ascending** order, so equal values sit
+next to each other. The task is to count how many **different** values it contains. The idea:
+
+- the first element is always a new value, so the count starts at 1;
+- go through the list from index 1 and compare each element with the one just before it;
+- if it is different from the previous element, it is a new value: add 1 to the count.
+
+**(a)** Write this algorithm in pseudocode and draw its flowchart. It must output the number of different values. *(25 marks: pseudocode 15, flowchart 10)*
+:::
+::: {.column .fragment .answer .acol width="64%"}
+::: {.dual}
+::: {.d1}
+**Pseudocode**
+
+```text
+INPUT n, A[0..n-1]
+SET count = 1
+SET i = 1
+WHILE i < n
+    IF A[i] != A[i - 1] THEN
+        SET count = count + 1
+    ENDIF
+    SET i = i + 1
+ENDWHILE
+OUTPUT count
+```
+:::
+::: {.d2}
+**Flowchart**
+
+```{mermaid}
+flowchart TD
+  S([Start]) --> I[/Input n, A/]
+  I --> Z["count = 1, i = 1"]
+  Z --> C{"i < n?"}
+  C -- no --> O[/Output count/]
+  C -- yes --> D{"A[i] != A[i-1]?"}
+  D -- yes --> K["count = count + 1"]
+  D -- no --> N["i = i + 1"]
+  K --> N
+  N --> C
+  O --> E([End])
+```
+:::
+:::
+:::
+::::
+
+::: {.notes}
+The different values are 4, 6, 9 and 12. This works only because the list is sorted: in an unsorted list equal values may be far apart.
+:::
+
+## [Theory Q3(b)]{.num} [Count the different values · 10 marks]{.ttl} {.ex .fx .exam .v-cont}
+
+[Trace it]{.tag .k-trace} [Easy]{.tag .lvl .lvl-Easy}
+
+```{=html}
+<div class="qbar"><button class="show-sol">👁 Show solution</button><button class="another" title="The same question in another practice set">🎲 Another version</button></div>
+```
+:::: {.columns}
+::: {.column .qcol width="50%"}
+A list `A[0..n-1]` (n at least 1) of ticket numbers is sorted in **ascending** order, so equal values sit
+next to each other. The task is to count how many **different** values it contains. The idea:
+
+- the first element is always a new value, so the count starts at 1;
+- go through the list from index 1 and compare each element with the one just before it;
+- if it is different from the previous element, it is a new value: add 1 to the count.
+
+**(b)** Trace it on A = 4, 4, 6, 9, 9, 9, 12: list i, A[i-1], A[i], the decision and the count at each step. *(10 marks)*
+:::
+::: {.column .fragment .answer .acol width="50%"}
+**Trace**
+
+| i | A[i-1] | A[i] | decision | count |
+|---|---|---|---|---|
+| 1 | 4 | 4 | same: skip | 1 |
+| 2 | 4 | 6 | different: new value | 2 |
+| 3 | 6 | 9 | different: new value | 3 |
+| 4 | 9 | 9 | same: skip | 3 |
+| 5 | 9 | 9 | same: skip | 3 |
+| 6 | 9 | 12 | different: new value | 4 |
+
+Result: **4**
+
+The different values are 4, 6, 9 and 12. This works only because the list is sorted: in an unsorted list equal values may be far apart.
+:::
+::::
+
+::: {.notes}
+The different values are 4, 6, 9 and 12. This works only because the list is sorted: in an unsorted list equal values may be far apart.
+:::
+
+## [Bonus]{.num} [Read the red text · +10 marks]{.ttl} {.ex .fx .exam .essay}
+
+[Essay]{.tag .k-concept} [Easy]{.tag .lvl .lvl-Easy}
+
+```{=html}
+<div class="qbar"><button class="show-sol">👁 Show solution</button><button class="another" title="The same question in another practice set">🎲 Another version</button></div>
+```
+:::: {.columns}
+::: {.column .qcol width="50%"}
+*Optional: its marks are added on top of the 100 marks of the paper.* Write an essay of about 10 to 12 sentences on this statement:
+
+> “Compiler errors and warnings are not obstacles; they are the cheapest help a programmer will ever get.”
+
+Your essay should:
+
+- explain the difference between a compile error, a warning and a run-time/logic error;
+- explain how to read an error message (file, line number, first error first);
+- give an example of a warning (such as = in a condition or an unused/uninitialised variable) that points to a real bug;
+- say which faults the compiler can never report, and what you do about them;
+- give two concrete examples from two different labs, or your own examples.
+
+Write in continuous prose, not a bullet list.
+:::
+::: {.column .fragment .answer .acol width="50%"}
+**A model essay**
+
+A compile error stops the program from being built at all, a warning means the code is legal but probably
+not what I meant, and a logic error is a program that runs and prints a wrong answer without any message. An error
+message gives the file name, the line number and a description, and the right habit is to fix the first error first,
+because one missing semicolon or brace can cause ten confusing errors further down. Warnings deserve the same attention: with
+`-Wall`, writing `if (grade = 90)` gives a warning about an assignment used as a condition, and that warning points to a
+real bug, because the condition is always true and every student gets 90. Another useful warning is "variable may be used
+uninitialized" for `int total; total += score;`, where the total starts with whatever value was in memory. In the
+selection lab I ignored that `=` warning because the program compiled, and I spent twenty minutes wondering why every
+grade printed "A". In the loops lab the error "expected ';' before '}'" pointed to line 14, but the missing semicolon was
+at the end of line 13, which taught me to look at the line before as well. The compiler can never report a wrong formula,
+such as `average = total / count` with two integers, or a loop that stops one step too early. For those faults I need test
+cases with expected outputs and a trace table. Every message the compiler gives me costs a few seconds to read, while the
+same fault found later costs much more. So I agree: compiler messages are free help, and they should be read, not just
+deleted by trial and error.
+
+**What earns the marks**
+
+- Distinguishes compile errors, warnings and logic errors (2)
+- How to read a message: line number, first error first (2)
+- A warning that reveals a real bug, with code (2)
+- Faults the compiler cannot catch and how to find them (2)
+- Two concrete examples, continuous prose (2)
+:::
+::::
+
+::: {.notes}
+Plan 5 short paragraphs, one per bullet, each with a concrete example.
+:::
+
+## [Coding Q1]{.num} [Exam Durations · 50 marks]{.ttl} {.ex .fx .exam}
+
+[Write the program]{.tag .k-write} [Hard]{.tag .lvl .lvl-Hard}
+
+```{=html}
+<div class="qbar"><button class="show-sol">👁 Show solution</button><button class="another" title="The same question in another practice set">🎲 Another version</button></div>
+```
+:::: {.columns}
+::: {.column .qcol width="50%"}
+Sort the durations of several exams, or look for one duration with binary search.
+
+**Input**
+
+- Ask "Enter number of exams (1 to 10): ". If it is not from 1 to 10, display "Invalid number of exams." and end.
+- Otherwise ask "Enter the durations in minutes: " and read one integer for each exam, then ask "Choose report (1 to 2): ". Assume the report is valid.
+
+**What your program must do**
+
+- Read the durations into an array in `main`. The functions do not read input or display anything; `main` does that.
+- `bubbleSort` sorts the first n elements from the lowest to the highest using **bubble sort** (your own code; no library sort).
+- `binarySearch` assumes the list is sorted from lowest to highest and returns the index of an element equal to key, or -1 if key is absent. Use binary search (low, high, middle), not a linear search.
+- Report 1: sort and display "Sorted:" followed by the durations, each one after a space.
+- Report 2: ask "Enter duration: ". **First sort** the durations with `bubbleSort`, then call `binarySearch`. Display "Found at position p." where p is the index + 1 **in the sorted list**, or "Duration not found." if it is absent.
+
+```{=html}
+<div class="req"><b>Required functions</b> (exact names, parameters and return types):<ul><li><code>void bubbleSort(int list[], int n)</code></li><li><code>int binarySearch(const int list[], int n, int key)</code></li></ul></div><div class="tests"><b>Published tests</b> <span class="hint">(bold = typed by the user; each one is a separate run)</span><div class="test-label">Test 1: 0 exams. <span>(Easy, 3 marks)</span></div><pre class="run">Enter number of exams (1 to 10): <strong>0</strong>
+Invalid number of exams.</pre><div class="test-label">Test 2: report 2, found. <span>(Easy, 14 marks)</span></div><pre class="run">Enter number of exams (1 to 10): <strong>5</strong>
+Enter the durations in minutes: <strong>120</strong> <strong>90</strong> <strong>150</strong> <strong>60</strong> <strong>180</strong>
+Choose report (1 to 2): <strong>2</strong>
+Enter duration: <strong>150</strong>
+Found at position 4.</pre><div class="test-label">Test 3: report 2, not found. <span>(Easy, 11 marks)</span></div><pre class="run">Enter number of exams (1 to 10): <strong>4</strong>
+Enter the durations in minutes: <strong>90</strong> <strong>45</strong> <strong>120</strong> <strong>75</strong>
+Choose report (1 to 2): <strong>2</strong>
+Enter duration: <strong>100</strong>
+Duration not found.</pre><div class="test-label">Test 4: report 1, equal values. <span>(Hard, 17 marks)</span></div><pre class="run">Enter number of exams (1 to 10): <strong>6</strong>
+Enter the durations in minutes: <strong>90</strong> <strong>60</strong> <strong>120</strong> <strong>60</strong> <strong>90</strong> <strong>30</strong>
+Choose report (1 to 2): <strong>1</strong>
+Sorted: 30 60 60 90 90 120</pre></div>
+```
+:::
+::: {.column .fragment .answer .acol width="50%"}
+**A full-mark solution**
+
+```{.cpp .code-a}
+// Exam Durations: sorts up to 10 exam durations or finds one duration with binary search.
+#include <iostream>
+using namespace std;
+
+// Sorts the first n values from lowest to highest (bubble sort).
+void bubbleSort(int list[], int n)
+{
+    for (int pass = 0; pass < n - 1; pass++)   // each pass moves the largest remaining value to the end
+        for (int j = 0; j < n - 1 - pass; j++)
+            if (list[j] > list[j + 1])         // neighbours in the wrong order: swap them
+            {
+                int temp = list[j];
+                list[j] = list[j + 1];
+                list[j + 1] = temp;
+            }
+}
+
+// Returns the index of key in a list sorted ascending, or -1 if it is absent (binary search).
+int binarySearch(const int list[], int n, int key)
+{
+    int low = 0, high = n - 1;                 // part of the list still to search
+    while (low <= high)
+    {
+        int middle = (low + high) / 2;         // index halfway between low and high
+        if (list[middle] == key)
+            return middle;
+        else if (list[middle] < key)
+            low = middle + 1;                  // key can only be on the right
+        else
+            high = middle - 1;                 // key can only be on the left
+    }
+    return -1;
+}
+
+int main()
+{
+    int n;                                     // number of exams
+    cout << "Enter number of exams (1 to 10): ";
+    cin >> n;
+    if (n < 1 || n > 10)                       // reject an invalid count
+    {
+        cout << "Invalid number of exams." << endl;
+        return 0;
+    }
+    int minutes[10];                           // duration of each exam in minutes
+    cout << "Enter the durations in minutes: ";
+    for (int i = 0; i < n; i++)
+        cin >> minutes[i];
+    int report;                                // 1 = sorted list, 2 = search
+    cout << "Choose report (1 to 2): ";
+    cin >> report;
+    if (report == 1)                           // report 1: sort and display
+    {
+        bubbleSort(minutes, n);
+        cout << "Sorted:";
+        for (int i = 0; i < n; i++)
+            cout << " " << minutes[i];
+        cout << endl;
+    }
+    else                                       // report 2: sort, then binary search
+    {
+        int key;                               // duration to look for
+        cout << "Enter duration: ";
+        cin >> key;
+        bubbleSort(minutes, n);                // binary search needs a sorted list
+        int pos = binarySearch(minutes, n, key);
+        if (pos == -1)
+            cout << "Duration not found." << endl;
+        else
+            cout << "Found at position " << pos + 1 << "." << endl;
+    }
+    return 0;
+}
+```
+
+
+:::
+::::
+
+::: {.notes}
+Required functions with the exact headers, no input/output inside them, and comments: purpose header, variables, main steps.
+:::
+
+## [Coding Q2]{.num} [Multiples and Gaps · 50 marks]{.ttl} {.ex .fx .exam}
+
+[Write the program]{.tag .k-write} [Easy]{.tag .lvl .lvl-Easy}
+
+```{=html}
+<div class="qbar"><button class="show-sol">👁 Show solution</button><button class="another" title="The same question in another practice set">🎲 Another version</button></div>
+```
+:::: {.columns}
+::: {.column .qcol width="50%"}
+Write a menu program with three counting tools.
+
+**Input**
+
+- Ask "Select tool (1 to 3): ". If it is not from 1 to 3, display "Invalid tool." and end.
+- Otherwise ask "Enter n (1 to 9): " and read n. Assume n is valid.
+
+**What your program must do**
+
+- Use a `switch` on the tool number in `main`. The functions do not read input or display anything; `main` does that.
+- Tool 1: `sumEven` returns the sum of the first n even numbers, 2 + 4 + ... + 2n (use a loop). Display "Sum of evens: " and the result.
+- Tool 2: `countMultiples` returns how many numbers from 1 to 100 are multiples of n (use a loop). Display "Multiples up to 100: " and the result.
+- Tool 3: `countFarPairs` returns how many pairs (i, j) with 1 <= i < j <= n are at least 3 apart (j - i >= 3). Use two nested `for` loops. Display "Far pairs: " and the result.
+
+```{=html}
+<div class="req"><b>Required functions</b> (exact names, parameters and return types):<ul><li><code>int sumEven(int n)</code></li><li><code>int countMultiples(int n)</code></li><li><code>int countFarPairs(int n)</code></li></ul></div><div class="tests"><b>Published tests</b> <span class="hint">(bold = typed by the user; each one is a separate run)</span><div class="test-label">Test 1: tool 0. <span>(Easy, 3 marks)</span></div><pre class="run">Select tool (1 to 3): <strong>0</strong>
+Invalid tool.</pre><div class="test-label">Test 2: tool 1, n = 5. <span>(Easy, 12 marks)</span></div><pre class="run">Select tool (1 to 3): <strong>1</strong>
+Enter n (1 to 9): <strong>5</strong>
+Sum of evens: 30</pre><div class="test-label">Test 3: tool 2, n = 7. <span>(Easy, 12 marks)</span></div><pre class="run">Select tool (1 to 3): <strong>2</strong>
+Enter n (1 to 9): <strong>7</strong>
+Multiples up to 100: 14</pre><div class="test-label">Test 4: tool 3, n = 7. <span>(Hard, 18 marks)</span></div><pre class="run">Select tool (1 to 3): <strong>3</strong>
+Enter n (1 to 9): <strong>7</strong>
+Far pairs: 10</pre></div>
+```
+:::
+::: {.column .fragment .answer .acol width="50%"}
+**A full-mark solution**
+
+```{.cpp .code-a}
+// Counting Tools: sum of the first n even numbers, multiples of n up to 100, or pairs at least 3 apart.
+#include <iostream>
+using namespace std;
+
+// Returns 2 + 4 + ... + 2n.
+int sumEven(int n)
+{
+    int sum = 0;                               // running total
+    for (int k = 1; k <= n; k++)
+        sum += 2 * k;
+    return sum;
+}
+
+// Returns how many numbers from 1 to 100 are multiples of n.
+int countMultiples(int n)
+{
+    int count = 0;                             // multiples found so far
+    for (int x = 1; x <= 100; x++)
+        if (x % n == 0)
+            count++;
+    return count;
+}
+
+// Returns how many pairs i < j (1..n) have j - i >= 3.
+int countFarPairs(int n)
+{
+    int count = 0;                             // pairs found so far
+    for (int i = 1; i <= n; i++)
+        for (int j = i + 1; j <= n; j++)
+            if (j - i >= 3)
+                count++;
+    return count;
+}
+
+int main()
+{
+    int tool;                                  // tool chosen by the user
+    cout << "Select tool (1 to 3): ";
+    cin >> tool;
+    if (tool < 1 || tool > 3)                  // reject an invalid tool
+    {
+        cout << "Invalid tool." << endl;
+        return 0;
+    }
+    int n;                                     // the number the tool works on
+    cout << "Enter n (1 to 9): ";
+    cin >> n;
+    switch (tool)                              // run the chosen tool and display its result
+    {
+    case 1:
+        cout << "Sum of evens: " << sumEven(n) << endl;
+        break;
+    case 2:
+        cout << "Multiples up to 100: " << countMultiples(n) << endl;
+        break;
+    case 3:
+        cout << "Far pairs: " << countFarPairs(n) << endl;
+        break;
+    }
+    return 0;
+}
+```
+
+
+:::
+::::
+
+::: {.notes}
+Required functions with the exact headers, no input/output inside them, and comments: purpose header, variables, main steps.
+:::

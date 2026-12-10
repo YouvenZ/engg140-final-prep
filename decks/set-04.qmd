@@ -1,0 +1,580 @@
+---
+title: "Practice final · Set 4"
+subtitle: "Part 1: Theory Q1-Q3 + bonus essay · Part 2: Coding Q1-Q2"
+title-slide-attributes:
+  data-background-gradient: "linear-gradient(135deg, #0b1530 0%, #14213d 45%, #1d4ed8 100%)"
+format:
+  revealjs:
+    theme: [simple, ../assets/slides.scss]
+    width: 1600
+    height: 900
+    margin: 0.04
+    slide-number: c/t
+    hash-type: number
+    transition: none
+    highlight-style: github
+    code-line-numbers: false
+    html-math-method: plain
+    include-after-body: ../assets/buttons.html
+    menu:
+      side: left
+    footer: "ENGG 140 final practice · 👁 Show solution (or →) · 🎲 Another version · S = notes · O = overview"
+---
+
+## How to use this deck {.howto}
+
+- ✏️ One slide = one exam question. Answer it **first**: on paper for Part 1 (theory), in your editor for Part 2 (coding).
+- 👁 **Show solution** (or →) reveals the answer; press it again to hide it.
+- 🎲 **Another version** opens the same question in another practice set: same skills, new problem.
+- ⏱ Real exam: Part 1 is 60 min for 100 marks (+10 bonus essay). Part 2: Coding Q1 ≈ 20 min, Q2 ≈ 15 min, with **5 marks per coding question for comments**.
+- 🖊 Read the verb: *write an algorithm* = pseudocode / flowchart, *write a program* = C++.
+
+## [Theory Q1]{.num} [Every other row · 20 marks]{.ttl} {.ex .fx .exam}
+
+[Counting work]{.tag .k-count} [Medium]{.tag .lvl .lvl-Medium}
+
+```{=html}
+<div class="qbar"><button class="show-sol">👁 Show solution</button><button class="another" title="The same question in another practice set">🎲 Another version</button></div>
+```
+:::: {.columns}
+::: {.column .qcol width="50%"}
+**Algorithm R3**
+
+```text
+SET count = 0
+FOR i = 1 TO n STEP 2
+    FOR j = 1 TO n
+        SET count = count + 1
+    ENDFOR
+ENDFOR
+OUTPUT count
+```
+
+**(a)** What does Algorithm R3 output for n = 9? Explain how you found it. *(10 marks)*
+
+**(b)** A loop starts with SET k = 100 and repeats SET k = k / 2 (whole division) while k > 0. How many times does it run? *(10 marks)*
+:::
+::: {.column .fragment .answer .acol width="50%"}
+**(a)** **45.** The outer loop takes i = 1, 3, 5, 7, 9 (5 values) and the inner loop runs 9 times each: 5 x 9 = 45.
+
+**(b)** **7 times.** k takes 100, 50, 25, 12, 6, 3, 1, 0: seven divisions, then 0 > 0 is false.
+:::
+::::
+
+::: {.notes}
+STEP 2 halves the number of outer passes (rounded up for odd n). Whole division drops the remainder: 25 / 2 = 12 and 3 / 2 = 1.
+:::
+
+## [Theory Q2(a)]{.num} [Metres, roads and laps · 20 marks]{.ttl} {.ex .fx .exam}
+
+
+[Predict the output]{.tag .k-predict} [Medium]{.tag .lvl .lvl-Medium}
+
+```{=html}
+<div class="qbar"><button class="show-sol">👁 Show solution</button><button class="another" title="The same question in another practice set">🎲 Another version</button></div>
+```
+
+:::: {.columns}
+::: {.column .qcol width="52%"}
+Write the exact output of this program, one line for each comment (i) to (v).
+
+<span class="hint">(`#include` and `using namespace std;` not shown)</span>
+
+```{.cpp .code-q}
+int main()
+{
+    int lengthCm = 1508;                   // a length in centimetres
+    cout << lengthCm / 100 << " m " << lengthCm % 100 << " cm" << endl;   // (i)
+
+    string road = "E11-NORTH";
+    cout << road.length() << " " << road.substr(1, 2) << " " << road[road.length() - 1] << endl;   // (ii)
+
+    int km = 0, laps = 0;
+    while (km + 4 <= 15) { km += 4; laps++; }
+    cout << laps << " " << km << endl;     // (iii)
+
+    int speed = 120;
+    do { speed -= 25; } while (speed > 60);
+    cout << speed << endl;                 // (iv)
+
+    bool slow = (speed < 50) && (laps > 3) || (km % 4 == 0);
+    cout << slow << endl;                  // (v)
+    return 0;
+}
+```
+:::
+::: {.column .fragment .answer .acol width="48%"}
+**Output**
+
+```text
+15 m 8 cm
+9 11 H
+3 12
+45
+1
+```
+
+\(i) 1508 % 100 is 8 (printed as 8, not 08). (ii) road[length() - 1] is the last character. (iii) km becomes 4, 8, 12; 12 + 4 = 16 > 15 stops it. (iv) 95, 70, 45. (v) && is done before ||: true && false = false; then false || (12 % 4 == 0) = 1.
+:::
+::::
+
+::: {.notes}
+**Predict the output**: \(i) 1508 % 100 is 8 (printed as 8, not 08). (ii) road[length() - 1] is the last character. (iii) km becomes 4, 8, 12; 12 + 4 = 16 > 15 stops it. (iv) 95, 70, 45. (v) && is done before ||: true && false = false; then false || (12 % 4 == 0) = 1.
+:::
+
+## [Theory Q2(b)]{.num} [Server uptime · 25 marks]{.ttl} {.ex .fx .exam}
+
+[Write the program]{.tag .k-write} [Medium]{.tag .lvl .lvl-Medium}
+
+```{=html}
+<div class="qbar"><button class="show-sol">👁 Show solution</button><button class="another" title="The same question in another practice set">🎲 Another version</button></div>
+```
+:::: {.columns}
+::: {.column .qcol width="50%"}
+A server reports how long it has been running in **minutes**. Write a complete C++ program that reads the uptime in
+minutes (ask again while it is negative) and prints it as days, hours and minutes. For 3000 it prints `2 d 2 h 0 min`.
+*Hint:* one day has 24 * 60 = 1440 minutes; split the days off first, then split the rest into hours and minutes.
+
+```{=html}
+<div class="tests"><b>Example runs</b> <span class="hint">(bold = typed by the user; each one is a separate run)</span><div class="test-label">Example 1 <span>(Easy, 10 marks)</span></div><pre class="run">Enter minutes: <strong>3000</strong>
+2 d 2 h 0 min</pre><div class="test-label">Example 2: invalid first. <span>(Medium, 15 marks)</span></div><pre class="run">Enter minutes: <strong>-10</strong>
+Enter minutes: <strong>1505</strong>
+1 d 1 h 5 min</pre></div>
+```
+:::
+::: {.column .fragment .answer .acol width="50%"}
+**A full-mark solution**
+
+```{.cpp .code-a}
+// Server uptime: reads a time in minutes and prints days, hours and minutes.
+#include <iostream>
+using namespace std;
+
+int main()
+{
+    int minutes;                           // uptime typed by the user
+    cout << "Enter minutes: ";
+    cin >> minutes;
+    while (minutes < 0)                    // ask again while negative
+    {
+        cout << "Enter minutes: ";
+        cin >> minutes;
+    }
+    int d = minutes / 1440;                // full days
+    int rest = minutes % 1440;             // minutes after the full days
+    int h = rest / 60;                     // full hours
+    int m = rest % 60;                     // minutes left
+    cout << d << " d " << h << " h " << m << " min" << endl;
+    return 0;
+}
+```
+
+3000 / 1440 = 2 days with 120 minutes left, which is 2 h 0 min. Zero is valid here, so the loop only rejects negative values.
+:::
+::::
+
+::: {.notes}
+3000 / 1440 = 2 days with 120 minutes left, which is 2 h 0 min. Zero is valid here, so the loop only rejects negative values.
+:::
+
+## [Theory Q3(a)]{.num} [Is the list a mountain? · 25 marks]{.ttl} {.ex .fx .exam .v-start}
+
+[Design an algorithm]{.tag .k-concept} [Hard]{.tag .lvl .lvl-Hard}
+
+```{=html}
+<div class="qbar"><button class="show-sol">👁 Show solution</button><button class="another" title="The same question in another practice set">🎲 Another version</button></div>
+```
+:::: {.columns}
+::: {.column .qcol width="36%"}
+A list `A[0..n-1]` (n at least 3) of altitudes along a hiking path is given. It is a **mountain** if it
+strictly increases up to a peak and then strictly decreases to the end, with the peak not at either end. The idea uses one index `i`:
+
+- climb: starting at 0, move `i` right while `A[i] < A[i+1]`;
+- if `i` is still 0 or already n - 1, the peak is at an end: not a mountain;
+- descend: move `i` right while `A[i] > A[i+1]`;
+- it is a mountain only if the descent reaches the last index n - 1.
+
+**(a)** Write this algorithm in pseudocode and draw its flowchart. It must output "mountain" or "not a mountain". *(25 marks: pseudocode 15, flowchart 10)*
+:::
+::: {.column .fragment .answer .acol width="64%"}
+::: {.dual}
+::: {.d1}
+**Pseudocode**
+
+```text
+INPUT n, A[0..n-1]
+SET i = 0
+WHILE i < n - 1 AND A[i] < A[i + 1]
+    SET i = i + 1
+ENDWHILE
+IF i == 0 OR i == n - 1 THEN
+    OUTPUT "not a mountain"
+    STOP
+ENDIF
+WHILE i < n - 1 AND A[i] > A[i + 1]
+    SET i = i + 1
+ENDWHILE
+IF i == n - 1 THEN
+    OUTPUT "mountain"
+ELSE
+    OUTPUT "not a mountain"
+ENDIF
+```
+:::
+::: {.d2}
+**Flowchart**
+
+```{mermaid}
+flowchart TD
+  S([Start]) --> I[/Input n, A/]
+  I --> Z["i = 0"]
+  Z --> C1{"i < n-1 and A[i] < A[i+1]?"}
+  C1 -- yes --> U["i = i + 1"]
+  U --> C1
+  C1 -- no --> P{"i == 0 or i == n-1?"}
+  P -- yes --> O2[/Output not a mountain/]
+  P -- no --> C2{"i < n-1 and A[i] > A[i+1]?"}
+  C2 -- yes --> V["i = i + 1"]
+  V --> C2
+  C2 -- no --> F{"i == n-1?"}
+  F -- yes --> O1[/Output mountain/]
+  F -- no --> O2
+  O1 --> E([End])
+  O2 --> E
+```
+:::
+:::
+:::
+::::
+
+::: {.notes}
+The climb stops at the peak 9 (i = 2), which is not at an end. The descent stops at i = 3 because 7 > 7 is false (a flat part is not allowed), and i = 3 is not the last index 5.
+:::
+
+## [Theory Q3(b)]{.num} [Is the list a mountain? · 10 marks]{.ttl} {.ex .fx .exam .v-cont}
+
+[Trace it]{.tag .k-trace} [Hard]{.tag .lvl .lvl-Hard}
+
+```{=html}
+<div class="qbar"><button class="show-sol">👁 Show solution</button><button class="another" title="The same question in another practice set">🎲 Another version</button></div>
+```
+:::: {.columns}
+::: {.column .qcol width="50%"}
+A list `A[0..n-1]` (n at least 3) of altitudes along a hiking path is given. It is a **mountain** if it
+strictly increases up to a peak and then strictly decreases to the end, with the peak not at either end. The idea uses one index `i`:
+
+- climb: starting at 0, move `i` right while `A[i] < A[i+1]`;
+- if `i` is still 0 or already n - 1, the peak is at an end: not a mountain;
+- descend: move `i` right while `A[i] > A[i+1]`;
+- it is a mountain only if the descent reaches the last index n - 1.
+
+**(b)** Trace it on A = 2, 5, 9, 7, 7, 3: list i, A[i], A[i+1], the phase (climb or descend) and the decision at each comparison. *(10 marks)*
+:::
+::: {.column .fragment .answer .acol width="50%"}
+**Trace**
+
+| phase | i | A[i] | A[i+1] | decision |
+|---|---|---|---|---|
+| climb | 0 | 2 | 5 | going up, i = i + 1 |
+| climb | 1 | 5 | 9 | going up, i = i + 1 |
+| climb | 2 | 9 | 7 | not up: peak at i |
+| descend | 2 | 9 | 7 | going down, i = i + 1 |
+| descend | 3 | 7 | 7 | not down: stop |
+
+Result: **not a mountain**
+
+The climb stops at the peak 9 (i = 2), which is not at an end. The descent stops at i = 3 because 7 > 7 is false (a flat part is not allowed), and i = 3 is not the last index 5.
+:::
+::::
+
+::: {.notes}
+The climb stops at the peak 9 (i = 2), which is not at an end. The descent stops at i = 3 because 7 > 7 is false (a flat part is not allowed), and i = 3 is not the last index 5.
+:::
+
+## [Bonus]{.num} [Fast enough is not enough · +10 marks]{.ttl} {.ex .fx .exam .essay}
+
+[Essay]{.tag .k-concept} [Hard]{.tag .lvl .lvl-Hard}
+
+```{=html}
+<div class="qbar"><button class="show-sol">👁 Show solution</button><button class="another" title="The same question in another practice set">🎲 Another version</button></div>
+```
+:::: {.columns}
+::: {.column .qcol width="50%"}
+*Optional: its marks are added on top of the 100 marks of the paper.* Write an essay of about 10 to 12 sentences on this statement:
+
+> “Computers are so fast today that it no longer matters how efficient a program is: if it gives the right answer, it is good.”
+
+Your essay should:
+
+- explain how the work of an algorithm is measured by counting basic steps as the input size n grows;
+- compare linear search and binary search, with the number of checks for a large list;
+- explain why nested loops grow much faster than single loops, with a count;
+- say when efficiency really does not matter, and when it does;
+- give two concrete examples from two different labs, or your own examples.
+
+Write in continuous prose, not a bullet list.
+:::
+::: {.column .fragment .answer .acol width="50%"}
+**A model essay**
+
+A correct program can still be a poor program, because the time it takes depends on how many steps it
+performs as the input grows, not only on the speed of the computer. We measure this by counting basic steps, such as
+comparisons, for an input of size n. Linear search checks the elements one by one, so in a list of 1,000,000 names it may
+need 1,000,000 comparisons, while binary search on a sorted list halves the range each time and needs only about 20. A
+nested loop such as `for (int i = 0; i < n; i++) for (int j = 0; j < n; j++)` does n times n steps, so 100 elements give
+10,000 steps but 100,000 elements give ten billion, and no fast computer hides that. In the sorting lab my selection sort
+was instant on 8 scores, yet when I tried it on 50,000 random numbers it took several seconds, while `std::sort` finished
+at once. In the loops lab I first checked whether n was prime by trying every divisor up to n, and later learned that
+stopping at the square root of n gives the same answer with far fewer steps. Efficiency does not matter for a program
+that reads five numbers once, and in that case the simplest correct code is the best choice. It matters whenever the data
+can grow, such as a phone contacts list, a bank's transactions or a search engine. A faster computer makes every step
+quicker, but a better algorithm removes steps, and for large n that gain is far bigger. So I disagree with the statement:
+correctness comes first, but efficiency decides whether a correct program is still usable when the data grows.
+
+**What earns the marks**
+
+- Work measured by counting steps as n grows (2)
+- Linear vs binary search with numbers (2)
+- Nested loops grow as n × n, with a count (2)
+- When efficiency matters and when it does not (2)
+- Two concrete examples, continuous prose (2)
+:::
+::::
+
+::: {.notes}
+Plan 5 short paragraphs, one per bullet, each with a concrete example.
+:::
+
+## [Coding Q1]{.num} [Goals per Match · 50 marks]{.ttl} {.ex .fx .exam}
+
+[Write the program]{.tag .k-write} [Medium]{.tag .lvl .lvl-Medium}
+
+```{=html}
+<div class="qbar"><button class="show-sol">👁 Show solution</button><button class="another" title="The same question in another practice set">🎲 Another version</button></div>
+```
+:::: {.columns}
+::: {.column .qcol width="50%"}
+Sort the goals a team scored in each match of a season, or check whether a match had a given score.
+
+**Input**
+
+- Ask "Enter number of matches (1 to 10): ". If it is not from 1 to 10, display "Invalid number of matches." and end.
+- Otherwise ask "Enter the goals: " and read one integer (0 to 9) for each match, then ask "Choose report (1 to 2): ". Assume the report is valid.
+
+**What your program must do**
+
+- Read the goals into an array in `main`. The functions do not read input or display anything; `main` does that.
+- `sortMostGoalsFirst` sorts the first n elements from the highest to the lowest. Write your own **insertion sort**; no library sort.
+- `contains` returns true if one of the first n elements is equal to key, false otherwise.
+- Report 1: sort and display "Sorted:" followed by the goals, each one after a space.
+- Report 2: ask "Enter goals: " and display "A match with g goals was played." or "No match with g goals." where g is the number typed.
+
+```{=html}
+<div class="req"><b>Required functions</b> (exact names, parameters and return types):<ul><li><code>void sortMostGoalsFirst(int list[], int n)</code></li><li><code>bool contains(const int list[], int n, int key)</code></li></ul></div><div class="tests"><b>Published tests</b> <span class="hint">(bold = typed by the user; each one is a separate run)</span><div class="test-label">Test 1: 11 matches. <span>(Easy, 3 marks)</span></div><pre class="run">Enter number of matches (1 to 10): <strong>11</strong>
+Invalid number of matches.</pre><div class="test-label">Test 2: report 2, the score was played. <span>(Easy, 14 marks)</span></div><pre class="run">Enter number of matches (1 to 10): <strong>7</strong>
+Enter the goals: <strong>2</strong> <strong>0</strong> <strong>3</strong> <strong>1</strong> <strong>4</strong> <strong>0</strong> <strong>2</strong>
+Choose report (1 to 2): <strong>2</strong>
+Enter goals: <strong>4</strong>
+A match with 4 goals was played.</pre><div class="test-label">Test 3: report 2, the score was not played. <span>(Easy, 11 marks)</span></div><pre class="run">Enter number of matches (1 to 10): <strong>5</strong>
+Enter the goals: <strong>1</strong> <strong>0</strong> <strong>2</strong> <strong>1</strong> <strong>3</strong>
+Choose report (1 to 2): <strong>2</strong>
+Enter goals: <strong>5</strong>
+No match with 5 goals.</pre><div class="test-label">Test 4: report 1, many equal values. <span>(Hard, 17 marks)</span></div><pre class="run">Enter number of matches (1 to 10): <strong>8</strong>
+Enter the goals: <strong>1</strong> <strong>3</strong> <strong>0</strong> <strong>3</strong> <strong>1</strong> <strong>5</strong> <strong>0</strong> <strong>2</strong>
+Choose report (1 to 2): <strong>1</strong>
+Sorted: 5 3 3 2 1 1 0 0</pre></div>
+```
+:::
+::: {.column .fragment .answer .acol width="50%"}
+**A full-mark solution**
+
+```{.cpp .code-a}
+// Goals per Match: sorts the goals of up to 10 matches from most to fewest,
+// or checks whether a match ended with a given number of goals.
+#include <iostream>
+using namespace std;
+
+// Sorts the first n values from highest to lowest (insertion sort).
+void sortMostGoalsFirst(int list[], int n)
+{
+    for (int i = 1; i < n; i++)
+    {
+        int value = list[i];                   // goals to insert into the sorted part
+        int j = i - 1;                         // walks left through the sorted part
+        while (j >= 0 && list[j] < value)
+        {
+            list[j + 1] = list[j];             // shift a smaller value one place right
+            j--;
+        }
+        list[j + 1] = value;
+    }
+}
+
+// Returns true if one of the first n values is equal to key.
+bool contains(const int list[], int n, int key)
+{
+    for (int i = 0; i < n; i++)
+        if (list[i] == key)
+            return true;                       // found: no need to look further
+    return false;
+}
+
+int main()
+{
+    int n;                                     // number of matches
+    cout << "Enter number of matches (1 to 10): ";
+    cin >> n;
+    if (n < 1 || n > 10)                       // check the size first
+    {
+        cout << "Invalid number of matches." << endl;
+        return 0;
+    }
+    int goals[10];                             // goals scored in each match
+    cout << "Enter the goals: ";
+    for (int i = 0; i < n; i++)                // read the goals
+        cin >> goals[i];
+    int report;                                // 1 = sorted list, 2 = search
+    cout << "Choose report (1 to 2): ";
+    cin >> report;
+    if (report == 1)                           // report 1: sort and display
+    {
+        sortMostGoalsFirst(goals, n);
+        cout << "Sorted:";
+        for (int i = 0; i < n; i++)
+            cout << " " << goals[i];
+        cout << endl;
+    }
+    else                                       // report 2: search for the score
+    {
+        int key;                               // goals typed by the user
+        cout << "Enter goals: ";
+        cin >> key;
+        if (contains(goals, n, key))
+            cout << "A match with " << key << " goals was played." << endl;
+        else
+            cout << "No match with " << key << " goals." << endl;
+    }
+    return 0;
+}
+```
+
+For a descending insertion sort the shift test is list[j] < value; equal values are not shifted, so the loop stops. contains returns false only after the whole loop, never inside it.
+:::
+::::
+
+::: {.notes}
+For a descending insertion sort the shift test is list[j] < value; equal values are not shifted, so the loop stops. contains returns false only after the whole loop, never inside it.
+:::
+
+## [Coding Q2]{.num} [Sequence Tools · 50 marks]{.ttl} {.ex .fx .exam}
+
+[Write the program]{.tag .k-write} [Medium]{.tag .lvl .lvl-Medium}
+
+```{=html}
+<div class="qbar"><button class="show-sol">👁 Show solution</button><button class="another" title="The same question in another practice set">🎲 Another version</button></div>
+```
+:::: {.columns}
+::: {.column .qcol width="50%"}
+Write a program with three tools that work with number sequences.
+
+**Input**
+
+- Ask "Enter tool (1 to 3): ". If it is not 1, 2 or 3, display "Invalid tool." and end.
+- Otherwise ask "Enter n (1 to 9): " and read n. Assume n is valid.
+
+**What your program must do**
+
+- Use a `switch` in `main` to call the function of the chosen tool. The functions do not read input or display anything; `main` does that.
+- `sumOfCubes` returns 1³ + 2³ + ... + n³. Tool 1 displays "Sum of cubes: " and the result.
+- `fibonacci` returns the n-th term of 1, 1, 2, 3, 5, 8, ... (each term is the sum of the two before it), computed with a loop. Tool 2 displays "Term: " and the result.
+- `countOddSumCells` looks at every cell (i, j) of an n by n grid, with 1 <= i <= n and 1 <= j <= n, and returns how many cells have an odd sum i + j. Use two nested `for` loops. Tool 3 displays "Odd cells: " and the count.
+
+```{=html}
+<div class="req"><b>Required functions</b> (exact names, parameters and return types):<ul><li><code>int sumOfCubes(int n)</code></li><li><code>int fibonacci(int n)</code></li><li><code>int countOddSumCells(int n)</code></li></ul></div><div class="tests"><b>Published tests</b> <span class="hint">(bold = typed by the user; each one is a separate run)</span><div class="test-label">Test 1: tool -1. <span>(Easy, 3 marks)</span></div><pre class="run">Enter tool (1 to 3): <strong>-1</strong>
+Invalid tool.</pre><div class="test-label">Test 2: tool 1, n = 4. <span>(Easy, 12 marks)</span></div><pre class="run">Enter tool (1 to 3): <strong>1</strong>
+Enter n (1 to 9): <strong>4</strong>
+Sum of cubes: 100</pre><div class="test-label">Test 3: tool 2, n = 9. <span>(Easy, 12 marks)</span></div><pre class="run">Enter tool (1 to 3): <strong>2</strong>
+Enter n (1 to 9): <strong>9</strong>
+Term: 34</pre><div class="test-label">Test 4: tool 3, n = 7. <span>(Hard, 18 marks)</span></div><pre class="run">Enter tool (1 to 3): <strong>3</strong>
+Enter n (1 to 9): <strong>7</strong>
+Odd cells: 24</pre></div>
+```
+:::
+::: {.column .fragment .answer .acol width="50%"}
+**A full-mark solution**
+
+```{.cpp .code-a}
+// Sequence Tools: reads a tool number and n, then shows a sum of cubes, a Fibonacci term
+// or the number of grid cells with an odd sum.
+#include <iostream>
+using namespace std;
+
+// Returns 1*1*1 + 2*2*2 + ... + n*n*n.
+int sumOfCubes(int n)
+{
+    int sum = 0;                               // running total of the cubes
+    for (int i = 1; i <= n; i++)
+        sum += i * i * i;
+    return sum;
+}
+
+// Returns the n-th term of 1, 1, 2, 3, 5, 8, ...
+int fibonacci(int n)
+{
+    int previous = 0, current = 1;             // two last terms (term 0 and term 1)
+    for (int k = 2; k <= n; k++)
+    {
+        int next = previous + current;         // the new term
+        previous = current;
+        current = next;
+    }
+    return current;
+}
+
+// Returns how many cells (i, j) of an n by n grid have an odd sum i + j.
+int countOddSumCells(int n)
+{
+    int count = 0;                             // odd cells found so far
+    for (int i = 1; i <= n; i++)               // every row
+        for (int j = 1; j <= n; j++)           // every column
+            if ((i + j) % 2 == 1)
+                count++;
+    return count;
+}
+
+int main()
+{
+    int tool;                                  // tool chosen by the user
+    cout << "Enter tool (1 to 3): ";
+    cin >> tool;
+    if (tool < 1 || tool > 3)                  // reject an unknown tool
+    {
+        cout << "Invalid tool." << endl;
+        return 0;
+    }
+    int n;                                     // size or position used by the tool
+    cout << "Enter n (1 to 9): ";
+    cin >> n;
+    switch (tool)                              // run the chosen tool and display the answer
+    {
+    case 1:
+        cout << "Sum of cubes: " << sumOfCubes(n) << endl;
+        break;
+    case 2:
+        cout << "Term: " << fibonacci(n) << endl;
+        break;
+    case 3:
+        cout << "Odd cells: " << countOddSumCells(n) << endl;
+        break;
+    }
+    return 0;
+}
+```
+
+
+:::
+::::
+
+::: {.notes}
+Required functions with the exact headers, no input/output inside them, and comments: purpose header, variables, main steps.
+:::

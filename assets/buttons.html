@@ -1,0 +1,33 @@
+<script>
+(function () {
+  function sync() {
+    document.querySelectorAll('.reveal .slides section').forEach(function (sec) {
+      var b = sec.querySelector('.show-sol'), f = sec.querySelector('.fragment.answer');
+      if (b && f) b.textContent = f.classList.contains('visible') ? '🙈 Hide solution' : '👁 Show solution';
+    });
+  }
+  document.addEventListener('click', function (ev) {
+    var b = ev.target.closest('.show-sol');
+    if (b) {
+      var f = b.closest('section').querySelector('.fragment.answer');
+      if (f && f.classList.contains('visible')) Reveal.prevFragment(); else Reveal.nextFragment();
+      ev.preventDefault(); return;
+    }
+    var a = ev.target.closest('.another');
+    if (a) {
+      ev.preventDefault();
+      var path = location.pathname, h = Reveal.getIndices().h;
+      var m = path.match(/set-(\d+)\.html$/);
+      if (m) {                       // a practice set: same slide in another set
+        var cur = +m[1], k; do { k = 1 + Math.floor(Math.random() * 10); } while (k === cur);
+        location.href = path.replace(/set-\d+\.html$/, 'set-' + String(k).padStart(2, '0') + '.html') + '#/' + h;
+      } else {                       // a drill deck: another version in this deck (slides 2..11)
+        var all = Reveal.getSlides(), pick = [];
+        all.forEach(function (sl, i) { if (sl.classList.contains('fx') && !sl.classList.contains('v-cont') && i !== h) pick.push(i); });
+        if (pick.length) Reveal.slide(pick[Math.floor(Math.random() * pick.length)]);
+      }
+    }
+  });
+  Reveal.on('fragmentshown', sync); Reveal.on('fragmenthidden', sync); Reveal.on('slidechanged', sync); Reveal.on('ready', sync);
+})();
+</script>

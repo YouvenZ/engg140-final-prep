@@ -1,142 +1,72 @@
 [
   {
-    "objectID": "template.html#a-normal-slide",
-    "href": "template.html#a-normal-slide",
-    "title": "Template deck",
-    "section": "A normal slide",
-    "text": "A normal slide\nA slide starts with a level-2 heading ##.\n\nbullet points work as usual\nbold, italic, code"
-  },
-  {
-    "objectID": "template.html#points-that-appear-one-by-one",
-    "href": "template.html#points-that-appear-one-by-one",
-    "title": "Template deck",
-    "section": "Points that appear one by one",
-    "text": "Points that appear one by one\n\nfirst point\nsecond point (next click)\nthird point (next click)"
-  },
-  {
-    "objectID": "template.html#two-columns",
-    "href": "template.html#two-columns",
-    "title": "Template deck",
-    "section": "Two columns",
-    "text": "Two columns\n\n\nLeft column: the question.\n\nRight column: anything else."
-  },
-  {
-    "objectID": "template.html#something-that-appears-on-click-a-fragment",
-    "href": "template.html#something-that-appears-on-click-a-fragment",
-    "title": "Template deck",
-    "section": "Something that appears on click (a fragment)",
-    "text": "Something that appears on click (a fragment)\nThis line is visible at once.\n\nThis block appears on the next click. The exercise decks use this for the answer."
-  },
-  {
-    "objectID": "template.html#code-that-highlights-step-by-step",
-    "href": "template.html#code-that-highlights-step-by-step",
-    "title": "Template deck",
-    "section": "Code that highlights step by step",
-    "text": "Code that highlights step by step\nint sum = 0;\nfor (int i = 1; i &lt;= 5; i++)\n{\n    sum += i;\n}\nClick to move the highlight: all lines, then line 2, then lines 3 to 4, then line 5."
-  },
-  {
-    "objectID": "template.html#one-exercise-slide-the-pattern-used-in-every-deck",
-    "href": "template.html#one-exercise-slide-the-pattern-used-in-every-deck",
-    "title": "Template deck",
-    "section": "One exercise slide (the pattern used in every deck)",
-    "text": "One exercise slide (the pattern used in every deck)\nPredict the output Easy\n\n\nWhat does this print?\nint a = 2 + 3 * 4;\ncout &lt;&lt; a &lt;&lt; endl;\n\nOutput\n14\n* is done before +.\n\n\nSpeaker notes: only you see them, in the speaker view (press S)."
-  },
-  {
-    "objectID": "template.html#keyboard-shortcuts-while-presenting",
-    "href": "template.html#keyboard-shortcuts-while-presenting",
-    "title": "Template deck",
-    "section": "Keyboard shortcuts while presenting",
-    "text": "Keyboard shortcuts while presenting\n\n\n\nKey\nAction\n\n\n\n\n→ or space\nnext click (fragment or slide)\n\n\nS\nspeaker view with notes and a timer\n\n\nO or Esc\noverview of all slides\n\n\nF\nfull screen\n\n\nB or .\nblack screen\n\n\nAlt + click\nzoom"
-  },
-  {
-    "objectID": "index.html#final-topics-new",
-    "href": "index.html#final-topics-new",
+    "objectID": "index.html#full-practice-finals-one-set-the-whole-exam",
+    "href": "index.html#full-practice-finals-one-set-the-whole-exam",
     "title": "ENGG 140 Final Exam Practice",
-    "section": "Final topics new",
-    "text": "Final topics new\n\n📦Deck 814 exercisesArrays and vectors1D arrays, vectors, sums, min/max, countingPredict 5 Write 4 Find 2 Trace 2 Count 1\n🧮Deck 911 exercises2D arrays and tablesTables, rows and columns, nested loopsPredict 4 Write 3 Find 2 Trace 1 Count 1\n🔎Deck 1012 exercisesSearching and sortingLinear and binary search, bubble and selection sortPredict 3 Write 3 Find 2 Trace 3 Think 1\n🪆Deck 1113 exercisesFunctions II: references, arrays as parameters, recursionReferences, arrays as parameters, recursionPredict 5 Write 4 Find 2 Trace 1 Count 1\n🎓Deck 1210 exercisesMock final: mixed exercisesFull mock final: everything mixedPredict 3 Write 4 Find 1 Trace 2"
+    "section": "Full practice finals one set = the whole exam",
+    "text": "Full practice finals one set = the whole exam\n\n📝Practice final 18 slidesReverse a list in placeCoding: Marathon Times · Square Tools\n📝Practice final 28 slidesIs the word a palindrome?Coding: Room Temperatures · Odd Number Tools\n📝Practice final 38 slidesBinary search for a codeCoding: Club Member Ages · Divisor Tools\n📝Practice final 48 slidesIs the list a mountain?Coding: Goals per Match · Sequence Tools\n📝Practice final 58 slidesCount the values in a rangeCoding: Book Page Counts · Counting Tools\n📝Practice final 68 slidesCommon values of two sorted listsCoding: Fuel Prices · Power Tools\n📝Practice final 78 slidesCount the different valuesCoding: Exam Durations · Multiples and Gaps\n📝Practice final 88 slidesOne pass of bubble sortCoding: Plant Heights · Series, Time and Grid\n📝Practice final 98 slidesThe cheapest offerCoding: Delivery Times · Square and Odd Tools\n📝Practice final 108 slidesTwo values that differ by DCoding: Weekly Steps · Pattern Tools"
   },
   {
-    "objectID": "index.html#midterm-topics-review",
-    "href": "index.html#midterm-topics-review",
+    "objectID": "index.html#drill-one-question-10-versions-each",
+    "href": "index.html#drill-one-question-10-versions-each",
     "title": "ENGG 140 Final Exam Practice",
-    "section": "Midterm topics review",
-    "text": "Midterm topics review\n\n🔢Deck 114 exercisesBasics: variables, input/output, arithmeticTypes, input/output, integer division, castsPredict 6 Write 5 Find 1 Trace 1 Think 1\n🔀Deck 215 exercisesConditions: if, else, logical operators, switchif / else if, logical operators, switchPredict 6 Write 6 Find 2 Think 1\n🔁Deck 318 exercisesLoops: for, while, do-while, nested loopsfor, while, do-while, nested loops, breakPredict 5 Write 7 Find 3 Trace 1 Count 2\n🧩Deck 412 exercisesFunctionsParameters, return values, scopePredict 5 Write 5 Find 1 Think 1\n🔤Deck 510 exercisesStrings and charactersstring methods, characters, loops over textPredict 5 Write 5\n🧠Deck 610 exercisesProblem solving: trace, pseudocode, flowcharts, loop workTracing, pseudocode, flowcharts, counting workWrite 1 Trace 2 Count 3 Think 4\n📝Deck 710 exercisesMock midterm: mixed exercisesMixed exam-style review of the first halfPredict 2 Write 4 Find 2 Trace 2"
+    "section": "Drill one question 10 versions each",
+    "text": "Drill one question 10 versions each\n\nPart 1 · Theory\n\n🔢Theory Q120 marksCounting work: nested loops, doubling and halving loops10 versions\n🧠Theory Q2(a)20 marksC++ on paper: write the exact output (i) to (v)10 versions\n✍️Theory Q2(b)25 marksC++ on paper: write a complete program10 versions\n🧭Theory Q335 marksDesign an algorithm: pseudocode, flowchart and trace10 versions\n⭐Bonus+10 marksEssay about programming (optional)10 versions\n\n\n\nPart 2 · Coding\n\n🔎Coding Q150 marksSearch and sort an array with required functions10 versions\n🧰Coding Q250 marksA switch that calls tool functions with loops10 versions"
   },
   {
-    "objectID": "index.html#how-to-study-with-it",
-    "href": "index.html#how-to-study-with-it",
+    "objectID": "index.html#how-the-final-works",
+    "href": "index.html#how-the-final-works",
     "title": "ENGG 140 Final Exam Practice",
-    "section": "How to study with it",
-    "text": "How to study with it\n\n\n1 · Try first. Do each exercise on paper or in your editor before pressing →. Reading answers is not practice.\n\n\n2 · Read the why. Press S for the explanation. Write down every mistake pattern you make (int division, off-by-one, = vs == …).\n\n\n3 · Time yourself. Do the mock final in one sitting, then redo the decks where you lost points.\n\n\nKeys in a deck: → reveal / next · S notes · O overview · F full screen · M menu.\n\n\n\n\n\n\nTipPrint or save as PDF\n\n\n\nOpen a deck, add ?print-pdf to the address (before any #), then print to PDF from the browser: each slide becomes a page with its answer shown."
+    "section": "How the final works",
+    "text": "How the final works\n\n\nPart 1 · Theory (60 min, 100 marks). Q1 counting work (20), Q2 C++ on paper (45), Q3 design an algorithm (35), plus an optional essay (+10). Closed book, in pen. Show your working: no reasoning, no method marks.\n\n\nRead the verb. Write an algorithm means pseudocode (and a flowchart if asked); write a program means C++. A trace table lists every check of the loop, not only the result.\n\n\nPart 2 · Coding. Use the required functions with the exact names, parameters and return types: the code is tested automatically. Results must be computed from the input. 5 marks per question for comments.\n\n\nKeys in a deck: 👁 or → = solution · 🎲 = another version · S notes · O overview · F full screen."
   },
   {
     "objectID": "guide.html",
     "href": "guide.html",
-    "title": "How this app is built",
+    "title": "How this site is built",
     "section": "",
-    "text": "This guide explains how the final practice app is built, how to run it on your computer, how to add or change exercises, and how to put it online for your students."
+    "text": "This guide explains how the final exam practice site is built, how to run it on your computer, how to add or change questions, and how to publish it."
   },
   {
     "objectID": "guide.html#what-is-in-the-folder",
     "href": "guide.html#what-is-in-the-folder",
-    "title": "How this app is built",
+    "title": "How this site is built",
     "section": "1. What is in the folder",
-    "text": "1. What is in the folder\nengg140-final-prep/\n├── _quarto.yml            the project settings (pages, menu, output folder)\n├── index.qmd              the home page that lists the decks\n├── guide.qmd              this guide as a web page (it includes GUIDE.md)\n├── template.qmd           a demo deck of every slide feature used, to copy from\n├── decks/                 the 7 exercise decks, one slide per exercise (generated)\n├── assets/slides.scss     the look of the slides (fonts, colours, tags)\n├── tools/exercises.py     THE EXERCISES: edit this file to add or change exercises\n├── tools/build_slides.py  turns exercises.py into decks/*.qmd and checks every answer\n├── tools/fit_slides.py    gives long slides a smaller text size so everything fits (tools/fit.json)\n├── docs/                  the finished website, ready to publish\n└── .github/workflows/     optional automatic publishing on GitHub\nQuarto turns plain-text .qmd files (Markdown) into web pages. With format: revealjs, a .qmd file becomes a reveal.js slide deck that runs in any browser: no PowerPoint, nothing for students to install."
+    "text": "1. What is in the folder\nengg140-final-prep/\n├── _quarto.yml              project settings (pages, menu, output folder)\n├── index.qmd                home page (GENERATED by tools/build_final.py: do not edit by hand)\n├── guide.qmd                this guide as a web page (it includes GUIDE.md)\n├── decks/set-01 ... set-10  the 10 practice finals, one slide per question (generated)\n├── decks/q-*.qmd            one drill deck per question with its 10 versions (generated)\n├── assets/slides.scss       the look of the slides (answer card, buttons, exam layout)\n├── assets/site.scss         the look of the website (home page hero and cards)\n├── assets/buttons.html      the \"Show solution\" and \"Another version\" buttons\n├── tools/final_*.py         THE QUESTION BANKS: one file per exam question, 10 versions each\n├── tools/final_example.py   one worked example of every question kind: copy this shape\n├── tools/build_final.py     checks every answer by compiling C++, then writes the decks\n├── tools/build_slides.py    shared helpers (compile, run, trace tables)\n├── tools/archive_midterm/   the old midterm exercise bank (not on the site)\n└── docs/                    the finished website, published by GitHub Pages"
+  },
+  {
+    "objectID": "guide.html#the-format-one-practice-set-the-whole-final",
+    "href": "guide.html#the-format-one-practice-set-the-whole-final",
+    "title": "How this site is built",
+    "section": "2. The format: one practice set = the whole final",
+    "text": "2. The format: one practice set = the whole final\n\n\n\n\n\n\n\n\n\nSlide\nQuestion\nBank file\nKind\n\n\n\n\n1\nTheory Q1 · Counting work (20)\nfinal_theory_q1.py\nparts\n\n\n2\nTheory Q2(a) · Exact output (i)-(v) (20)\nfinal_theory_q2a.py\npredict\n\n\n3\nTheory Q2(b) · Write a complete program (25)\nfinal_theory_q2b.py\nexam (no functions)\n\n\n4-5\nTheory Q3(a)(b) · Design an algorithm: pseudocode, flowchart, trace (35)\nfinal_theory_q3.py\ndesign\n\n\n6\nBonus · Essay (+10)\nfinal_bonus.py\nessay\n\n\n7\nCoding Q1 · Search and sort with required functions (50)\nfinal_coding_q1*.py\nexam\n\n\n8\nCoding Q2 · Switch calling tool functions with loops (50)\nfinal_coding_q2*.py\nexam\n\n\n\nVersion k of every bank goes into practice set k. Every bank must have exactly 10 versions."
   },
   {
     "objectID": "guide.html#install-the-tools-once",
     "href": "guide.html#install-the-tools-once",
-    "title": "How this app is built",
-    "section": "2. Install the tools (once)",
-    "text": "2. Install the tools (once)\n\n\n\nTool\nNeeded for\nGet it\n\n\n\n\nQuarto\npreviewing and building the site\nhttps://quarto.org/docs/get-started/ (installer for Windows, Mac, Linux)\n\n\nVS Code + the Quarto extension\nediting with live preview (optional)\nhttps://code.visualstudio.com, then Extensions → “Quarto”\n\n\nPython 3\nregenerating the decks from exercises.py\nhttps://www.python.org/downloads/\n\n\ng++\nchecking the answers by running the C++ code\nWindows: MSYS2/MinGW (pacman -S mingw-w64-ucrt-x86_64-gcc); Mac: xcode-select --install\n\n\nPlaywright (Python)\nonly to redraw a flowchart exercise\npip install playwright then playwright install chromium\n\n\n\nCheck Quarto works: open a terminal and type quarto --version."
+    "title": "How this site is built",
+    "section": "3. Install the tools (once)",
+    "text": "3. Install the tools (once)\n\n\n\nTool\nNeeded for\nGet it\n\n\n\n\nQuarto\npreviewing and building the site\nhttps://quarto.org/docs/get-started/\n\n\nPython 3\ngenerating the decks\nhttps://www.python.org/downloads/\n\n\ng++\nchecking the answers by compiling the C++\nWindows: MSYS2/MinGW; Mac: xcode-select --install"
   },
   {
-    "objectID": "guide.html#see-it-running-on-your-computer",
-    "href": "guide.html#see-it-running-on-your-computer",
-    "title": "How this app is built",
-    "section": "3. See it running on your computer",
-    "text": "3. See it running on your computer\nOpen a terminal in the project folder and run:\nquarto preview\nYour browser opens the home page. Click a deck. Every time you save a .qmd file, the page reloads by itself. Stop the preview with Ctrl+C.\nTo build the whole site into docs/ (what you publish), run quarto render."
-  },
-  {
-    "objectID": "guide.html#how-a-deck-is-made",
-    "href": "guide.html#how-a-deck-is-made",
-    "title": "How this app is built",
-    "section": "4. How a deck is made",
-    "text": "4. How a deck is made\n\nThe header (front matter)\nEvery deck starts with settings between --- lines:\n---\ntitle: \"Loops: for, while, do-while, nested loops\"\nformat:\n  revealjs:\n    theme: [simple, ../assets/slides.scss]   # built-in theme + our own styles\n    width: 1600                              # slide size; reveal.js scales it to the screen\n    height: 900\n    slide-number: c/t                        # \"current/total\" in the corner\n    footer: \"ENGG 140 final practice\"\n---\n\n\nOne exercise = one slide\nThis is exactly the pattern of every exercise slide (open template.qmd to see it live):\n## 3.1 · A for loop that adds {.ex}                  &lt;- \"##\" starts a new slide\n\n[Predict the output]{.tag .k-predict} [Easy]{.tag .lvl}   &lt;- the coloured labels\n\n:::: {.columns}                                       &lt;- two columns\n::: {.column width=\"52%\"}                             &lt;- left: the question\nWhat does this print?\n\n```{.cpp}\nint sum = 0;\nfor (int i = 1; i &lt;= 5; i++) sum += i * 2;\ncout &lt;&lt; sum &lt;&lt; endl;\n```\n:::\n::: {.column .fragment .answer width=\"48%\"}           &lt;- right: hidden until the next click\n**Output**\n\n```text\n30\n```\n:::\n::::\n\n::: {.notes}                                          &lt;- speaker notes (press S)\nIt adds 2 + 4 + 6 + 8 + 10.\n:::\nThe three ideas to remember:\n\n## Title starts a slide.\n.fragment makes a block appear on the next click: that is how the answer stays hidden.\n::: {.notes} holds notes that only the presenter sees (speaker view, key S)."
-  },
-  {
-    "objectID": "guide.html#add-or-change-an-exercise",
-    "href": "guide.html#add-or-change-an-exercise",
-    "title": "How this app is built",
-    "section": "5. Add or change an exercise",
-    "text": "5. Add or change an exercise\n\nThe recommended way: edit tools/exercises.py\nEach exercise is one add(...) call. The kind decides which fields you give:\n\n\n\n\n\n\n\n\nKind\nFields\nWhat the build checks\n\n\n\n\npredict\nq, body (or full), expect, why\nthe code prints exactly expect\n\n\nwrite\ntask, runs (inputs of each sample run), full (the solution), note\nthe solution compiles; sample runs are produced by running it\n\n\nbug\nq, body/full (buggy), fixed/fixed_full, buggy_out, expect, why\nthe buggy code compiles, prints buggy_out; the fixed code prints expect\n\n\ntrace\nq, body/full/pseudo, cols, trace_body/trace_full, why\nthe table rows are printed by trace_body (a copy of the code with cout lines)\n\n\ncount\nq, body, count_body, expect, why\ncount_body prints expect\n\n\nconcept\nq, answer, why (optional flow: a Mermaid flowchart)\nnothing to run\n\n\n\nbody is code that goes inside main() (the slide shows it without the wrapper); full is a complete program.\nExample: add a new “predict” exercise to the loops deck:\nadd(\"03-loops\", \"predict\", \"Counting down\", \"Easy\",\n    q=\"What does this print?\",\n    body='''for (int i = 10; i &gt; 0; i -= 3)\n    cout &lt;&lt; i &lt;&lt; \" \";\ncout &lt;&lt; endl;''',\n    expect=\"10 7 4 1 \",\n    why=\"i takes 10, 7, 4, 1; at -2 the test i &gt; 0 fails.\")\nThen rebuild and look at it:\npython3 tools/build_slides.py    # writes decks/*.qmd and checks every answer\npython3 tools/fit_slides.py      # optional: makes long slides fit (needs Playwright)\nquarto preview\nIf an expected answer is wrong, the build stops and shows the expected and the real output, so a mistake can never reach your students.\n\n\nThe quick way: write a slide by hand\nOpen a deck in decks/, copy an exercise slide, and change it. Note: running build_slides.py again rewrites the decks, so hand-made slides are lost. Keep them in a separate deck that is not generated (for example decks/extra.qmd), which Quarto renders automatically.\n\n\nA new deck\nAdd a line to DECKS at the top of exercises.py, for example (\"08-arrays\", \"Arrays\"), and use \"08-arrays\" in your add(...) calls. Add the deck to the table in index.qmd."
-  },
-  {
-    "objectID": "guide.html#change-the-look",
-    "href": "guide.html#change-the-look",
-    "title": "How this app is built",
-    "section": "6. Change the look",
-    "text": "6. Change the look\nEdit assets/slides.scss. The top part sets Quarto variables:\n$presentation-font-size-root: 34px;   // all text\n$code-block-font-size: 0.62em;        // code\nThe bottom part is normal CSS (tag colours, the answer column border, and so on). Other built-in themes: moon, night, serif, solarized, dark: change simple in the deck header.\nIf one slide is too long, add the class .smaller to its title (## 3.4 · Title {.ex .smaller}) or split the exercise."
+    "objectID": "guide.html#change-or-add-a-question",
+    "href": "guide.html#change-or-add-a-question",
+    "title": "How this site is built",
+    "section": "4. Change or add a question",
+    "text": "4. Change or add a question\nOpen the bank, edit the add(...) call (or copy one), then:\npython3 tools/build_final.py --check final_theory_q1   # check one bank\npython3 tools/build_final.py                           # check everything and write the decks\nquarto preview                                         # look at it (live reload)\nWhat the check does for each kind:\n\n\n\n\n\n\n\n\nKind\nFields\nChecked\n\n\n\n\nexam\ntask, functions, tests (label, level, marks, inputs), expect (text each run must contain), full\ncompiles; required function headers present; each test run contains your hand-computed expect\n\n\nparts\nintro, parts (label, marks, text, answer, check_body, expect)\neach check_body prints expect\n\n\npredict\nq, full, expect, why\nthe program prints exactly expect\n\n\ndesign\nproblem, part_a, part_b, pseudocode, flow (Mermaid), cols, trace_body, expect_output\nthe trace runs and ends with expect_output\n\n\nessay\nstatement, points, model, marking\nfields present\n\n\n\nIf an answer is wrong, the build stops and shows the expected and the real output, so a mistake never reaches the students."
   },
   {
     "objectID": "guide.html#present-it",
     "href": "guide.html#present-it",
-    "title": "How this app is built",
-    "section": "7. Present it",
-    "text": "7. Present it\n\n\n\nKey\nAction\n\n\n\n\n→ or space\nnext click: reveals the answer, then the next slide\n\n\nS\nspeaker view: notes, next slide, timer\n\n\nO or Esc\noverview of all slides\n\n\nF\nfull screen\n\n\nB\nblack screen\n\n\nAlt + click\nzoom in\n\n\n\nPDF for printing: open a deck, add ?print-pdf to the address (for example .../decks/03-loops.html?print-pdf), then print to PDF in Chrome. Each exercise is a page with its answer."
+    "title": "How this site is built",
+    "section": "5. Present it",
+    "text": "5. Present it\n\n\n\n\n\n\n\nKey / button\nAction\n\n\n\n\n👁 Show solution, or →\nreveal the answer (press again to hide it)\n\n\n🎲 Another version\nsame question in another practice set (in a drill deck: another version)\n\n\nS\nspeaker notes\n\n\nO or Esc\noverview of all slides\n\n\nF\nfull screen\n\n\n\nPDF for printing: add ?print-pdf to a deck’s address, then print to PDF in Chrome."
   },
   {
-    "objectID": "guide.html#put-it-online-github-pages",
-    "href": "guide.html#put-it-online-github-pages",
-    "title": "How this app is built",
-    "section": "8. Put it online (GitHub Pages)",
-    "text": "8. Put it online (GitHub Pages)\nOption A: publish the ready-made docs/ folder (no tools needed)\n\nOn github.com click New repository, name it, choose Public, Create repository.\nUpload the project. The easiest is GitHub Desktop (File → Add local repository, then Publish). The web uploader takes 100 files at a time, so with it upload docs separately.\nSettings → Pages → Deploy from a branch → branch main, folder /docs → Save.\nAfter a minute: https://YOUR-USERNAME.github.io/REPOSITORY-NAME/.\n\nAfter changing exercises: run python3 tools/build_slides.py (and python3 tools/fit_slides.py), then quarto render, then push again.\nOption B: let GitHub build it\nRun the workflow in .github/workflows/publish.yml from the Actions tab (Render and publish → Run workflow), then set Pages to branch gh-pages, folder / (root). GitHub then rebuilds the site from the .qmd files (it does not run the C++ checks: do those on your computer)."
-  },
-  {
-    "objectID": "guide.html#troubleshooting",
-    "href": "guide.html#troubleshooting",
-    "title": "How this app is built",
-    "section": "9. Troubleshooting",
-    "text": "9. Troubleshooting\n\n\n\n\n\n\n\nProblem\nFix\n\n\n\n\nquarto: command not found\nInstall Quarto, then open a new terminal.\n\n\nThe answer shows before the click\nThe answer column needs the class .fragment.\n\n\nA slide is cut at the bottom\nRun python3 tools/fit_slides.py, or add .smaller to its title, or shorten the code.\n\n\nbuild_slides.py says WRONG ANSWER\nYour expect differs from what the code really prints: fix expect (or the code).\n\n\ng++ not found when building\nInstall a C++ compiler (section 2) or only edit .qmd files by hand.\n\n\nThe GitHub page shows 404\nWait a minute; check Pages uses the /docs folder of the main branch."
+    "objectID": "guide.html#publish",
+    "href": "guide.html#publish",
+    "title": "How this site is built",
+    "section": "6. Publish",
+    "text": "6. Publish\nThe site is served by GitHub Pages from the main branch, folder /docs. After a change:\npython3 tools/build_final.py && quarto render\ngit add -A && git commit -m \"Update practice finals\" && git push\nThe site updates about a minute after the push."
   }
 ]

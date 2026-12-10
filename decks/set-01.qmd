@@ -1,0 +1,560 @@
+---
+title: "Practice final · Set 1"
+subtitle: "Part 1: Theory Q1-Q3 + bonus essay · Part 2: Coding Q1-Q2"
+title-slide-attributes:
+  data-background-gradient: "linear-gradient(135deg, #0b1530 0%, #14213d 45%, #1d4ed8 100%)"
+format:
+  revealjs:
+    theme: [simple, ../assets/slides.scss]
+    width: 1600
+    height: 900
+    margin: 0.04
+    slide-number: c/t
+    hash-type: number
+    transition: none
+    highlight-style: github
+    code-line-numbers: false
+    html-math-method: plain
+    include-after-body: ../assets/buttons.html
+    menu:
+      side: left
+    footer: "ENGG 140 final practice · 👁 Show solution (or →) · 🎲 Another version · S = notes · O = overview"
+---
+
+## How to use this deck {.howto}
+
+- ✏️ One slide = one exam question. Answer it **first**: on paper for Part 1 (theory), in your editor for Part 2 (coding).
+- 👁 **Show solution** (or →) reveals the answer; press it again to hide it.
+- 🎲 **Another version** opens the same question in another practice set: same skills, new problem.
+- ⏱ Real exam: Part 1 is 60 min for 100 marks (+10 bonus essay). Part 2: Coding Q1 ≈ 20 min, Q2 ≈ 15 min, with **5 marks per coding question for comments**.
+- 🖊 Read the verb: *write an algorithm* = pseudocode / flowchart, *write a program* = C++.
+
+## [Theory Q1]{.num} [Counting handshakes · 20 marks]{.ttl} {.ex .fx .exam}
+
+[Counting work]{.tag .k-count} [Medium]{.tag .lvl .lvl-Medium}
+
+```{=html}
+<div class="qbar"><button class="show-sol">👁 Show solution</button><button class="another" title="The same question in another practice set">🎲 Another version</button></div>
+```
+:::: {.columns}
+::: {.column .qcol width="50%"}
+**Algorithm H2**
+
+```text
+SET count = 0
+FOR i = 1 TO n
+    FOR j = i + 1 TO n
+        SET count = count + 1
+    ENDFOR
+ENDFOR
+OUTPUT count
+```
+
+**(a)** What does Algorithm H2 output for n = 7? Explain how you found it. *(10 marks)*
+
+**(b)** A loop starts with SET j = 1 and repeats SET j = j * 3 while j < n. How many times does it run for n = 100? *Hint:* write down the values j takes. *(10 marks)*
+:::
+::: {.column .fragment .answer .acol width="50%"}
+**(a)** **21.** For i = 1 the inner loop runs for j = 2 to 7 (6 times), then 5, 4, 3, 2, 1 and 0 times for i = 7: 6 + 5 + 4 + 3 + 2 + 1 + 0 = 21.
+
+**(b)** **5 times.** j takes 1, 3, 9, 27, 81, 243: five multiplications, then 243 < 100 is false.
+:::
+::::
+
+::: {.notes}
+Starting the inner loop at i + 1 counts each pair (i, j) with i < j once: n(n-1)/2. Multiplying by 3 each time reaches n in about log3(n) steps.
+:::
+
+## [Theory Q2(a)]{.num} [Grams, labels and stock · 20 marks]{.ttl} {.ex .fx .exam}
+
+
+[Predict the output]{.tag .k-predict} [Medium]{.tag .lvl .lvl-Medium}
+
+```{=html}
+<div class="qbar"><button class="show-sol">👁 Show solution</button><button class="another" title="The same question in another practice set">🎲 Another version</button></div>
+```
+
+:::: {.columns}
+::: {.column .qcol width="52%"}
+Write the exact output of this program, one line for each comment (i) to (v).
+
+<span class="hint">(`#include` and `using namespace std;` not shown)</span>
+
+```{.cpp .code-q}
+int main()
+{
+    int grams = 2750;                      // a mass in grams
+    cout << grams / 1000 << " kg " << grams % 1000 << " g" << endl;   // (i)
+
+    string label = "TEA-0815";
+    cout << label.length() << " " << label.substr(4, 2) << " " << label[2] << endl;   // (ii)
+
+    int stock = 90, days = 0;
+    while (stock >= 25) { stock -= 25; days++; }
+    cout << days << " " << stock << endl;  // (iii)
+
+    int pack = 5;
+    do { pack *= 3; } while (pack < 40);
+    cout << pack << endl;                  // (iv)
+
+    bool alert = (stock < 20) || (days == 2) && (pack > 50);
+    cout << alert << endl;                 // (v)
+    return 0;
+}
+```
+:::
+::: {.column .fragment .answer .acol width="48%"}
+**Output**
+
+```text
+2 kg 750 g
+8 08 A
+3 15
+45
+1
+```
+
+\(i) / gives whole kg, % the grams left. (ii) substr(4, 2) takes 2 characters from index 4; label[2] is the 3rd character. (iii) 90, 65, 40, 15: three steps. (iv) 15 then 45, which stops the loop. (v) && is done first, but stock < 20 is already true, so true || ... = 1.
+:::
+::::
+
+::: {.notes}
+**Predict the output**: \(i) / gives whole kg, % the grams left. (ii) substr(4, 2) takes 2 characters from index 4; label[2] is the 3rd character. (iii) 90, 65, 40, 15: three steps. (iv) 15 then 45, which stops the loop. (v) && is done first, but stock < 20 is already true, so true || ... = 1.
+:::
+
+## [Theory Q2(b)]{.num} [Flour in kilograms · 25 marks]{.ttl} {.ex .fx .exam}
+
+[Write the program]{.tag .k-write} [Easy]{.tag .lvl .lvl-Easy}
+
+```{=html}
+<div class="qbar"><button class="show-sol">👁 Show solution</button><button class="another" title="The same question in another practice set">🎲 Another version</button></div>
+```
+:::: {.columns}
+::: {.column .qcol width="50%"}
+A bakery scale shows the weight of flour in **grams**. Write a complete C++ program that reads the weight in grams
+(ask again while it is 0 or negative) and prints it as kilograms and grams. For 2350 it prints `2 kg 350 g`.
+*Hint:* 1 kg = 1000 g, so use / 1000 for the kilograms and % 1000 for the grams left.
+
+```{=html}
+<div class="tests"><b>Example runs</b> <span class="hint">(bold = typed by the user; each one is a separate run)</span><div class="test-label">Example 1 <span>(Easy, 10 marks)</span></div><pre class="run">Enter grams: <strong>2350</strong>
+2 kg 350 g</pre><div class="test-label">Example 2: invalid first. <span>(Medium, 15 marks)</span></div><pre class="run">Enter grams: <strong>-40</strong>
+Enter grams: <strong>0</strong>
+Enter grams: <strong>5007</strong>
+5 kg 7 g</pre></div>
+```
+:::
+::: {.column .fragment .answer .acol width="50%"}
+**A full-mark solution**
+
+```{.cpp .code-a}
+// Flour in kilograms: reads a weight in grams and prints it as kg and g.
+#include <iostream>
+using namespace std;
+
+int main()
+{
+    int grams;                             // weight typed by the user
+    cout << "Enter grams: ";
+    cin >> grams;
+    while (grams <= 0)                     // ask again while invalid
+    {
+        cout << "Enter grams: ";
+        cin >> grams;
+    }
+    int kg = grams / 1000;                 // whole kilograms
+    int rest = grams % 1000;               // grams left over
+    cout << kg << " kg " << rest << " g" << endl;
+    return 0;
+}
+```
+
+Int division by 1000 drops the remainder, and % 1000 gives exactly that remainder. The while loop keeps asking until the weight is positive.
+:::
+::::
+
+::: {.notes}
+Int division by 1000 drops the remainder, and % 1000 gives exactly that remainder. The while loop keeps asking until the weight is positive.
+:::
+
+## [Theory Q3(a)]{.num} [Reverse a list in place · 25 marks]{.ttl} {.ex .fx .exam .v-start}
+
+[Design an algorithm]{.tag .k-concept} [Easy]{.tag .lvl .lvl-Easy}
+
+```{=html}
+<div class="qbar"><button class="show-sol">👁 Show solution</button><button class="another" title="The same question in another practice set">🎲 Another version</button></div>
+```
+:::: {.columns}
+::: {.column .qcol width="36%"}
+A list `A[0..n-1]` of numbers is given. The task is to **reverse** it in place, without a second list.
+The idea uses two indices:
+
+- `low` starts at the first index and `high` at the last index;
+- while `low` is before `high`, swap `A[low]` and `A[high]`, then move `low` one step right and `high` one step left;
+- when the two indices meet or cross, the list is reversed.
+
+**(a)** Write this algorithm in pseudocode and draw its flowchart. It must output the reversed list. *(25 marks: pseudocode 15, flowchart 10)*
+:::
+::: {.column .fragment .answer .acol width="64%"}
+::: {.dual}
+::: {.d1}
+**Pseudocode**
+
+```text
+INPUT n, A[0..n-1]
+SET low = 0
+SET high = n - 1
+WHILE low < high
+    SET temp = A[low]
+    SET A[low] = A[high]
+    SET A[high] = temp
+    SET low = low + 1
+    SET high = high - 1
+ENDWHILE
+OUTPUT A
+```
+:::
+::: {.d2}
+**Flowchart**
+
+```{mermaid}
+flowchart TD
+  S([Start]) --> I[/Input n, A/]
+  I --> Z["low = 0, high = n - 1"]
+  Z --> C{"low < high?"}
+  C -- yes --> W["swap A[low] and A[high]"]
+  W --> M["low = low + 1, high = high - 1"]
+  M --> C
+  C -- no --> O[/Output A/]
+  O --> E([End])
+```
+:::
+:::
+:::
+::::
+
+::: {.notes}
+Each swap fixes two positions, so the loop runs only n / 2 times. With an odd n the middle element (0 here) never moves.
+:::
+
+## [Theory Q3(b)]{.num} [Reverse a list in place · 10 marks]{.ttl} {.ex .fx .exam .v-cont}
+
+[Trace it]{.tag .k-trace} [Easy]{.tag .lvl .lvl-Easy}
+
+```{=html}
+<div class="qbar"><button class="show-sol">👁 Show solution</button><button class="another" title="The same question in another practice set">🎲 Another version</button></div>
+```
+:::: {.columns}
+::: {.column .qcol width="50%"}
+A list `A[0..n-1]` of numbers is given. The task is to **reverse** it in place, without a second list.
+The idea uses two indices:
+
+- `low` starts at the first index and `high` at the last index;
+- while `low` is before `high`, swap `A[low]` and `A[high]`, then move `low` one step right and `high` one step left;
+- when the two indices meet or cross, the list is reversed.
+
+**(b)** Trace it on A = 3, 8, 5, 0, 2, 9, 4: list low, high, A[low], A[high] (before the swap) and the decision at each check of the loop. *(10 marks)*
+:::
+::: {.column .fragment .answer .acol width="50%"}
+**Trace**
+
+| low | high | A[low] | A[high] | decision |
+|---|---|---|---|---|
+| 0 | 6 | 3 | 4 | swap, low + 1, high - 1 |
+| 1 | 5 | 8 | 9 | swap, low + 1, high - 1 |
+| 2 | 4 | 5 | 2 | swap, low + 1, high - 1 |
+| 3 | 3 | 0 | 0 | low < high is false: stop |
+
+Result: **4 9 2 0 5 8 3**
+
+Each swap fixes two positions, so the loop runs only n / 2 times. With an odd n the middle element (0 here) never moves.
+:::
+::::
+
+::: {.notes}
+Each swap fixes two positions, so the loop runs only n / 2 times. With an odd n the middle element (0 here) never moves.
+:::
+
+## [Bonus]{.num} [Debugging is twice as hard · +10 marks]{.ttl} {.ex .fx .exam .essay}
+
+[Essay]{.tag .k-concept} [Medium]{.tag .lvl .lvl-Medium}
+
+```{=html}
+<div class="qbar"><button class="show-sol">👁 Show solution</button><button class="another" title="The same question in another practice set">🎲 Another version</button></div>
+```
+:::: {.columns}
+::: {.column .qcol width="50%"}
+*Optional: its marks are added on top of the 100 marks of the paper.* Write an essay of about 10 to 12 sentences on this statement:
+
+> “Debugging is twice as hard as writing the code in the first place. So if you write the code as cleverly as you can, you are not smart enough to debug it.”
+
+Your essay should:
+
+- explain what debugging is and why finding a fault usually takes longer than typing the code;
+- describe a step-by-step method for locating a fault (trace table, printing variables, testing a small input);
+- explain why some faults give no error message at all, with an example;
+- say how writing code in small, tested pieces makes debugging easier;
+- give two concrete examples from two different labs, or your own examples.
+
+Write in continuous prose, not a bullet list.
+:::
+::: {.column .fragment .answer .acol width="50%"}
+**A model essay**
+
+Debugging means finding out why a program that runs gives the wrong result, and it is harder than writing
+because we must find one wrong line among many lines we already believe are right. The hardest faults are the ones the
+compiler cannot see: `double average = total / count;` compiles without a warning, yet when `total` and `count` are both
+`int` the division drops the decimal part, so 7 / 2 gives 3 instead of 3.5. A good method is to choose a small input whose
+answer I know, for example three numbers, and then follow the program with a trace table, writing the value of every
+variable after each line. The first row where my table and the program disagree shows me where the fault is, so I do not
+have to guess. When the code is long, I add temporary lines such as `cout << "i = " << i << " sum = " << sum << endl;` inside
+the loop and compare them with my table. In the loops lab my sum of 1 to 10 printed 45 instead of 55, and the trace showed
+that the loop stopped at `i < 10`, an off-by-one error that a correct `i <= 10` fixed. In the arrays lab my maximum was
+always 0 for negative temperatures, because I had started `max` at 0 instead of at the first element. Both bugs took
+longer to find than to write, which is exactly the point of the statement. Clever code, such as packing three operations
+into one line, makes this worse, because there is no place to stop and check a value. Writing small functions and testing
+each one before moving on keeps every search short. So I agree with the statement: code should be written simply enough
+that I can still debug it on a bad day.
+
+**What earns the marks**
+
+- Explains what debugging is and why it is harder than writing (2)
+- A clear method to locate a fault: small input, trace table, printed values (2)
+- A fault the compiler cannot catch, with an example (2)
+- Small tested pieces / simple code make debugging easier (2)
+- Two concrete examples, continuous prose (2)
+:::
+::::
+
+::: {.notes}
+Plan 5 short paragraphs, one per bullet, each with a concrete example.
+:::
+
+## [Coding Q1]{.num} [Marathon Times · 50 marks]{.ttl} {.ex .fx .exam}
+
+[Write the program]{.tag .k-write} [Medium]{.tag .lvl .lvl-Medium}
+
+```{=html}
+<div class="qbar"><button class="show-sol">👁 Show solution</button><button class="another" title="The same question in another practice set">🎲 Another version</button></div>
+```
+:::: {.columns}
+::: {.column .qcol width="50%"}
+Sort and search the finishing times (in minutes) of the runners of a marathon.
+
+**Input**
+
+- Ask "Enter number of runners (1 to 6): ". If it is not from 1 to 6, display "Invalid number of runners." and end.
+- Otherwise ask "Enter the times: " and read one integer (120 to 400 minutes) for each runner, then ask "Choose report (1 to 2): ". Assume the report is valid.
+
+**What your program must do**
+
+- Read the times into an array in `main`. The functions do not read input or display anything; `main` does that.
+- `sortFastestFirst` sorts the first n elements from the lowest to the highest time. Write your own **insertion sort**; no library sort.
+- `lastIndexOf` returns the index of the **last** element equal to key, or -1 if there is none.
+- Report 1: sort and display "Sorted:" followed by the times, each one after a space.
+- Report 2: ask "Enter time: ", search the times **in the order they were typed** and display "Last runner with this time: position p." where p is the index + 1, or "Time not found." if no runner has that time.
+
+```{=html}
+<div class="req"><b>Required functions</b> (exact names, parameters and return types):<ul><li><code>void sortFastestFirst(int list[], int n)</code></li><li><code>int lastIndexOf(const int list[], int n, int key)</code></li></ul></div><div class="tests"><b>Published tests</b> <span class="hint">(bold = typed by the user; each one is a separate run)</span><div class="test-label">Test 1: 0 runners. <span>(Easy, 3 marks)</span></div><pre class="run">Enter number of runners (1 to 6): <strong>0</strong>
+Invalid number of runners.</pre><div class="test-label">Test 2: report 2, the time appears twice. <span>(Easy, 14 marks)</span></div><pre class="run">Enter number of runners (1 to 6): <strong>5</strong>
+Enter the times: <strong>240</strong> <strong>198</strong> <strong>240</strong> <strong>215</strong> <strong>260</strong>
+Choose report (1 to 2): <strong>2</strong>
+Enter time: <strong>240</strong>
+Last runner with this time: position 3.</pre><div class="test-label">Test 3: report 2, time not found. <span>(Easy, 11 marks)</span></div><pre class="run">Enter number of runners (1 to 6): <strong>3</strong>
+Enter the times: <strong>180</strong> <strong>200</strong> <strong>220</strong>
+Choose report (1 to 2): <strong>2</strong>
+Enter time: <strong>199</strong>
+Time not found.</pre><div class="test-label">Test 4: report 1, equal times. <span>(Hard, 17 marks)</span></div><pre class="run">Enter number of runners (1 to 6): <strong>6</strong>
+Enter the times: <strong>230</strong> <strong>210</strong> <strong>230</strong> <strong>195</strong> <strong>210</strong> <strong>250</strong>
+Choose report (1 to 2): <strong>1</strong>
+Sorted: 195 210 210 230 230 250</pre></div>
+```
+:::
+::: {.column .fragment .answer .acol width="50%"}
+**A full-mark solution**
+
+```{.cpp .code-a}
+// Marathon Times: sorts the finishing times of up to 6 runners,
+// or finds the last runner who finished with a given time.
+#include <iostream>
+using namespace std;
+
+// Sorts the first n times from lowest to highest (insertion sort).
+void sortFastestFirst(int list[], int n)
+{
+    for (int i = 1; i < n; i++)
+    {
+        int value = list[i];                   // time to insert into the sorted part
+        int j = i - 1;                         // walks left through the sorted part
+        while (j >= 0 && list[j] > value)
+        {
+            list[j + 1] = list[j];             // shift a larger time one place right
+            j--;
+        }
+        list[j + 1] = value;
+    }
+}
+
+// Returns the index of the last element equal to key, or -1 if there is none.
+int lastIndexOf(const int list[], int n, int key)
+{
+    for (int i = n - 1; i >= 0; i--)           // search from the end
+        if (list[i] == key)
+            return i;
+    return -1;
+}
+
+int main()
+{
+    int n;                                     // number of runners
+    cout << "Enter number of runners (1 to 6): ";
+    cin >> n;
+    if (n < 1 || n > 6)                        // check the size first
+    {
+        cout << "Invalid number of runners." << endl;
+        return 0;
+    }
+    int times[6];                              // finishing time of each runner
+    cout << "Enter the times: ";
+    for (int i = 0; i < n; i++)                // read the times
+        cin >> times[i];
+    int report;                                // 1 = sorted list, 2 = search
+    cout << "Choose report (1 to 2): ";
+    cin >> report;
+    if (report == 1)                           // report 1: sort and display
+    {
+        sortFastestFirst(times, n);
+        cout << "Sorted:";
+        for (int i = 0; i < n; i++)
+            cout << " " << times[i];
+        cout << endl;
+    }
+    else                                       // report 2: search the unsorted times
+    {
+        int key;                               // time typed by the user
+        cout << "Enter time: ";
+        cin >> key;
+        int pos = lastIndexOf(times, n, key);  // index of the last match, or -1
+        if (pos == -1)
+            cout << "Time not found." << endl;
+        else
+            cout << "Last runner with this time: position " << pos + 1 << "." << endl;
+    }
+    return 0;
+}
+```
+
+Inserting shifts larger times right, so equal times stay together. lastIndexOf searches from the end and returns an index; main adds 1 to turn it into a position.
+:::
+::::
+
+::: {.notes}
+Inserting shifts larger times right, so equal times stay together. lastIndexOf searches from the end and returns an index; main adds 1 to turn it into a position.
+:::
+
+## [Coding Q2]{.num} [Square Tools · 50 marks]{.ttl} {.ex .fx .exam}
+
+[Write the program]{.tag .k-write} [Medium]{.tag .lvl .lvl-Medium}
+
+```{=html}
+<div class="qbar"><button class="show-sol">👁 Show solution</button><button class="another" title="The same question in another practice set">🎲 Another version</button></div>
+```
+:::: {.columns}
+::: {.column .qcol width="50%"}
+Write a small calculator with three tools that work on a whole number n.
+
+**Input**
+
+- Ask "Enter tool (1 to 3): ". If it is not 1, 2 or 3, display "Invalid tool." and end.
+- Otherwise ask "Enter n (1 to 9): " and read n. Assume n is valid.
+
+**What your program must do**
+
+- Use a `switch` in `main` to call the function of the chosen tool. The functions do not read input or display anything; `main` does that.
+- `sumOfSquares` returns 1² + 2² + ... + n². Tool 1 displays "Sum of squares: " and the result.
+- `power2` returns 2 to the power n, computed with a loop (no `pow`). Tool 2 displays "2 to the power n: " and the result.
+- `countPairsDiv3` returns how many pairs (i, j) with 1 <= i < j <= n have a sum i + j that is divisible by 3. Use two nested `for` loops. Tool 3 displays "Pairs: " and the count.
+
+```{=html}
+<div class="req"><b>Required functions</b> (exact names, parameters and return types):<ul><li><code>int sumOfSquares(int n)</code></li><li><code>int power2(int n)</code></li><li><code>int countPairsDiv3(int n)</code></li></ul></div><div class="tests"><b>Published tests</b> <span class="hint">(bold = typed by the user; each one is a separate run)</span><div class="test-label">Test 1: tool 4. <span>(Easy, 3 marks)</span></div><pre class="run">Enter tool (1 to 3): <strong>4</strong>
+Invalid tool.</pre><div class="test-label">Test 2: tool 1, n = 5. <span>(Easy, 12 marks)</span></div><pre class="run">Enter tool (1 to 3): <strong>1</strong>
+Enter n (1 to 9): <strong>5</strong>
+Sum of squares: 55</pre><div class="test-label">Test 3: tool 2, n = 7. <span>(Easy, 12 marks)</span></div><pre class="run">Enter tool (1 to 3): <strong>2</strong>
+Enter n (1 to 9): <strong>7</strong>
+2 to the power n: 128</pre><div class="test-label">Test 4: tool 3, n = 6. <span>(Hard, 18 marks)</span></div><pre class="run">Enter tool (1 to 3): <strong>3</strong>
+Enter n (1 to 9): <strong>6</strong>
+Pairs: 5</pre></div>
+```
+:::
+::: {.column .fragment .answer .acol width="50%"}
+**A full-mark solution**
+
+```{.cpp .code-a}
+// Square Tools: reads a tool number and n, then shows a sum of squares, a power of 2 or a pair count.
+#include <iostream>
+using namespace std;
+
+// Returns 1*1 + 2*2 + ... + n*n.
+int sumOfSquares(int n)
+{
+    int sum = 0;                               // running total of the squares
+    for (int i = 1; i <= n; i++)
+        sum += i * i;
+    return sum;
+}
+
+// Returns 2 to the power n by multiplying by 2, n times.
+int power2(int n)
+{
+    int result = 1;                            // 2 to the power 0
+    for (int i = 1; i <= n; i++)
+        result *= 2;
+    return result;
+}
+
+// Returns how many pairs 1 <= i < j <= n have (i + j) divisible by 3.
+int countPairsDiv3(int n)
+{
+    int count = 0;                             // pairs found so far
+    for (int i = 1; i <= n; i++)
+        for (int j = i + 1; j <= n; j++)       // j starts after i, so i < j
+            if ((i + j) % 3 == 0)
+                count++;
+    return count;
+}
+
+int main()
+{
+    int tool;                                  // tool chosen by the user
+    cout << "Enter tool (1 to 3): ";
+    cin >> tool;
+    if (tool < 1 || tool > 3)                  // reject an unknown tool
+    {
+        cout << "Invalid tool." << endl;
+        return 0;
+    }
+    int n;                                     // the number the tool works on
+    cout << "Enter n (1 to 9): ";
+    cin >> n;
+    switch (tool)                              // call the chosen tool and show its result
+    {
+    case 1:
+        cout << "Sum of squares: " << sumOfSquares(n) << endl;
+        break;
+    case 2:
+        cout << "2 to the power n: " << power2(n) << endl;
+        break;
+    case 3:
+        cout << "Pairs: " << countPairsDiv3(n) << endl;
+        break;
+    }
+    return 0;
+}
+```
+
+
+:::
+::::
+
+::: {.notes}
+Required functions with the exact headers, no input/output inside them, and comments: purpose header, variables, main steps.
+:::

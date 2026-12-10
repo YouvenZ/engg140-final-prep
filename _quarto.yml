@@ -5,14 +5,13 @@ project:
     - index.qmd
     - guide.qmd
     - decks/*.qmd
-    - template.qmd
 
 website:
   title: "ENGG 140 Final Practice"
   navbar:
     left:
       - href: index.qmd
-        text: Decks
+        text: Practice finals
       - href: guide.qmd
         text: How this site is built
   page-footer:

@@ -1,0 +1,1178 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-html/tabby.min.js"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/light-border.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-bb62276ab45c84d9efd712f51ff97b5a.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
+  <meta name="generator" content="quarto-1.10.18">
+
+  <title>ENGG 140 Final Practice – Practice final · Set 5</title>
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, minimal-ui">
+  <link rel="stylesheet" href="../site_libs/revealjs/dist/reset.css">
+  <link rel="stylesheet" href="../site_libs/revealjs/dist/reveal.css">
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    ul.task-list{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+    /* CSS for syntax highlighting */
+    html { -webkit-text-size-adjust: 100%; }
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+      }
+    pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+    div.sourceCode
+      { color: #24292e;  }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span { color: #24292e; } /* Normal */
+    code span.al { color: #ff5555; font-weight: bold; } /* Alert */
+    code span.an { color: #6a737d; } /* Annotation */
+    code span.at { color: #d73a49; } /* Attribute */
+    code span.bn { color: #005cc5; } /* BaseN */
+    code span.bu { color: #d73a49; } /* BuiltIn */
+    code span.cf { color: #d73a49; } /* ControlFlow */
+    code span.ch { color: #032f62; } /* Char */
+    code span.cn { color: #005cc5; } /* Constant */
+    code span.co { color: #6a737d; } /* Comment */
+    code span.cv { color: #6a737d; } /* CommentVar */
+    code span.do { color: #6a737d; } /* Documentation */
+    code span.dt { color: #d73a49; } /* DataType */
+    code span.dv { color: #005cc5; } /* DecVal */
+    code span.er { color: #ff5555; text-decoration: underline; } /* Error */
+    code span.ex { color: #d73a49; font-weight: bold; } /* Extension */
+    code span.fl { color: #005cc5; } /* Float */
+    code span.fu { color: #6f42c1; } /* Function */
+    code span.im { color: #032f62; } /* Import */
+    code span.in { color: #6a737d; } /* Information */
+    code span.kw { color: #d73a49; } /* Keyword */
+    code span.op { color: #24292e; } /* Operator */
+    code span.ot { color: #6f42c1; } /* Other */
+    code span.pp { color: #d73a49; } /* Preprocessor */
+    code span.re { color: #6a737d; } /* RegionMarker */
+    code span.sc { color: #005cc5; } /* SpecialChar */
+    code span.ss { color: #032f62; } /* SpecialString */
+    code span.st { color: #032f62; } /* String */
+    code span.va { color: #e36209; } /* Variable */
+    code span.vs { color: #032f62; } /* VerbatimString */
+    code span.wa { color: #ff5555; } /* Warning */
+  </style>
+  <link rel="stylesheet" href="../site_libs/revealjs/dist/theme/quarto-dbef9d32f7e088c5abb86fc44f017189.css">
+  <link href="../site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
+  <link href="../site_libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
+  <link href="../site_libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
+  <link href="../site_libs/revealjs/plugin/quarto-support/footer.css" rel="stylesheet">
+  <style type="text/css">
+    .reveal div.sourceCode {
+      margin: 0;
+      overflow: auto;
+    }
+    .reveal div.hanging-indent {
+      margin-left: 1em;
+      text-indent: -1em;
+    }
+    .reveal .slide:not(.center) {
+      height: 100%;
+    }
+    .reveal .slide.scrollable {
+      overflow-y: auto;
+    }
+    .reveal .footnotes {
+      height: 100%;
+      overflow-y: auto;
+    }
+    .reveal .slide .absolute {
+      position: absolute;
+      display: block;
+    }
+    .reveal .footnotes ol {
+      counter-reset: ol;
+      list-style-type: none; 
+      margin-left: 0;
+    }
+    .reveal .footnotes ol li:before {
+      counter-increment: ol;
+      content: counter(ol) ". "; 
+    }
+    .reveal .footnotes ol li > p:first-child {
+      display: inline-block;
+    }
+    .reveal .slide ul,
+    .reveal .slide ol {
+      margin-bottom: 0.5em;
+    }
+    .reveal .slide ul li,
+    .reveal .slide ol li {
+      margin-top: 0.4em;
+      margin-bottom: 0.2em;
+    }
+    .reveal .slide ul[role="tablist"] li {
+      margin-bottom: 0;
+    }
+    .reveal .slide ul li > *:first-child,
+    .reveal .slide ol li > *:first-child {
+      margin-block-start: 0;
+    }
+    .reveal .slide ul li > *:last-child,
+    .reveal .slide ol li > *:last-child {
+      margin-block-end: 0;
+    }
+    .reveal .slide .columns:nth-child(3) {
+      margin-block-start: 0.8em;
+    }
+    .reveal blockquote {
+      box-shadow: none;
+    }
+    .reveal .tippy-content>* {
+      margin-top: 0.2em;
+      margin-bottom: 0.7em;
+    }
+    .reveal .tippy-content>*:last-child {
+      margin-bottom: 0.2em;
+    }
+    .reveal .slide > img.stretch.quarto-figure-center,
+    .reveal .slide > img.r-stretch.quarto-figure-center {
+      display: block;
+      margin-left: auto;
+      margin-right: auto; 
+    }
+    .reveal .slide > img.stretch.quarto-figure-left,
+    .reveal .slide > img.r-stretch.quarto-figure-left  {
+      display: block;
+      margin-left: 0;
+      margin-right: auto; 
+    }
+    .reveal .slide > img.stretch.quarto-figure-right,
+    .reveal .slide > img.r-stretch.quarto-figure-right  {
+      display: block;
+      margin-left: auto;
+      margin-right: 0; 
+    }
+  </style>
+  <script src="../site_libs/quarto-diagram/mermaid.min.js"></script>
+  <script src="../site_libs/quarto-diagram/mermaid-init.js"></script>
+  <link href="../site_libs/quarto-diagram/mermaid.css" rel="stylesheet">
+</head>
+<body class="quarto-light">
+  <div class="reveal">
+    <div class="slides">
+
+<section data-background-gradient="linear-gradient(135deg, #0b1530 0%, #14213d 45%, #1d4ed8 100%)" class="quarto-title-block center">
+  <h1 class="title">Practice final · Set 5</h1>
+  <p class="subtitle">Part 1: Theory Q1-Q3 + bonus essay · Part 2: Coding Q1-Q2</p>
+
+<div class="quarto-title-authors">
+</div>
+
+</section>
+<section class="slide level2 howto">
+<h2>How to use this deck</h2>
+<ul>
+<li>✏️ One slide = one exam question. Answer it <strong>first</strong>: on paper for Part 1 (theory), in your editor for Part 2 (coding).</li>
+<li>👁 <strong>Show solution</strong> (or →) reveals the answer; press it again to hide it.</li>
+<li>🎲 <strong>Another version</strong> opens the same question in another practice set: same skills, new problem.</li>
+<li>⏱ Real exam: Part 1 is 60 min for 100 marks (+10 bonus essay). Part 2: Coding Q1 ≈ 20 min, Q2 ≈ 15 min, with <strong>5 marks per coding question for comments</strong>.</li>
+<li>🖊 Read the verb: <em>write an algorithm</em> = pseudocode / flowchart, <em>write a program</em> = C++.</li>
+</ul>
+</section>
+<section class="slide level2 ex fx exam">
+<h2><span class="num">Theory Q1</span> <span class="ttl">Three loops deep · 20 marks</span></h2>
+<p><span class="tag k-count">Counting work</span> <span class="tag lvl lvl-Hard">Hard</span></p>
+<div class="qbar"><button class="show-sol">👁 Show solution</button><button class="another" title="The same question in another practice set">🎲 Another version</button></div>
+<div class="columns">
+<div class="column qcol" style="width:50%;">
+<p><strong>Algorithm T9</strong></p>
+<pre class="text"><code>SET count = 0
+FOR i = 1 TO n
+    FOR j = i TO n
+        FOR k = 1 TO 3
+            SET count = count + 1
+        ENDFOR
+    ENDFOR
+ENDFOR
+OUTPUT count</code></pre>
+<p><strong>(a)</strong> What does Algorithm T9 output for n = 4? Explain how you found it. <em>(10 marks)</em></p>
+<p><strong>(b)</strong> A loop starts with SET p = 1 and repeats SET p = p * 4 while p &lt; n.&nbsp;How many times does it run for n = 1000? <em>(10 marks)</em></p>
+</div><div class="column fragment answer acol" style="width:50%;">
+<p><strong>(a)</strong> <strong>30.</strong> The j loop runs 4, 3, 2, 1 times (10 pairs in total) and for each pair the k loop adds 3: (4 + 3 + 2 + 1) x 3 = 30.</p>
+<p><strong>(b)</strong> <strong>5 times.</strong> p takes 1, 4, 16, 64, 256, 1024: five multiplications, then 1024 &lt; 1000 is false.</p>
+</div></div>
+<aside class="notes">
+<p>Count the two outer loops first (a triangle of 10), then multiply by the fixed inner loop of 3. Multiplying by 4 reaches 1000 in log4(1000), about 5, steps.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section class="slide level2 ex fx exam">
+<h2><span class="num">Theory Q2(a)</span> <span class="ttl">Film night · 20 marks</span></h2>
+<p><span class="tag k-predict">Predict the output</span> <span class="tag lvl lvl-Medium">Medium</span></p>
+<div class="qbar"><button class="show-sol">👁 Show solution</button><button class="another" title="The same question in another practice set">🎲 Another version</button></div>
+<div class="columns">
+<div class="column qcol" style="width:52%;">
+<p>Write the exact output of this program, one line for each comment (i) to (v).</p>
+<p><span class="hint">(<code>#include</code> and <code>using namespace std;</code> not shown)</span></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode cpp code-q code-with-copy"><code class="sourceCode cpp"><span id="cb2-1"><a aria-hidden="true" tabindex="-1"></a><span class="dt">int</span> main<span class="op">()</span></span>
+<span id="cb2-2"><a aria-hidden="true" tabindex="-1"></a><span class="op">{</span></span>
+<span id="cb2-3"><a aria-hidden="true" tabindex="-1"></a>    <span class="dt">int</span> minutes <span class="op">=</span> <span class="dv">135</span><span class="op">;</span>                     <span class="co">// length of the film</span></span>
+<span id="cb2-4"><a aria-hidden="true" tabindex="-1"></a>    cout <span class="op">&lt;&lt;</span> minutes <span class="op">/</span> <span class="dv">60</span> <span class="op">&lt;&lt;</span> <span class="st">"h"</span> <span class="op">&lt;&lt;</span> minutes <span class="op">%</span> <span class="dv">60</span> <span class="op">&lt;&lt;</span> endl<span class="op">;</span>   <span class="co">// (i)</span></span>
+<span id="cb2-5"><a aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-6"><a aria-hidden="true" tabindex="-1"></a>    string title <span class="op">=</span> <span class="st">"STAR*WALK"</span><span class="op">;</span></span>
+<span id="cb2-7"><a aria-hidden="true" tabindex="-1"></a>    cout <span class="op">&lt;&lt;</span> title<span class="op">.</span>find<span class="op">(</span><span class="ch">'*'</span><span class="op">)</span> <span class="op">&lt;&lt;</span> <span class="st">" "</span> <span class="op">&lt;&lt;</span> title<span class="op">.</span>substr<span class="op">(</span><span class="dv">5</span><span class="op">)</span> <span class="op">&lt;&lt;</span> <span class="st">" "</span> <span class="op">&lt;&lt;</span> title<span class="op">[</span><span class="dv">0</span><span class="op">]</span> <span class="op">&lt;&lt;</span> title<span class="op">[</span><span class="dv">8</span><span class="op">]</span> <span class="op">&lt;&lt;</span> endl<span class="op">;</span>   <span class="co">// (ii)</span></span>
+<span id="cb2-8"><a aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-9"><a aria-hidden="true" tabindex="-1"></a>    <span class="dt">int</span> tickets <span class="op">=</span> <span class="dv">23</span><span class="op">,</span> groups <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb2-10"><a aria-hidden="true" tabindex="-1"></a>    <span class="cf">while</span> <span class="op">(</span>tickets <span class="op">&gt;=</span> <span class="dv">6</span><span class="op">)</span> <span class="op">{</span> tickets <span class="op">-=</span> <span class="dv">6</span><span class="op">;</span> groups<span class="op">++;</span> <span class="op">}</span></span>
+<span id="cb2-11"><a aria-hidden="true" tabindex="-1"></a>    cout <span class="op">&lt;&lt;</span> groups <span class="op">&lt;&lt;</span> <span class="st">" "</span> <span class="op">&lt;&lt;</span> tickets <span class="op">&lt;&lt;</span> endl<span class="op">;</span>   <span class="co">// (iii)</span></span>
+<span id="cb2-12"><a aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-13"><a aria-hidden="true" tabindex="-1"></a>    <span class="dt">int</span> t <span class="op">=</span> <span class="dv">1</span><span class="op">;</span></span>
+<span id="cb2-14"><a aria-hidden="true" tabindex="-1"></a>    <span class="cf">do</span> <span class="op">{</span> t <span class="op">=</span> t <span class="op">*</span> <span class="dv">10</span><span class="op">;</span> <span class="op">}</span> <span class="cf">while</span> <span class="op">(</span>t <span class="op">&lt;=</span> <span class="dv">100</span><span class="op">);</span></span>
+<span id="cb2-15"><a aria-hidden="true" tabindex="-1"></a>    cout <span class="op">&lt;&lt;</span> t <span class="op">&lt;&lt;</span> endl<span class="op">;</span>                     <span class="co">// (iv)</span></span>
+<span id="cb2-16"><a aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-17"><a aria-hidden="true" tabindex="-1"></a>    <span class="dt">bool</span> sold <span class="op">=</span> <span class="op">(</span>groups <span class="op">==</span> <span class="dv">4</span><span class="op">)</span> <span class="op">||</span> <span class="op">(</span>tickets <span class="op">&lt;</span> <span class="dv">6</span><span class="op">)</span> <span class="op">&amp;&amp;</span> <span class="op">(</span>t <span class="op">&gt;</span> <span class="dv">999</span><span class="op">);</span></span>
+<span id="cb2-18"><a aria-hidden="true" tabindex="-1"></a>    cout <span class="op">&lt;&lt;</span> sold <span class="op">&lt;&lt;</span> endl<span class="op">;</span>                  <span class="co">// (v)</span></span>
+<span id="cb2-19"><a aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb2-20"><a aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div><div class="column fragment answer acol" style="width:48%;">
+<p><strong>Output</strong></p>
+<pre class="text"><code>2h15
+4 WALK SK
+3 5
+1000
+1</code></pre>
+<p>(i) 2 hours and 15 minutes, with no spaces printed. (ii) ’*’ is at index 4; title[0] and title[8] are printed with nothing between them. (iii) 23, 17, 11, 5. (iv) 10, 100 (still &lt;= 100), 1000. (v) &amp;&amp; first: true &amp;&amp; true = true; false || true = 1.</p>
+</div></div>
+<aside class="notes">
+<p><strong>Predict the output</strong>: (i) 2 hours and 15 minutes, with no spaces printed. (ii) ’*’ is at index 4; title[0] and title[8] are printed with nothing between them. (iii) 23, 17, 11, 5. (iv) 10, 100 (still &lt;= 100), 1000. (v) &amp;&amp; first: true &amp;&amp; true = true; false || true = 1.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section class="slide level2 ex fx exam">
+<h2><span class="num">Theory Q2(b)</span> <span class="ttl">Egg boxes · 25 marks</span></h2>
+<p><span class="tag k-write">Write the program</span> <span class="tag lvl lvl-Easy">Easy</span></p>
+<div class="qbar"><button class="show-sol">👁 Show solution</button><button class="another" title="The same question in another practice set">🎲 Another version</button></div>
+<div class="columns">
+<div class="column qcol" style="width:50%;">
+<p>A farm packs eggs in <strong>boxes of 12</strong>. Write a complete C++ program that reads the number of eggs collected, from 1 to 500 (ask again while it is out of range), and prints the number of full boxes and the loose eggs. For 100 it prints <code>8 full boxes, 4 loose eggs</code>. <em>Hint:</em> / 12 gives the full boxes and % 12 the eggs that do not fill a box.</p>
+<div class="tests"><b>Example runs</b> <span class="hint">(bold = typed by the user; each one is a separate run)</span><div class="test-label">Example 1 <span>(Easy, 10 marks)</span></div><pre class="run">Enter eggs (1 to 500): <strong>100</strong>
+8 full boxes, 4 loose eggs</pre><div class="test-label">Example 2: invalid first. <span>(Medium, 15 marks)</span></div><pre class="run">Enter eggs (1 to 500): <strong>0</strong>
+Enter eggs (1 to 500): <strong>600</strong>
+Enter eggs (1 to 500): <strong>36</strong>
+3 full boxes, 0 loose eggs</pre></div>
+</div><div class="column fragment answer acol" style="width:50%;">
+<p><strong>A full-mark solution</strong></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode cpp code-a code-with-copy"><code class="sourceCode cpp"><span id="cb4-1"><a aria-hidden="true" tabindex="-1"></a><span class="co">// Egg boxes: reads a number of eggs and prints full boxes of 12 and loose eggs.</span></span>
+<span id="cb4-2"><a aria-hidden="true" tabindex="-1"></a><span class="pp">#include </span><span class="im">&lt;iostream&gt;</span></span>
+<span id="cb4-3"><a aria-hidden="true" tabindex="-1"></a><span class="kw">using</span> <span class="kw">namespace</span> std<span class="op">;</span></span>
+<span id="cb4-4"><a aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-5"><a aria-hidden="true" tabindex="-1"></a><span class="dt">int</span> main<span class="op">()</span></span>
+<span id="cb4-6"><a aria-hidden="true" tabindex="-1"></a><span class="op">{</span></span>
+<span id="cb4-7"><a aria-hidden="true" tabindex="-1"></a>    <span class="dt">int</span> eggs<span class="op">;</span>                              <span class="co">// eggs typed by the user</span></span>
+<span id="cb4-8"><a aria-hidden="true" tabindex="-1"></a>    cout <span class="op">&lt;&lt;</span> <span class="st">"Enter eggs (1 to 500): "</span><span class="op">;</span></span>
+<span id="cb4-9"><a aria-hidden="true" tabindex="-1"></a>    cin <span class="op">&gt;&gt;</span> eggs<span class="op">;</span></span>
+<span id="cb4-10"><a aria-hidden="true" tabindex="-1"></a>    <span class="cf">while</span> <span class="op">(</span>eggs <span class="op">&lt;</span> <span class="dv">1</span> <span class="op">||</span> eggs <span class="op">&gt;</span> <span class="dv">500</span><span class="op">)</span>         <span class="co">// ask again while out of range</span></span>
+<span id="cb4-11"><a aria-hidden="true" tabindex="-1"></a>    <span class="op">{</span></span>
+<span id="cb4-12"><a aria-hidden="true" tabindex="-1"></a>        cout <span class="op">&lt;&lt;</span> <span class="st">"Enter eggs (1 to 500): "</span><span class="op">;</span></span>
+<span id="cb4-13"><a aria-hidden="true" tabindex="-1"></a>        cin <span class="op">&gt;&gt;</span> eggs<span class="op">;</span></span>
+<span id="cb4-14"><a aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb4-15"><a aria-hidden="true" tabindex="-1"></a>    <span class="dt">int</span> boxes <span class="op">=</span> eggs <span class="op">/</span> <span class="dv">12</span><span class="op">;</span>                 <span class="co">// full boxes</span></span>
+<span id="cb4-16"><a aria-hidden="true" tabindex="-1"></a>    <span class="dt">int</span> loose <span class="op">=</span> eggs <span class="op">%</span> <span class="dv">12</span><span class="op">;</span>                 <span class="co">// eggs left over</span></span>
+<span id="cb4-17"><a aria-hidden="true" tabindex="-1"></a>    cout <span class="op">&lt;&lt;</span> boxes <span class="op">&lt;&lt;</span> <span class="st">" full boxes, "</span> <span class="op">&lt;&lt;</span> loose <span class="op">&lt;&lt;</span> <span class="st">" loose eggs"</span> <span class="op">&lt;&lt;</span> endl<span class="op">;</span></span>
+<span id="cb4-18"><a aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb4-19"><a aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>100 = 8 * 12 + 4, so / gives 8 and % gives 4. With 36 the remainder is 0: all eggs fit in boxes.</p>
+</div></div>
+<aside class="notes">
+<p>100 = 8 * 12 + 4, so / gives 8 and % gives 4. With 36 the remainder is 0: all eggs fit in boxes.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section class="slide level2 ex fx exam v-start">
+<h2><span class="num">Theory Q3(a)</span> <span class="ttl">Count the values in a range · 25 marks</span></h2>
+<p><span class="tag k-concept">Design an algorithm</span> <span class="tag lvl lvl-Medium">Medium</span></p>
+<div class="qbar"><button class="show-sol">👁 Show solution</button><button class="another" title="The same question in another practice set">🎲 Another version</button></div>
+<div class="columns">
+<div class="column qcol" style="width:36%;">
+<p>A list <code>A[0..n-1]</code> of exam scores is sorted in <strong>ascending</strong> order. The task is to count how many scores lie in the range <code>L</code> to <code>R</code> (both included). Because the list is sorted, the algorithm can stop early:</p>
+<ul>
+<li>go through the list from index 0;</li>
+<li>skip a score smaller than <code>L</code>; count a score from <code>L</code> to <code>R</code>;</li>
+<li>as soon as a score is greater than <code>R</code>, stop: every later score is greater too.</li>
+</ul>
+<p><strong>(a)</strong> Write this algorithm in pseudocode and draw its flowchart. It must output the count. <em>(25 marks: pseudocode 15, flowchart 10)</em></p>
+</div><div class="column fragment answer acol" style="width:64%;">
+<div class="dual">
+<div class="d1">
+<p><strong>Pseudocode</strong></p>
+<pre class="text"><code>INPUT n, A[0..n-1], L, R
+SET count = 0
+SET i = 0
+WHILE i &lt; n AND A[i] &lt;= R
+    IF A[i] &gt;= L THEN
+        SET count = count + 1
+    ENDIF
+    SET i = i + 1
+ENDWHILE
+OUTPUT count</code></pre>
+</div>
+<div class="d2">
+<p><strong>Flowchart</strong></p>
+<div class="cell" data-reveal="true" data-layout-align="default">
+<div class="cell-output-display">
+<div>
+<p></p><figure class=""><p></p>
+<div>
+<pre class="mermaid mermaid-js">flowchart TD
+  S([Start]) --&gt; I[/Input n, A, L, R/]
+  I --&gt; Z["count = 0, i = 0"]
+  Z --&gt; C{"i &lt; n and A[i] &lt;= R?"}
+  C -- no --&gt; O[/Output count/]
+  C -- yes --&gt; D{"A[i] &gt;= L?"}
+  D -- yes --&gt; K["count = count + 1"]
+  D -- no --&gt; N["i = i + 1"]
+  K --&gt; N
+  N --&gt; C
+  O --&gt; E([End])
+</pre>
+</div>
+<p></p></figure><p></p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div></div>
+<aside class="notes">
+<p>6, 6 and 9 are in the range; equal values each count. The loop stops at 13 and never looks at 15, which saves work on a long list.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section class="slide level2 ex fx exam v-cont">
+<h2><span class="num">Theory Q3(b)</span> <span class="ttl">Count the values in a range · 10 marks</span></h2>
+<p><span class="tag k-trace">Trace it</span> <span class="tag lvl lvl-Medium">Medium</span></p>
+<div class="qbar"><button class="show-sol">👁 Show solution</button><button class="another" title="The same question in another practice set">🎲 Another version</button></div>
+<div class="columns">
+<div class="column qcol" style="width:50%;">
+<p>A list <code>A[0..n-1]</code> of exam scores is sorted in <strong>ascending</strong> order. The task is to count how many scores lie in the range <code>L</code> to <code>R</code> (both included). Because the list is sorted, the algorithm can stop early:</p>
+<ul>
+<li>go through the list from index 0;</li>
+<li>skip a score smaller than <code>L</code>; count a score from <code>L</code> to <code>R</code>;</li>
+<li>as soon as a score is greater than <code>R</code>, stop: every later score is greater too.</li>
+</ul>
+<p><strong>(b)</strong> Trace it on A = 1, 4, 6, 6, 9, 13, 15 with L = 5 and R = 12: list i, A[i], the decision and count after each step. <em>(10 marks)</em></p>
+</div><div class="column fragment answer acol" style="width:50%;">
+<p><strong>Trace</strong></p>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th>i</th>
+<th>A[i]</th>
+<th>decision</th>
+<th>count</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>0</td>
+<td>1</td>
+<td>below L: skip</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td>1</td>
+<td>4</td>
+<td>below L: skip</td>
+<td>0</td>
+</tr>
+<tr class="odd">
+<td>2</td>
+<td>6</td>
+<td>in range: count</td>
+<td>1</td>
+</tr>
+<tr class="even">
+<td>3</td>
+<td>6</td>
+<td>in range: count</td>
+<td>2</td>
+</tr>
+<tr class="odd">
+<td>4</td>
+<td>9</td>
+<td>in range: count</td>
+<td>3</td>
+</tr>
+<tr class="even">
+<td>5</td>
+<td>13</td>
+<td>greater than R: stop</td>
+<td>3</td>
+</tr>
+</tbody>
+</table>
+<p>Result: <strong>3</strong></p>
+<p>6, 6 and 9 are in the range; equal values each count. The loop stops at 13 and never looks at 15, which saves work on a long list.</p>
+</div></div>
+<aside class="notes">
+<p>6, 6 and 9 are in the range; equal values each count. The loop stops at 13 and never looks at 15, which saves work on a long list.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section class="slide level2 ex fx exam essay">
+<h2><span class="num">Bonus</span> <span class="ttl">Bugs live at the edges · +10 marks</span></h2>
+<p><span class="tag k-concept">Essay</span> <span class="tag lvl lvl-Medium">Medium</span></p>
+<div class="qbar"><button class="show-sol">👁 Show solution</button><button class="another" title="The same question in another practice set">🎲 Another version</button></div>
+<div class="columns">
+<div class="column qcol" style="width:50%;">
+<p><em>Optional: its marks are added on top of the 100 marks of the paper.</em> Write an essay of about 10 to 12 sentences on this statement:</p>
+<blockquote>
+<p>“A program that works for the typical input has only passed the easy test: the bugs live at the edges.”</p>
+</blockquote>
+<p>Your essay should:</p>
+<ul>
+<li>explain what an edge (boundary) case is, with examples such as 0, 1, the largest allowed value, an empty or one-element list;</li>
+<li>explain why off-by-one errors show up only at boundaries;</li>
+<li>explain how invalid input (negative, out of range) should be tested and handled;</li>
+<li>describe how you would choose a small set of test cases with expected outputs for one function;</li>
+<li>give two concrete examples from two different labs, or your own examples.</li>
+</ul>
+<p>Write in continuous prose, not a bullet list.</p>
+</div><div class="column fragment answer acol" style="width:50%;">
+<p><strong>A model essay</strong></p>
+<p>Typical inputs, such as five scores between 50 and 90, travel through the middle of the program, where most code is right; the faults hide at the boundaries, where a loop starts, stops or is skipped. An edge case is an input at the limit of what is allowed, such as n = 1, n = 0, the largest allowed value, an empty list, or a list whose values are all equal. Off-by-one errors are the classic example: a loop written <code>for (int i = 1; i &lt; n; i++)</code> gives a plausible answer for many inputs, yet it silently skips the first element, so it fails as soon as the important value sits at position 0. Invalid input is another edge: if the program asks for a number of students from 1 to 8, I must test 0, 9 and -3 and check that it prints the error message instead of reading a garbage array size. For a function like <code>int countAbove(const int list[], int n, int limit)</code> I would choose a normal list, a list where no value is above the limit (expected 0), a list where every value is above it (expected n), a value exactly equal to the limit, and n = 1, and I would write each expected output before running. In the arrays lab my maximum function failed only when all temperatures were negative, because <code>max</code> started at 0. In the strings lab my code to find the last character used <code>s[s.length()]</code>, which worked on my test word by luck but is outside the string, and the empty string made it obvious. Neither fault appeared with the typical inputs I tried first, which is why the edges deserve their own tests. Testing the edges takes only a few extra minutes but catches most of the faults that typical inputs never reach. So I agree with the statement: passing the typical case is the beginning of testing, not the end.</p>
+<p><strong>What earns the marks</strong></p>
+<ul>
+<li>Defines edge/boundary cases with examples (2)</li>
+<li>Off-by-one errors appear at boundaries, with code (2)</li>
+<li>Testing and handling invalid input (2)</li>
+<li>A planned test set with expected outputs (2)</li>
+<li>Two concrete examples, continuous prose (2)</li>
+</ul>
+</div></div>
+<aside class="notes">
+<p>Plan 5 short paragraphs, one per bullet, each with a concrete example.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section class="slide level2 ex fx exam">
+<h2><span class="num">Coding Q1</span> <span class="ttl">Book Page Counts · 50 marks</span></h2>
+<p><span class="tag k-write">Write the program</span> <span class="tag lvl lvl-Hard">Hard</span></p>
+<div class="qbar"><button class="show-sol">👁 Show solution</button><button class="another" title="The same question in another practice set">🎲 Another version</button></div>
+<div class="columns">
+<div class="column qcol" style="width:50%;">
+<p>Sort the page counts of the books on a shelf, or count the books whose length is in a range.</p>
+<p><strong>Input</strong></p>
+<ul>
+<li>Ask “Enter number of books (1 to 7):”. If it is not from 1 to 7, display “Invalid number of books.” and end.</li>
+<li>Otherwise ask “Enter the page counts:” and read one integer (20 to 1500) for each book, then ask “Choose report (1 to 2):”. Assume the report is valid.</li>
+</ul>
+<p><strong>What your program must do</strong></p>
+<ul>
+<li>Read the page counts into an array in <code>main</code>. The functions do not read input or display anything; <code>main</code> does that.</li>
+<li><code>bubbleSortAscending</code> sorts the first n elements from the lowest to the highest. Write your own <strong>bubble sort</strong>; no library sort.</li>
+<li><code>countBetween</code> returns how many of the first n elements are from low to high (both included).</li>
+<li>Report 1: sort and display “Sorted:” followed by the page counts, each one after a space.</li>
+<li>Report 2: ask “Enter lowest and highest pages:”, read two integers and display “Books in range: c”, or “No book in this range.” when the count is 0.</li>
+</ul>
+<div class="req"><b>Required functions</b> (exact names, parameters and return types):<ul><li><code>void bubbleSortAscending(int list[], int n)</code></li><li><code>int countBetween(const int list[], int n, int low, int high)</code></li></ul></div><div class="tests"><b>Published tests</b> <span class="hint">(bold = typed by the user; each one is a separate run)</span><div class="test-label">Test 1: 8 books. <span>(Easy, 3 marks)</span></div><pre class="run">Enter number of books (1 to 7): <strong>8</strong>
+Invalid number of books.</pre><div class="test-label">Test 2: report 2, some books in range. <span>(Easy, 14 marks)</span></div><pre class="run">Enter number of books (1 to 7): <strong>6</strong>
+Enter the page counts: <strong>320</strong> <strong>150</strong> <strong>410</strong> <strong>275</strong> <strong>98</strong> <strong>300</strong>
+Choose report (1 to 2): <strong>2</strong>
+Enter lowest and highest pages: <strong>200</strong> <strong>350</strong>
+Books in range: 3</pre><div class="test-label">Test 3: report 2, no book in range. <span>(Easy, 11 marks)</span></div><pre class="run">Enter number of books (1 to 7): <strong>3</strong>
+Enter the page counts: <strong>120</strong> <strong>450</strong> <strong>90</strong>
+Choose report (1 to 2): <strong>2</strong>
+Enter lowest and highest pages: <strong>200</strong> <strong>400</strong>
+No book in this range.</pre><div class="test-label">Test 4: report 1, already sorted with equal values. <span>(Hard, 17 marks)</span></div><pre class="run">Enter number of books (1 to 7): <strong>7</strong>
+Enter the page counts: <strong>100</strong> <strong>150</strong> <strong>150</strong> <strong>220</strong> <strong>300</strong> <strong>300</strong> <strong>512</strong>
+Choose report (1 to 2): <strong>1</strong>
+Sorted: 100 150 150 220 300 300 512</pre></div>
+</div><div class="column fragment answer acol" style="width:50%;">
+<p><strong>A full-mark solution</strong></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode cpp code-a code-with-copy"><code class="sourceCode cpp"><span id="cb6-1"><a aria-hidden="true" tabindex="-1"></a><span class="co">// Book Page Counts: sorts the page counts of up to 7 books,</span></span>
+<span id="cb6-2"><a aria-hidden="true" tabindex="-1"></a><span class="co">// or counts the books whose page count is in a range.</span></span>
+<span id="cb6-3"><a aria-hidden="true" tabindex="-1"></a><span class="pp">#include </span><span class="im">&lt;iostream&gt;</span></span>
+<span id="cb6-4"><a aria-hidden="true" tabindex="-1"></a><span class="kw">using</span> <span class="kw">namespace</span> std<span class="op">;</span></span>
+<span id="cb6-5"><a aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-6"><a aria-hidden="true" tabindex="-1"></a><span class="co">// Sorts the first n values from lowest to highest (bubble sort).</span></span>
+<span id="cb6-7"><a aria-hidden="true" tabindex="-1"></a><span class="dt">void</span> bubbleSortAscending<span class="op">(</span><span class="dt">int</span> list<span class="op">[],</span> <span class="dt">int</span> n<span class="op">)</span></span>
+<span id="cb6-8"><a aria-hidden="true" tabindex="-1"></a><span class="op">{</span></span>
+<span id="cb6-9"><a aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> pass <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> pass <span class="op">&lt;</span> n <span class="op">-</span> <span class="dv">1</span><span class="op">;</span> pass<span class="op">++)</span></span>
+<span id="cb6-10"><a aria-hidden="true" tabindex="-1"></a>        <span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> j <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> j <span class="op">&lt;</span> n <span class="op">-</span> <span class="dv">1</span> <span class="op">-</span> pass<span class="op">;</span> j<span class="op">++)</span></span>
+<span id="cb6-11"><a aria-hidden="true" tabindex="-1"></a>            <span class="cf">if</span> <span class="op">(</span>list<span class="op">[</span>j<span class="op">]</span> <span class="op">&gt;</span> list<span class="op">[</span>j <span class="op">+</span> <span class="dv">1</span><span class="op">])</span>         <span class="co">// neighbours in the wrong order</span></span>
+<span id="cb6-12"><a aria-hidden="true" tabindex="-1"></a>            <span class="op">{</span></span>
+<span id="cb6-13"><a aria-hidden="true" tabindex="-1"></a>                <span class="dt">int</span> temp <span class="op">=</span> list<span class="op">[</span>j<span class="op">];</span>            <span class="co">// swap them</span></span>
+<span id="cb6-14"><a aria-hidden="true" tabindex="-1"></a>                list<span class="op">[</span>j<span class="op">]</span> <span class="op">=</span> list<span class="op">[</span>j <span class="op">+</span> <span class="dv">1</span><span class="op">];</span></span>
+<span id="cb6-15"><a aria-hidden="true" tabindex="-1"></a>                list<span class="op">[</span>j <span class="op">+</span> <span class="dv">1</span><span class="op">]</span> <span class="op">=</span> temp<span class="op">;</span></span>
+<span id="cb6-16"><a aria-hidden="true" tabindex="-1"></a>            <span class="op">}</span></span>
+<span id="cb6-17"><a aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
+<span id="cb6-18"><a aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-19"><a aria-hidden="true" tabindex="-1"></a><span class="co">// Returns how many of the first n values are from low to high (both included).</span></span>
+<span id="cb6-20"><a aria-hidden="true" tabindex="-1"></a><span class="dt">int</span> countBetween<span class="op">(</span><span class="at">const</span> <span class="dt">int</span> list<span class="op">[],</span> <span class="dt">int</span> n<span class="op">,</span> <span class="dt">int</span> low<span class="op">,</span> <span class="dt">int</span> high<span class="op">)</span></span>
+<span id="cb6-21"><a aria-hidden="true" tabindex="-1"></a><span class="op">{</span></span>
+<span id="cb6-22"><a aria-hidden="true" tabindex="-1"></a>    <span class="dt">int</span> count <span class="op">=</span> <span class="dv">0</span><span class="op">;</span>                             <span class="co">// books in the range</span></span>
+<span id="cb6-23"><a aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> i <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> i <span class="op">&lt;</span> n<span class="op">;</span> i<span class="op">++)</span></span>
+<span id="cb6-24"><a aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> <span class="op">(</span>list<span class="op">[</span>i<span class="op">]</span> <span class="op">&gt;=</span> low <span class="op">&amp;&amp;</span> list<span class="op">[</span>i<span class="op">]</span> <span class="op">&lt;=</span> high<span class="op">)</span></span>
+<span id="cb6-25"><a aria-hidden="true" tabindex="-1"></a>            count<span class="op">++;</span></span>
+<span id="cb6-26"><a aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> count<span class="op">;</span></span>
+<span id="cb6-27"><a aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
+<span id="cb6-28"><a aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-29"><a aria-hidden="true" tabindex="-1"></a><span class="dt">int</span> main<span class="op">()</span></span>
+<span id="cb6-30"><a aria-hidden="true" tabindex="-1"></a><span class="op">{</span></span>
+<span id="cb6-31"><a aria-hidden="true" tabindex="-1"></a>    <span class="dt">int</span> n<span class="op">;</span>                                     <span class="co">// number of books</span></span>
+<span id="cb6-32"><a aria-hidden="true" tabindex="-1"></a>    cout <span class="op">&lt;&lt;</span> <span class="st">"Enter number of books (1 to 7): "</span><span class="op">;</span></span>
+<span id="cb6-33"><a aria-hidden="true" tabindex="-1"></a>    cin <span class="op">&gt;&gt;</span> n<span class="op">;</span></span>
+<span id="cb6-34"><a aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="op">(</span>n <span class="op">&lt;</span> <span class="dv">1</span> <span class="op">||</span> n <span class="op">&gt;</span> <span class="dv">7</span><span class="op">)</span>                        <span class="co">// check the size first</span></span>
+<span id="cb6-35"><a aria-hidden="true" tabindex="-1"></a>    <span class="op">{</span></span>
+<span id="cb6-36"><a aria-hidden="true" tabindex="-1"></a>        cout <span class="op">&lt;&lt;</span> <span class="st">"Invalid number of books."</span> <span class="op">&lt;&lt;</span> endl<span class="op">;</span></span>
+<span id="cb6-37"><a aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb6-38"><a aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb6-39"><a aria-hidden="true" tabindex="-1"></a>    <span class="dt">int</span> pages<span class="op">[</span><span class="dv">7</span><span class="op">];</span>                              <span class="co">// page count of each book</span></span>
+<span id="cb6-40"><a aria-hidden="true" tabindex="-1"></a>    cout <span class="op">&lt;&lt;</span> <span class="st">"Enter the page counts: "</span><span class="op">;</span></span>
+<span id="cb6-41"><a aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> i <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> i <span class="op">&lt;</span> n<span class="op">;</span> i<span class="op">++)</span>                <span class="co">// read the page counts</span></span>
+<span id="cb6-42"><a aria-hidden="true" tabindex="-1"></a>        cin <span class="op">&gt;&gt;</span> pages<span class="op">[</span>i<span class="op">];</span></span>
+<span id="cb6-43"><a aria-hidden="true" tabindex="-1"></a>    <span class="dt">int</span> report<span class="op">;</span>                                <span class="co">// 1 = sorted list, 2 = count in a range</span></span>
+<span id="cb6-44"><a aria-hidden="true" tabindex="-1"></a>    cout <span class="op">&lt;&lt;</span> <span class="st">"Choose report (1 to 2): "</span><span class="op">;</span></span>
+<span id="cb6-45"><a aria-hidden="true" tabindex="-1"></a>    cin <span class="op">&gt;&gt;</span> report<span class="op">;</span></span>
+<span id="cb6-46"><a aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="op">(</span>report <span class="op">==</span> <span class="dv">1</span><span class="op">)</span>                           <span class="co">// report 1: sort and display</span></span>
+<span id="cb6-47"><a aria-hidden="true" tabindex="-1"></a>    <span class="op">{</span></span>
+<span id="cb6-48"><a aria-hidden="true" tabindex="-1"></a>        bubbleSortAscending<span class="op">(</span>pages<span class="op">,</span> n<span class="op">);</span></span>
+<span id="cb6-49"><a aria-hidden="true" tabindex="-1"></a>        cout <span class="op">&lt;&lt;</span> <span class="st">"Sorted:"</span><span class="op">;</span></span>
+<span id="cb6-50"><a aria-hidden="true" tabindex="-1"></a>        <span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> i <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> i <span class="op">&lt;</span> n<span class="op">;</span> i<span class="op">++)</span></span>
+<span id="cb6-51"><a aria-hidden="true" tabindex="-1"></a>            cout <span class="op">&lt;&lt;</span> <span class="st">" "</span> <span class="op">&lt;&lt;</span> pages<span class="op">[</span>i<span class="op">];</span></span>
+<span id="cb6-52"><a aria-hidden="true" tabindex="-1"></a>        cout <span class="op">&lt;&lt;</span> endl<span class="op">;</span></span>
+<span id="cb6-53"><a aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb6-54"><a aria-hidden="true" tabindex="-1"></a>    <span class="cf">else</span>                                       <span class="co">// report 2: count the books in the range</span></span>
+<span id="cb6-55"><a aria-hidden="true" tabindex="-1"></a>    <span class="op">{</span></span>
+<span id="cb6-56"><a aria-hidden="true" tabindex="-1"></a>        <span class="dt">int</span> low<span class="op">,</span> high<span class="op">;</span>                         <span class="co">// range typed by the user</span></span>
+<span id="cb6-57"><a aria-hidden="true" tabindex="-1"></a>        cout <span class="op">&lt;&lt;</span> <span class="st">"Enter lowest and highest pages: "</span><span class="op">;</span></span>
+<span id="cb6-58"><a aria-hidden="true" tabindex="-1"></a>        cin <span class="op">&gt;&gt;</span> low <span class="op">&gt;&gt;</span> high<span class="op">;</span></span>
+<span id="cb6-59"><a aria-hidden="true" tabindex="-1"></a>        <span class="dt">int</span> count <span class="op">=</span> countBetween<span class="op">(</span>pages<span class="op">,</span> n<span class="op">,</span> low<span class="op">,</span> high<span class="op">);</span>   <span class="co">// books in the range</span></span>
+<span id="cb6-60"><a aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> <span class="op">(</span>count <span class="op">==</span> <span class="dv">0</span><span class="op">)</span></span>
+<span id="cb6-61"><a aria-hidden="true" tabindex="-1"></a>            cout <span class="op">&lt;&lt;</span> <span class="st">"No book in this range."</span> <span class="op">&lt;&lt;</span> endl<span class="op">;</span></span>
+<span id="cb6-62"><a aria-hidden="true" tabindex="-1"></a>        <span class="cf">else</span></span>
+<span id="cb6-63"><a aria-hidden="true" tabindex="-1"></a>            cout <span class="op">&lt;&lt;</span> <span class="st">"Books in range: "</span> <span class="op">&lt;&lt;</span> count <span class="op">&lt;&lt;</span> endl<span class="op">;</span></span>
+<span id="cb6-64"><a aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb6-65"><a aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb6-66"><a aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Both ends are included, so the test is &gt;= low &amp;&amp; &lt;= high (320, 275 and 300 are in 200..350). On sorted data bubble sort makes no swaps, and equal neighbours are never swapped because the test is &gt;.</p>
+</div></div>
+<aside class="notes">
+<p>Both ends are included, so the test is &gt;= low &amp;&amp; &lt;= high (320, 275 and 300 are in 200..350). On sorted data bubble sort makes no swaps, and equal neighbours are never swapped because the test is &gt;.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section class="slide level2 ex fx exam">
+<h2><span class="num">Coding Q2</span> <span class="ttl">Counting Tools · 50 marks</span></h2>
+<p><span class="tag k-write">Write the program</span> <span class="tag lvl lvl-Easy">Easy</span></p>
+<div class="qbar"><button class="show-sol">👁 Show solution</button><button class="another" title="The same question in another practice set">🎲 Another version</button></div>
+<div class="columns">
+<div class="column qcol" style="width:50%;">
+<p>Write a program with three counting tools.</p>
+<p><strong>Input</strong></p>
+<ul>
+<li>Ask “Choose a tool (1 to 3):”. If it is not 1, 2 or 3, display “Invalid tool number.” and end.</li>
+<li>Otherwise ask “Enter n (1 to 8):” and read n.&nbsp;Assume n is valid.</li>
+</ul>
+<p><strong>What your program must do</strong></p>
+<ul>
+<li>Use a <code>switch</code> in <code>main</code> to call the function of the chosen tool. The functions do not read input or display anything; <code>main</code> does that.</li>
+<li><code>sumMultiplesOf3</code> returns the sum of the multiples of 3 from 1 to 10 × n (for n = 1: 3 + 6 + 9 = 18). Tool 1 displays “Sum of multiples:” and the result.</li>
+<li><code>alternatingSum</code> returns 1 − 2 + 3 − 4 + … ± n (odd numbers are added, even numbers are subtracted). Tool 2 displays “Alternating sum:” and the result.</li>
+<li><code>countCellsAbove</code> looks at every cell (i, j) of an n by n grid, with 1 &lt;= i &lt;= n and 1 &lt;= j &lt;= n, and returns how many cells have i + j &gt; n.&nbsp;Use two nested <code>for</code> loops. Tool 3 displays “Cells above:” and the count.</li>
+</ul>
+<div class="req"><b>Required functions</b> (exact names, parameters and return types):<ul><li><code>int sumMultiplesOf3(int n)</code></li><li><code>int alternatingSum(int n)</code></li><li><code>int countCellsAbove(int n)</code></li></ul></div><div class="tests"><b>Published tests</b> <span class="hint">(bold = typed by the user; each one is a separate run)</span><div class="test-label">Test 1: tool 5. <span>(Easy, 3 marks)</span></div><pre class="run">Choose a tool (1 to 3): <strong>5</strong>
+Invalid tool number.</pre><div class="test-label">Test 2: tool 1, n = 4. <span>(Easy, 12 marks)</span></div><pre class="run">Choose a tool (1 to 3): <strong>1</strong>
+Enter n (1 to 8): <strong>4</strong>
+Sum of multiples: 273</pre><div class="test-label">Test 3: tool 2, n = 8. <span>(Easy, 12 marks)</span></div><pre class="run">Choose a tool (1 to 3): <strong>2</strong>
+Enter n (1 to 8): <strong>8</strong>
+Alternating sum: -4</pre><div class="test-label">Test 4: tool 3, n = 6. <span>(Hard, 18 marks)</span></div><pre class="run">Choose a tool (1 to 3): <strong>3</strong>
+Enter n (1 to 8): <strong>6</strong>
+Cells above: 21</pre></div>
+</div><div class="column fragment answer acol" style="width:50%;">
+<p><strong>A full-mark solution</strong></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode cpp code-a code-with-copy"><code class="sourceCode cpp"><span id="cb7-1"><a aria-hidden="true" tabindex="-1"></a><span class="co">// Counting Tools: reads a tool number and n, then shows a sum of multiples of 3,</span></span>
+<span id="cb7-2"><a aria-hidden="true" tabindex="-1"></a><span class="co">// an alternating sum or the number of grid cells with i + j &gt; n.</span></span>
+<span id="cb7-3"><a aria-hidden="true" tabindex="-1"></a><span class="pp">#include </span><span class="im">&lt;iostream&gt;</span></span>
+<span id="cb7-4"><a aria-hidden="true" tabindex="-1"></a><span class="kw">using</span> <span class="kw">namespace</span> std<span class="op">;</span></span>
+<span id="cb7-5"><a aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-6"><a aria-hidden="true" tabindex="-1"></a><span class="co">// Returns the sum of the multiples of 3 from 1 to 10 * n.</span></span>
+<span id="cb7-7"><a aria-hidden="true" tabindex="-1"></a><span class="dt">int</span> sumMultiplesOf3<span class="op">(</span><span class="dt">int</span> n<span class="op">)</span></span>
+<span id="cb7-8"><a aria-hidden="true" tabindex="-1"></a><span class="op">{</span></span>
+<span id="cb7-9"><a aria-hidden="true" tabindex="-1"></a>    <span class="dt">int</span> sum <span class="op">=</span> <span class="dv">0</span><span class="op">;</span>                               <span class="co">// running total</span></span>
+<span id="cb7-10"><a aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> k <span class="op">=</span> <span class="dv">3</span><span class="op">;</span> k <span class="op">&lt;=</span> <span class="dv">10</span> <span class="op">*</span> n<span class="op">;</span> k <span class="op">+=</span> <span class="dv">3</span><span class="op">)</span>       <span class="co">// 3, 6, 9, ... up to 10n</span></span>
+<span id="cb7-11"><a aria-hidden="true" tabindex="-1"></a>        sum <span class="op">+=</span> k<span class="op">;</span></span>
+<span id="cb7-12"><a aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> sum<span class="op">;</span></span>
+<span id="cb7-13"><a aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
+<span id="cb7-14"><a aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-15"><a aria-hidden="true" tabindex="-1"></a><span class="co">// Returns 1 - 2 + 3 - 4 + ... with n terms.</span></span>
+<span id="cb7-16"><a aria-hidden="true" tabindex="-1"></a><span class="dt">int</span> alternatingSum<span class="op">(</span><span class="dt">int</span> n<span class="op">)</span></span>
+<span id="cb7-17"><a aria-hidden="true" tabindex="-1"></a><span class="op">{</span></span>
+<span id="cb7-18"><a aria-hidden="true" tabindex="-1"></a>    <span class="dt">int</span> sum <span class="op">=</span> <span class="dv">0</span><span class="op">;</span>                               <span class="co">// running total</span></span>
+<span id="cb7-19"><a aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> k <span class="op">=</span> <span class="dv">1</span><span class="op">;</span> k <span class="op">&lt;=</span> n<span class="op">;</span> k<span class="op">++)</span></span>
+<span id="cb7-20"><a aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> <span class="op">(</span>k <span class="op">%</span> <span class="dv">2</span> <span class="op">==</span> <span class="dv">1</span><span class="op">)</span></span>
+<span id="cb7-21"><a aria-hidden="true" tabindex="-1"></a>            sum <span class="op">+=</span> k<span class="op">;</span>                          <span class="co">// odd: add</span></span>
+<span id="cb7-22"><a aria-hidden="true" tabindex="-1"></a>        <span class="cf">else</span></span>
+<span id="cb7-23"><a aria-hidden="true" tabindex="-1"></a>            sum <span class="op">-=</span> k<span class="op">;</span>                          <span class="co">// even: subtract</span></span>
+<span id="cb7-24"><a aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> sum<span class="op">;</span></span>
+<span id="cb7-25"><a aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
+<span id="cb7-26"><a aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-27"><a aria-hidden="true" tabindex="-1"></a><span class="co">// Returns how many cells (i, j) of an n by n grid have i + j &gt; n.</span></span>
+<span id="cb7-28"><a aria-hidden="true" tabindex="-1"></a><span class="dt">int</span> countCellsAbove<span class="op">(</span><span class="dt">int</span> n<span class="op">)</span></span>
+<span id="cb7-29"><a aria-hidden="true" tabindex="-1"></a><span class="op">{</span></span>
+<span id="cb7-30"><a aria-hidden="true" tabindex="-1"></a>    <span class="dt">int</span> count <span class="op">=</span> <span class="dv">0</span><span class="op">;</span>                             <span class="co">// cells found so far</span></span>
+<span id="cb7-31"><a aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> i <span class="op">=</span> <span class="dv">1</span><span class="op">;</span> i <span class="op">&lt;=</span> n<span class="op">;</span> i<span class="op">++)</span>               <span class="co">// every row</span></span>
+<span id="cb7-32"><a aria-hidden="true" tabindex="-1"></a>        <span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> j <span class="op">=</span> <span class="dv">1</span><span class="op">;</span> j <span class="op">&lt;=</span> n<span class="op">;</span> j<span class="op">++)</span>           <span class="co">// every column</span></span>
+<span id="cb7-33"><a aria-hidden="true" tabindex="-1"></a>            <span class="cf">if</span> <span class="op">(</span>i <span class="op">+</span> j <span class="op">&gt;</span> n<span class="op">)</span></span>
+<span id="cb7-34"><a aria-hidden="true" tabindex="-1"></a>                count<span class="op">++;</span></span>
+<span id="cb7-35"><a aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> count<span class="op">;</span></span>
+<span id="cb7-36"><a aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
+<span id="cb7-37"><a aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-38"><a aria-hidden="true" tabindex="-1"></a><span class="dt">int</span> main<span class="op">()</span></span>
+<span id="cb7-39"><a aria-hidden="true" tabindex="-1"></a><span class="op">{</span></span>
+<span id="cb7-40"><a aria-hidden="true" tabindex="-1"></a>    <span class="dt">int</span> tool<span class="op">;</span>                                  <span class="co">// tool chosen by the user</span></span>
+<span id="cb7-41"><a aria-hidden="true" tabindex="-1"></a>    cout <span class="op">&lt;&lt;</span> <span class="st">"Choose a tool (1 to 3): "</span><span class="op">;</span></span>
+<span id="cb7-42"><a aria-hidden="true" tabindex="-1"></a>    cin <span class="op">&gt;&gt;</span> tool<span class="op">;</span></span>
+<span id="cb7-43"><a aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="op">(</span>tool <span class="op">&lt;</span> <span class="dv">1</span> <span class="op">||</span> tool <span class="op">&gt;</span> <span class="dv">3</span><span class="op">)</span>                  <span class="co">// stop on an unknown tool</span></span>
+<span id="cb7-44"><a aria-hidden="true" tabindex="-1"></a>    <span class="op">{</span></span>
+<span id="cb7-45"><a aria-hidden="true" tabindex="-1"></a>        cout <span class="op">&lt;&lt;</span> <span class="st">"Invalid tool number."</span> <span class="op">&lt;&lt;</span> endl<span class="op">;</span></span>
+<span id="cb7-46"><a aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb7-47"><a aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb7-48"><a aria-hidden="true" tabindex="-1"></a>    <span class="dt">int</span> n<span class="op">;</span>                                     <span class="co">// number used by the tool</span></span>
+<span id="cb7-49"><a aria-hidden="true" tabindex="-1"></a>    cout <span class="op">&lt;&lt;</span> <span class="st">"Enter n (1 to 8): "</span><span class="op">;</span></span>
+<span id="cb7-50"><a aria-hidden="true" tabindex="-1"></a>    cin <span class="op">&gt;&gt;</span> n<span class="op">;</span></span>
+<span id="cb7-51"><a aria-hidden="true" tabindex="-1"></a>    <span class="cf">switch</span> <span class="op">(</span>tool<span class="op">)</span>                              <span class="co">// call the chosen tool and show its result</span></span>
+<span id="cb7-52"><a aria-hidden="true" tabindex="-1"></a>    <span class="op">{</span></span>
+<span id="cb7-53"><a aria-hidden="true" tabindex="-1"></a>    <span class="cf">case</span> <span class="dv">1</span><span class="op">:</span></span>
+<span id="cb7-54"><a aria-hidden="true" tabindex="-1"></a>        cout <span class="op">&lt;&lt;</span> <span class="st">"Sum of multiples: "</span> <span class="op">&lt;&lt;</span> sumMultiplesOf3<span class="op">(</span>n<span class="op">)</span> <span class="op">&lt;&lt;</span> endl<span class="op">;</span></span>
+<span id="cb7-55"><a aria-hidden="true" tabindex="-1"></a>        <span class="cf">break</span><span class="op">;</span></span>
+<span id="cb7-56"><a aria-hidden="true" tabindex="-1"></a>    <span class="cf">case</span> <span class="dv">2</span><span class="op">:</span></span>
+<span id="cb7-57"><a aria-hidden="true" tabindex="-1"></a>        cout <span class="op">&lt;&lt;</span> <span class="st">"Alternating sum: "</span> <span class="op">&lt;&lt;</span> alternatingSum<span class="op">(</span>n<span class="op">)</span> <span class="op">&lt;&lt;</span> endl<span class="op">;</span></span>
+<span id="cb7-58"><a aria-hidden="true" tabindex="-1"></a>        <span class="cf">break</span><span class="op">;</span></span>
+<span id="cb7-59"><a aria-hidden="true" tabindex="-1"></a>    <span class="cf">case</span> <span class="dv">3</span><span class="op">:</span></span>
+<span id="cb7-60"><a aria-hidden="true" tabindex="-1"></a>        cout <span class="op">&lt;&lt;</span> <span class="st">"Cells above: "</span> <span class="op">&lt;&lt;</span> countCellsAbove<span class="op">(</span>n<span class="op">)</span> <span class="op">&lt;&lt;</span> endl<span class="op">;</span></span>
+<span id="cb7-61"><a aria-hidden="true" tabindex="-1"></a>        <span class="cf">break</span><span class="op">;</span></span>
+<span id="cb7-62"><a aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb7-63"><a aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb7-64"><a aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div></div>
+<aside class="notes">
+<p>Required functions with the exact headers, no input/output inside them, and comments: purpose header, variables, main steps.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+
+
+</section>
+    </div>
+  <div class="quarto-auto-generated-content" style="display: none;">
+<div class="footer footer-default">
+<p>ENGG 140 final practice · 👁 Show solution (or →) · 🎲 Another version · S = notes · O = overview</p>
+</div>
+</div></div>
+
+  <script>window.backupDefine = window.define; window.define = undefined;</script>
+  <script src="../site_libs/revealjs/dist/reveal.js"></script>
+  <!-- reveal.js plugins -->
+  <script src="../site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.js"></script>
+  <script src="../site_libs/revealjs/plugin/pdf-export/pdfexport.js"></script>
+  <script src="../site_libs/revealjs/plugin/reveal-menu/menu.js"></script>
+  <script src="../site_libs/revealjs/plugin/reveal-menu/quarto-menu.js"></script>
+  <script src="../site_libs/revealjs/plugin/quarto-support/support.js"></script>
+  
+
+  <script src="../site_libs/revealjs/plugin/notes/notes.js"></script>
+  <script src="../site_libs/revealjs/plugin/search/search.js"></script>
+  <script src="../site_libs/revealjs/plugin/zoom/zoom.js"></script>
+  <script>window.define = window.backupDefine; window.backupDefine = undefined;</script>
+
+  <script>
+
+      // Full list of configuration options available at:
+      // https://revealjs.com/config/
+      Reveal.initialize({
+'controlsAuto': true,
+'previewLinksAuto': false,
+'pdfSeparateFragments': false,
+'autoAnimateEasing': "ease",
+'autoAnimateDuration': 1,
+'autoAnimateUnmatched': true,
+'jumpToSlide': true,
+'menu': {"side":"left","useTextContentForMissingTitles":true,"markers":false,"loadIcons":false,"custom":[{"title":"Tools","icon":"<i class=\"fas fa-gear\"></i>","content":"<ul class=\"slide-menu-items\">\n<li class=\"slide-tool-item active\" data-item=\"0\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.fullscreen(event)\"><kbd>f</kbd> Fullscreen</a></li>\n<li class=\"slide-tool-item\" data-item=\"1\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.speakerMode(event)\"><kbd>s</kbd> Speaker View</a></li>\n<li class=\"slide-tool-item\" data-item=\"2\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.overview(event)\"><kbd>o</kbd> Slide Overview</a></li>\n<li class=\"slide-tool-item\" data-item=\"3\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.togglePdfExport(event)\"><kbd>e</kbd> PDF Export Mode</a></li>\n<li class=\"slide-tool-item\" data-item=\"4\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.toggleScrollView(event)\"><kbd>r</kbd> Scroll View Mode</a></li>\n<li class=\"slide-tool-item\" data-item=\"5\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.keyboardHelp(event)\"><kbd>?</kbd> Keyboard Help</a></li>\n</ul>"}],"openButton":true},
+'smaller': false,
+ 
+        // Display controls in the bottom right corner
+        controls: false,
+
+        // Help the user learn the controls by providing hints, for example by
+        // bouncing the down arrow when they first encounter a vertical slide
+        controlsTutorial: false,
+
+        // Determines where controls appear, "edges" or "bottom-right"
+        controlsLayout: 'edges',
+
+        // Visibility rule for backwards navigation arrows; "faded", "hidden"
+        // or "visible"
+        controlsBackArrows: 'faded',
+
+        // Display a presentation progress bar
+        progress: true,
+
+        // Display the page number of the current slide
+        slideNumber: 'c/t',
+
+        // 'all', 'print', or 'speaker'
+        showSlideNumber: 'all',
+
+        // Add the current slide number to the URL hash so that reloading the
+        // page/copying the URL will return you to the same slide
+        hash: true,
+
+        // Start with 1 for the hash rather than 0
+        hashOneBasedIndex: false,
+
+        // Flags if we should monitor the hash and change slides accordingly
+        respondToHashChanges: true,
+
+        // Push each slide change to the browser history
+        history: true,
+
+        // Enable keyboard shortcuts for navigation
+        keyboard: true,
+
+        // Enable the slide overview mode
+        overview: true,
+
+        // Disables the default reveal.js slide layout (scaling and centering)
+        // so that you can use custom CSS layout
+        disableLayout: false,
+
+        // Vertical centering of slides
+        center: false,
+
+        // Enables touch navigation on devices with touch input
+        touch: true,
+
+        // Loop the presentation
+        loop: false,
+
+        // Change the presentation direction to be RTL
+        rtl: false,
+
+        // see https://revealjs.com/vertical-slides/#navigation-mode
+        navigationMode: 'linear',
+
+        // Randomizes the order of slides each time the presentation loads
+        shuffle: false,
+
+        // Turns fragments on and off globally
+        fragments: true,
+
+        // Flags whether to include the current fragment in the URL,
+        // so that reloading brings you to the same fragment position
+        fragmentInURL: false,
+
+        // Flags if the presentation is running in an embedded mode,
+        // i.e. contained within a limited portion of the screen
+        embedded: false,
+
+        // Flags if we should show a help overlay when the questionmark
+        // key is pressed
+        help: true,
+
+        // Flags if it should be possible to pause the presentation (blackout)
+        pause: true,
+
+        // Flags if speaker notes should be visible to all viewers
+        showNotes: false,
+
+        // Global override for autoplaying embedded media (null/true/false)
+        autoPlayMedia: null,
+
+        // Global override for preloading lazy-loaded iframes (null/true/false)
+        preloadIframes: null,
+
+        // Number of milliseconds between automatically proceeding to the
+        // next slide, disabled when set to 0, this value can be overwritten
+        // by using a data-autoslide attribute on your slides
+        autoSlide: 0,
+
+        // Stop auto-sliding after user input
+        autoSlideStoppable: true,
+
+        // Use this method for navigation when auto-sliding
+        autoSlideMethod: null,
+
+        // Specify the average time in seconds that you think you will spend
+        // presenting each slide. This is used to show a pacing timer in the
+        // speaker view
+        defaultTiming: null,
+
+        // Enable slide navigation via mouse wheel
+        mouseWheel: false,
+
+        // The display mode that will be used to show slides
+        display: 'block',
+
+        // Hide cursor if inactive
+        hideInactiveCursor: true,
+
+        // Time before the cursor is hidden (in ms)
+        hideCursorTime: 5000,
+
+        // Opens links in an iframe preview overlay
+        previewLinks: false,
+
+        // Transition style (none/fade/slide/convex/concave/zoom)
+        transition: 'none',
+
+        // Transition speed (default/fast/slow)
+        transitionSpeed: 'default',
+
+        // Transition style for full page slide backgrounds
+        // (none/fade/slide/convex/concave/zoom)
+        backgroundTransition: 'none',
+
+        // Number of slides away from the current that are visible
+        viewDistance: 3,
+
+        // Number of slides away from the current that are visible on mobile
+        // devices. It is advisable to set this to a lower number than
+        // viewDistance in order to save resources.
+        mobileViewDistance: 2,
+
+        // The "normal" size of the presentation, aspect ratio will be preserved
+        // when the presentation is scaled to fit different resolutions. Can be
+        // specified using percentage units.
+        width: 1600,
+
+        height: 900,
+
+        // Factor of the display size that should remain empty around the content
+        margin: 4.0e-2,
+
+        // reveal.js plugins
+        plugins: [QuartoLineHighlight, PdfExport, RevealMenu, QuartoSupport,
+
+          RevealNotes,
+          RevealSearch,
+          RevealZoom
+        ]
+      });
+    </script>
+    <script>
+    (function () {
+      function sync() {
+        document.querySelectorAll('.reveal .slides section').forEach(function (sec) {
+          var b = sec.querySelector('.show-sol'), f = sec.querySelector('.fragment.answer');
+          if (b && f) b.textContent = f.classList.contains('visible') ? '🙈 Hide solution' : '👁 Show solution';
+        });
+      }
+      document.addEventListener('click', function (ev) {
+        var b = ev.target.closest('.show-sol');
+        if (b) {
+          var f = b.closest('section').querySelector('.fragment.answer');
+          if (f && f.classList.contains('visible')) Reveal.prevFragment(); else Reveal.nextFragment();
+          ev.preventDefault(); return;
+        }
+        var a = ev.target.closest('.another');
+        if (a) {
+          ev.preventDefault();
+          var path = location.pathname, h = Reveal.getIndices().h;
+          var m = path.match(/set-(\d+)\.html$/);
+          if (m) {                       // a practice set: same slide in another set
+            var cur = +m[1], k; do { k = 1 + Math.floor(Math.random() * 10); } while (k === cur);
+            location.href = path.replace(/set-\d+\.html$/, 'set-' + String(k).padStart(2, '0') + '.html') + '#/' + h;
+          } else {                       // a drill deck: another version in this deck (slides 2..11)
+            var all = Reveal.getSlides(), pick = [];
+            all.forEach(function (sl, i) { if (sl.classList.contains('fx') && !sl.classList.contains('v-cont') && i !== h) pick.push(i); });
+            if (pick.length) Reveal.slide(pick[Math.floor(Math.random() * pick.length)]);
+          }
+        }
+      });
+      Reveal.on('fragmentshown', sync); Reveal.on('fragmenthidden', sync); Reveal.on('slidechanged', sync); Reveal.on('ready', sync);
+    })();
+    </script>
+    <script id="quarto-html-after-body" type="application/javascript">
+      window.document.addEventListener("DOMContentLoaded", function (event) {
+        const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")
+        tabsets.forEach(function(tabset) {
+          const tabby = new Tabby('#' + tabset.id);
+        });
+        const isCodeAnnotation = (el) => {
+          for (const clz of el.classList) {
+            if (clz.startsWith('code-annotation-')) {                     
+              return true;
+            }
+          }
+          return false;
+        }
+        const onCopySuccess = function(e) {
+          // button target
+          const button = e.trigger;
+          // don't keep focus
+          button.blur();
+          // flash "checked"
+          button.classList.add('code-copy-button-checked');
+          var currentTitle = button.getAttribute("title");
+          button.setAttribute("title", "Copied!");
+          let tooltip;
+          if (window.bootstrap) {
+            button.setAttribute("data-bs-toggle", "tooltip");
+            button.setAttribute("data-bs-placement", "left");
+            button.setAttribute("data-bs-title", "Copied!");
+            tooltip = new bootstrap.Tooltip(button, 
+              { trigger: "manual", 
+                customClass: "code-copy-button-tooltip",
+                offset: [0, -8]});
+            tooltip.show();    
+          }
+          setTimeout(function() {
+            if (tooltip) {
+              tooltip.hide();
+              button.removeAttribute("data-bs-title");
+              button.removeAttribute("data-bs-toggle");
+              button.removeAttribute("data-bs-placement");
+            }
+            button.setAttribute("title", currentTitle);
+            button.classList.remove('code-copy-button-checked');
+          }, 1000);
+          // clear code selection
+          e.clearSelection();
+        }
+        const getTextToCopy = function(trigger) {
+          const outerScaffold = trigger.parentElement.cloneNode(true);
+          const codeEl = outerScaffold.querySelector('code');
+          for (const childEl of codeEl.children) {
+            if (isCodeAnnotation(childEl)) {
+              childEl.remove();
+            }
+          }
+          return codeEl.innerText;
+        }
+        const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+          text: getTextToCopy
+        });
+        clipboard.on('success', onCopySuccess);
+        if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+          const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+            text: getTextToCopy,
+            container: window.document.getElementById('quarto-embedded-source-code-modal')
+          });
+          clipboardModal.on('success', onCopySuccess);
+        }
+          var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+          var mailtoRegex = new RegExp(/^mailto:/);
+            var filterRegex = new RegExp('/' + window.location.host + '/');
+          var isInternal = (href) => {
+              return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+          }
+          // Inspect non-navigation links and adorn them if external
+         var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+          for (var i=0; i<links.length; i++) {
+            const link = links[i];
+            if (!isInternal(link.href)) {
+              // undo the damage that might have been done by quarto-nav.js in the case of
+              // links that we want to consider external
+              if (link.dataset.originalHref !== undefined) {
+                link.href = link.dataset.originalHref;
+              }
+            }
+          }
+        function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+          const config = {
+            allowHTML: true,
+            maxWidth: 500,
+            delay: 100,
+            arrow: false,
+            appendTo: function(el) {
+                return el.closest('section.slide') || el.parentElement;
+            },
+            interactive: true,
+            interactiveBorder: 10,
+            theme: 'light-border',
+            placement: 'bottom-start',
+          };
+          if (contentFn) {
+            config.content = contentFn;
+          }
+          if (onTriggerFn) {
+            config.onTrigger = onTriggerFn;
+          }
+          if (onUntriggerFn) {
+            config.onUntrigger = onUntriggerFn;
+          }
+            config['offset'] = [0,0];
+            config['maxWidth'] = 700;
+          window.tippy(el, config); 
+        }
+        const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+        for (var i=0; i<noterefs.length; i++) {
+          const ref = noterefs[i];
+          tippyHover(ref, function() {
+            // use id or data attribute instead here
+            let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+            try { href = new URL(href).hash; } catch {}
+            const id = href.replace(/^#\/?/, "");
+            const note = window.document.getElementById(id);
+            if (note) {
+              return note.innerHTML;
+            } else {
+              return "";
+            }
+          });
+        }
+        const findCites = (el) => {
+          const parentEl = el.parentElement;
+          if (parentEl) {
+            const cites = parentEl.dataset.cites;
+            if (cites) {
+              return {
+                el,
+                cites: cites.split(' ')
+              };
+            } else {
+              return findCites(el.parentElement)
+            }
+          } else {
+            return undefined;
+          }
+        };
+        var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+        for (var i=0; i<bibliorefs.length; i++) {
+          const ref = bibliorefs[i];
+          const citeInfo = findCites(ref);
+          if (citeInfo) {
+            tippyHover(citeInfo.el, function() {
+              var popup = window.document.createElement('div');
+              citeInfo.cites.forEach(function(cite) {
+                var citeDiv = window.document.createElement('div');
+                citeDiv.classList.add('hanging-indent');
+                citeDiv.classList.add('csl-entry');
+                var biblioDiv = window.document.getElementById('ref-' + cite);
+                if (biblioDiv) {
+                  citeDiv.innerHTML = biblioDiv.innerHTML;
+                }
+                popup.appendChild(citeDiv);
+              });
+              return popup.innerHTML;
+            });
+          }
+        }
+      });
+      </script>
+    
+
+</body></html>

@@ -1,0 +1,585 @@
+---
+title: "Practice final · Set 3"
+subtitle: "Part 1: Theory Q1-Q3 + bonus essay · Part 2: Coding Q1-Q2"
+title-slide-attributes:
+  data-background-gradient: "linear-gradient(135deg, #0b1530 0%, #14213d 45%, #1d4ed8 100%)"
+format:
+  revealjs:
+    theme: [simple, ../assets/slides.scss]
+    width: 1600
+    height: 900
+    margin: 0.04
+    slide-number: c/t
+    hash-type: number
+    transition: none
+    highlight-style: github
+    code-line-numbers: false
+    html-math-method: plain
+    include-after-body: ../assets/buttons.html
+    menu:
+      side: left
+    footer: "ENGG 140 final practice · 👁 Show solution (or →) · 🎲 Another version · S = notes · O = overview"
+---
+
+## How to use this deck {.howto}
+
+- ✏️ One slide = one exam question. Answer it **first**: on paper for Part 1 (theory), in your editor for Part 2 (coding).
+- 👁 **Show solution** (or →) reveals the answer; press it again to hide it.
+- 🎲 **Another version** opens the same question in another practice set: same skills, new problem.
+- ⏱ Real exam: Part 1 is 60 min for 100 marks (+10 bonus essay). Part 2: Coding Q1 ≈ 20 min, Q2 ≈ 15 min, with **5 marks per coding question for comments**.
+- 🖊 Read the verb: *write an algorithm* = pseudocode / flowchart, *write a program* = C++.
+
+## [Theory Q1]{.num} [Same-parity pairs · 20 marks]{.ttl} {.ex .fx .exam}
+
+[Counting work]{.tag .k-count} [Medium]{.tag .lvl .lvl-Medium}
+
+```{=html}
+<div class="qbar"><button class="show-sol">👁 Show solution</button><button class="another" title="The same question in another practice set">🎲 Another version</button></div>
+```
+:::: {.columns}
+::: {.column .qcol width="50%"}
+**Algorithm P6**
+
+```text
+SET count = 0
+FOR i = 1 TO n
+    FOR j = 1 TO n
+        IF (i + j) MOD 2 = 0 THEN
+            SET count = count + 1
+        ENDIF
+    ENDFOR
+ENDFOR
+OUTPUT count
+```
+
+**(a)** What does Algorithm P6 output for n = 6? Explain how you found it. *(10 marks)*
+
+**(b)** A loop starts with SET j = 2 and repeats SET j = j * 2 while j <= n. How many times does it run for n = 70? *(10 marks)*
+:::
+::: {.column .fragment .answer .acol width="50%"}
+**(a)** **18.** i + j is even when i and j are both odd or both even. For each of the 6 values of i, exactly 3 values of j (out of 1..6) have the same parity: 6 x 3 = 18.
+
+**(b)** **6 times.** j takes 2, 4, 8, 16, 32, 64, 128: six doublings, then 128 <= 70 is false.
+:::
+::::
+
+::: {.notes}
+The inner body runs n x n = 36 times, but the IF lets only half of them add 1. The doubling loop counts how many times we can double 2 before passing 70.
+:::
+
+## [Theory Q2(a)]{.num} [Eggs, hens and crates · 20 marks]{.ttl} {.ex .fx .exam}
+
+
+[Predict the output]{.tag .k-predict} [Medium]{.tag .lvl .lvl-Medium}
+
+```{=html}
+<div class="qbar"><button class="show-sol">👁 Show solution</button><button class="another" title="The same question in another practice set">🎲 Another version</button></div>
+```
+
+:::: {.columns}
+::: {.column .qcol width="52%"}
+Write the exact output of this program, one line for each comment (i) to (v).
+
+<span class="hint">(`#include` and `using namespace std;` not shown)</span>
+
+```{.cpp .code-q}
+int main()
+{
+    int eggs = 87;                         // eggs collected today
+    cout << eggs / 12 << " boxes, " << eggs % 12 << " left" << endl;   // (i)
+
+    string farm = "Green Valley";
+    cout << farm.length() << " " << farm.find(' ') << " " << farm.substr(6) << endl;   // (ii)
+
+    int hens = 1, weeks = 0;
+    while (hens < 30) { hens = hens * 2 + 1; weeks++; }
+    cout << weeks << " " << hens << endl;  // (iii)
+
+    int crates = 0, total = 0;
+    do { crates++; total += 18; } while (total < 50);
+    cout << crates << " " << total << endl;   // (iv)
+
+    bool full = !(crates == 3) || (total > 50) && (weeks < 4);
+    cout << full << endl;                  // (v)
+    return 0;
+}
+```
+:::
+::: {.column .fragment .answer .acol width="48%"}
+**Output**
+
+```text
+7 boxes, 3 left
+12 5 Valley
+4 31
+3 54
+0
+```
+
+\(i) 7 * 12 = 84, so 3 eggs are left. (ii) the space counts as a character; find(' ') gives its index 5; substr(6) runs to the end. (iii) 3, 7, 15, 31 in 4 steps. (iv) 18, 36, 54. (v) !(true) is false; && first: true && false = false; false || false = 0.
+:::
+::::
+
+::: {.notes}
+**Predict the output**: \(i) 7 * 12 = 84, so 3 eggs are left. (ii) the space counts as a character; find(' ') gives its index 5; substr(6) runs to the end. (iii) 3, 7, 15, 31 in 4 steps. (iv) 18, 36, 54. (v) !(true) is false; && first: true && false = false; false || false = 0.
+:::
+
+## [Theory Q2(b)]{.num} [Change in coins · 25 marks]{.ttl} {.ex .fx .exam}
+
+[Write the program]{.tag .k-write} [Hard]{.tag .lvl .lvl-Hard}
+
+```{=html}
+<div class="qbar"><button class="show-sol">👁 Show solution</button><button class="another" title="The same question in another practice set">🎲 Another version</button></div>
+```
+:::: {.columns}
+::: {.column .qcol width="50%"}
+A vending machine gives change in **fils** (1 AED = 100 fils). Write a complete C++ program that reads an amount
+from 1 to 999 fils (ask again while it is out of range) and prints how many whole dirhams, 50-fils coins and 25-fils coins it gives,
+and the fils left. For 385 it prints `3 AED, 1 x 50 fils, 1 x 25 fils, 10 fils`.
+*Hint:* after each step keep only the remainder (`amount % 100`, then `% 50`, then `% 25`).
+
+```{=html}
+<div class="tests"><b>Example runs</b> <span class="hint">(bold = typed by the user; each one is a separate run)</span><div class="test-label">Example 1 <span>(Easy, 10 marks)</span></div><pre class="run">Enter fils (1 to 999): <strong>385</strong>
+3 AED, 1 x 50 fils, 1 x 25 fils, 10 fils</pre><div class="test-label">Example 2: invalid first. <span>(Medium, 15 marks)</span></div><pre class="run">Enter fils (1 to 999): <strong>-1</strong>
+Enter fils (1 to 999): <strong>1000</strong>
+Enter fils (1 to 999): <strong>270</strong>
+2 AED, 1 x 50 fils, 0 x 25 fils, 20 fils</pre></div>
+```
+:::
+::: {.column .fragment .answer .acol width="50%"}
+**A full-mark solution**
+
+```{.cpp .code-a}
+// Change in coins: reads an amount in fils and splits it into AED, 50 and 25 fils coins.
+#include <iostream>
+using namespace std;
+
+int main()
+{
+    int fils;                              // amount typed by the user
+    cout << "Enter fils (1 to 999): ";
+    cin >> fils;
+    while (fils < 1 || fils > 999)         // ask again while out of range
+    {
+        cout << "Enter fils (1 to 999): ";
+        cin >> fils;
+    }
+    int aed = fils / 100;                  // whole dirhams
+    fils = fils % 100;                     // fils left after the dirhams
+    int c50 = fils / 50;                   // 50-fils coins
+    fils = fils % 50;
+    int c25 = fils / 25;                   // 25-fils coins
+    fils = fils % 25;                      // fils still left
+    cout << aed << " AED, " << c50 << " x 50 fils, " << c25 << " x 25 fils, " << fils << " fils" << endl;
+    return 0;
+}
+```
+
+Each / takes the biggest coin as many times as it fits, and each % keeps what is left for the next coin. For 270: 2 AED, 70 left, one 50, 20 left, no 25.
+:::
+::::
+
+::: {.notes}
+Each / takes the biggest coin as many times as it fits, and each % keeps what is left for the next coin. For 270: 2 AED, 70 left, one 50, 20 left, no 25.
+:::
+
+## [Theory Q3(a)]{.num} [Binary search for a code · 25 marks]{.ttl} {.ex .fx .exam .v-start}
+
+[Design an algorithm]{.tag .k-concept} [Medium]{.tag .lvl .lvl-Medium}
+
+```{=html}
+<div class="qbar"><button class="show-sol">👁 Show solution</button><button class="another" title="The same question in another practice set">🎲 Another version</button></div>
+```
+:::: {.columns}
+::: {.column .qcol width="36%"}
+A list `A[0..n-1]` of product codes is sorted in **ascending** order. The task is to find the index of a
+code `key`, or report that it is not there. The idea (binary search):
+
+- keep two indices `low` and `high` that mark the part of the list still to search (at first, the whole list);
+- look at the middle index `mid = (low + high) / 2` (whole division);
+- if `A[mid]` is the key, stop; if `A[mid]` is smaller than the key, search the right half (`low = mid + 1`); otherwise search the left half (`high = mid - 1`);
+- if `low` passes `high`, the key is not in the list.
+
+**(a)** Write this algorithm in pseudocode and draw its flowchart. It must output "found at mid" or "not found". *(25 marks: pseudocode 15, flowchart 10)*
+:::
+::: {.column .fragment .answer .acol width="64%"}
+::: {.dual}
+::: {.d1}
+**Pseudocode**
+
+```text
+INPUT n, A[0..n-1], key
+SET low = 0
+SET high = n - 1
+WHILE low <= high
+    SET mid = (low + high) / 2
+    IF A[mid] == key THEN
+        OUTPUT "found at ", mid
+        STOP
+    ELSE IF A[mid] < key THEN
+        SET low = mid + 1
+    ELSE
+        SET high = mid - 1
+    ENDIF
+ENDWHILE
+OUTPUT "not found"
+```
+:::
+::: {.d2}
+**Flowchart**
+
+```{mermaid}
+flowchart TD
+  S([Start]) --> I[/Input n, A, key/]
+  I --> Z["low = 0, high = n - 1"]
+  Z --> C{"low <= high?"}
+  C -- no --> O1[/Output not found/]
+  C -- yes --> M["mid = (low + high) / 2"]
+  M --> D1{"A[mid] == key?"}
+  D1 -- yes --> O2[/Output found at mid/]
+  D1 -- no --> D2{"A[mid] < key?"}
+  D2 -- yes --> L["low = mid + 1"]
+  D2 -- no --> H["high = mid - 1"]
+  L --> C
+  H --> C
+  O1 --> E([End])
+  O2 --> E
+```
+:::
+:::
+:::
+::::
+
+::: {.notes}
+Each step halves the part still to search: 10, 5, 2, 1, then low = 7 > high = 6 and the loop ends. 40 lies between 38 and 56, so it is not in the list.
+:::
+
+## [Theory Q3(b)]{.num} [Binary search for a code · 10 marks]{.ttl} {.ex .fx .exam .v-cont}
+
+[Trace it]{.tag .k-trace} [Medium]{.tag .lvl .lvl-Medium}
+
+```{=html}
+<div class="qbar"><button class="show-sol">👁 Show solution</button><button class="another" title="The same question in another practice set">🎲 Another version</button></div>
+```
+:::: {.columns}
+::: {.column .qcol width="50%"}
+A list `A[0..n-1]` of product codes is sorted in **ascending** order. The task is to find the index of a
+code `key`, or report that it is not there. The idea (binary search):
+
+- keep two indices `low` and `high` that mark the part of the list still to search (at first, the whole list);
+- look at the middle index `mid = (low + high) / 2` (whole division);
+- if `A[mid]` is the key, stop; if `A[mid]` is smaller than the key, search the right half (`low = mid + 1`); otherwise search the left half (`high = mid - 1`);
+- if `low` passes `high`, the key is not in the list.
+
+**(b)** Trace it on A = 2, 5, 8, 12, 16, 23, 38, 56, 72, 91 with key = 40: list low, high, mid, A[mid] and the decision at each step. *(10 marks)*
+:::
+::: {.column .fragment .answer .acol width="50%"}
+**Trace**
+
+| low | high | mid | A[mid] | decision |
+|---|---|---|---|---|
+| 0 | 9 | 4 | 16 | smaller: low = 5 |
+| 5 | 9 | 7 | 56 | larger: high = 6 |
+| 5 | 6 | 5 | 23 | smaller: low = 6 |
+| 6 | 6 | 6 | 38 | smaller: low = 7 |
+
+Result: **not found**
+
+Each step halves the part still to search: 10, 5, 2, 1, then low = 7 > high = 6 and the loop ends. 40 lies between 38 and 56, so it is not in the list.
+:::
+::::
+
+::: {.notes}
+Each step halves the part still to search: 10, 5, 2, 1, then low = 7 > high = 6 and the loop ends. 40 lies between 38 and 56, so it is not in the list.
+:::
+
+## [Bonus]{.num} [Think first, type later · +10 marks]{.ttl} {.ex .fx .exam .essay}
+
+[Essay]{.tag .k-concept} [Medium]{.tag .lvl .lvl-Medium}
+
+```{=html}
+<div class="qbar"><button class="show-sol">👁 Show solution</button><button class="another" title="The same question in another practice set">🎲 Another version</button></div>
+```
+:::: {.columns}
+::: {.column .qcol width="50%"}
+*Optional: its marks are added on top of the 100 marks of the paper.* Write an essay of about 10 to 12 sentences on this statement:
+
+> “Hours of coding can save you minutes of planning: an algorithm should be designed on paper before a single line of C++ is typed.”
+
+Your essay should:
+
+- explain what an algorithm is and why it is independent of the programming language;
+- explain what pseudocode and flowcharts add before coding, with an example of a loop or decision;
+- explain how you can check a design by tracing it by hand on a small input;
+- say when planning on paper may be unnecessary, and why it is still useful for loops and arrays;
+- give two concrete examples from two different labs, or your own examples.
+
+Write in continuous prose, not a bullet list.
+:::
+::: {.column .fragment .answer .acol width="50%"}
+**A model essay**
+
+An algorithm is a finite list of precise steps that solves a problem, and it is the same whether it is
+later written in C++, Python or plain English. If I start typing C++ straight away, I have to think about the problem and
+about semicolons, types and brackets at the same time, and the problem usually loses. Pseudocode lets me write
+`FOR each score: IF score > max THEN SET max = score` without worrying about syntax, and a flowchart makes the shape of a
+loop visible: where the decision diamond is, which arrow goes back, and where the loop ends. Before coding, I can trace the
+pseudocode on a small list such as 4, 9, 2 and check that `max` becomes 4, then 9, then stays 9. In the searching lab I
+wrote the binary search loop directly in C++ and it ran forever on some inputs, because I had set `low = mid` instead of
+`low = mid + 1`; tracing my design on paper with five elements would have shown that `low` stopped moving. In the loops lab
+I drew a flowchart for "ask again while the input is negative", which showed me that the question must be inside the loop
+and not only before it. Both errors are cheap to fix on paper and expensive to fix after an hour of compiling and guessing.
+For a two-line program, such as printing the sum of two numbers, a written plan may be unnecessary. As soon as there is a
+loop, an array or a nested decision, the minutes spent on the design are repaid many times. So I agree with the statement:
+planning first turns coding into translation rather than trial and error.
+
+**What earns the marks**
+
+- Defines an algorithm as language-independent steps (2)
+- What pseudocode / flowcharts add, with an example (2)
+- Checking a design by hand-tracing a small input (2)
+- Balanced view: when planning matters most (2)
+- Two concrete examples, continuous prose (2)
+:::
+::::
+
+::: {.notes}
+Plan 5 short paragraphs, one per bullet, each with a concrete example.
+:::
+
+## [Coding Q1]{.num} [Club Member Ages · 50 marks]{.ttl} {.ex .fx .exam}
+
+[Write the program]{.tag .k-write} [Medium]{.tag .lvl .lvl-Medium}
+
+```{=html}
+<div class="qbar"><button class="show-sol">👁 Show solution</button><button class="another" title="The same question in another practice set">🎲 Another version</button></div>
+```
+:::: {.columns}
+::: {.column .qcol width="50%"}
+Sort the ages of the members of a club, or find the first member older than a given age.
+
+**Input**
+
+- Ask "Enter number of members (1 to 8): ". If it is not from 1 to 8, display "Invalid number of members." and end.
+- Otherwise ask "Enter the ages: " and read one integer (16 to 90) for each member, then ask "Choose report (1 to 2): ". Assume the report is valid.
+
+**What your program must do**
+
+- Read the ages into an array in `main`. The functions do not read input or display anything; `main` does that.
+- `sortAges` sorts the first n elements from the youngest to the oldest. Write your own **selection sort**; no library sort.
+- `firstAbove` returns the index of the first element **strictly greater** than key, or -1 if there is none.
+- Report 1: sort and display "Sorted:" followed by the ages, each one after a space.
+- Report 2: ask "Enter age: ", search the ages **in the order they were typed** and display "First older member at position p." where p is the index + 1, or "No member is older." if there is none.
+
+```{=html}
+<div class="req"><b>Required functions</b> (exact names, parameters and return types):<ul><li><code>void sortAges(int list[], int n)</code></li><li><code>int firstAbove(const int list[], int n, int key)</code></li></ul></div><div class="tests"><b>Published tests</b> <span class="hint">(bold = typed by the user; each one is a separate run)</span><div class="test-label">Test 1: -2 members. <span>(Easy, 3 marks)</span></div><pre class="run">Enter number of members (1 to 8): <strong>-2</strong>
+Invalid number of members.</pre><div class="test-label">Test 2: report 2, an older member exists. <span>(Easy, 14 marks)</span></div><pre class="run">Enter number of members (1 to 8): <strong>5</strong>
+Enter the ages: <strong>19</strong> <strong>34</strong> <strong>27</strong> <strong>41</strong> <strong>22</strong>
+Choose report (1 to 2): <strong>2</strong>
+Enter age: <strong>35</strong>
+First older member at position 4.</pre><div class="test-label">Test 3: report 2, nobody is older. <span>(Easy, 11 marks)</span></div><pre class="run">Enter number of members (1 to 8): <strong>4</strong>
+Enter the ages: <strong>18</strong> <strong>25</strong> <strong>33</strong> <strong>29</strong>
+Choose report (1 to 2): <strong>2</strong>
+Enter age: <strong>40</strong>
+No member is older.</pre><div class="test-label">Test 4: report 1, ages in reverse order with a repeat. <span>(Hard, 17 marks)</span></div><pre class="run">Enter number of members (1 to 8): <strong>6</strong>
+Enter the ages: <strong>60</strong> <strong>52</strong> <strong>45</strong> <strong>45</strong> <strong>30</strong> <strong>21</strong>
+Choose report (1 to 2): <strong>1</strong>
+Sorted: 21 30 45 45 52 60</pre></div>
+```
+:::
+::: {.column .fragment .answer .acol width="50%"}
+**A full-mark solution**
+
+```{.cpp .code-a}
+// Club Member Ages: sorts the ages of up to 8 club members,
+// or finds the first member older than a given age.
+#include <iostream>
+using namespace std;
+
+// Sorts the first n ages from youngest to oldest (selection sort).
+void sortAges(int list[], int n)
+{
+    for (int i = 0; i < n - 1; i++)
+    {
+        int small = i;                         // index of the youngest age found so far
+        for (int j = i + 1; j < n; j++)
+            if (list[j] < list[small])
+                small = j;
+        int temp = list[i];                    // swap it into position i
+        list[i] = list[small];
+        list[small] = temp;
+    }
+}
+
+// Returns the index of the first age greater than key, or -1 if there is none.
+int firstAbove(const int list[], int n, int key)
+{
+    for (int i = 0; i < n; i++)
+        if (list[i] > key)
+            return i;
+    return -1;
+}
+
+int main()
+{
+    int n;                                     // number of members
+    cout << "Enter number of members (1 to 8): ";
+    cin >> n;
+    if (n < 1 || n > 8)                        // check the size first
+    {
+        cout << "Invalid number of members." << endl;
+        return 0;
+    }
+    int ages[8];                               // age of each member
+    cout << "Enter the ages: ";
+    for (int i = 0; i < n; i++)                // read the ages
+        cin >> ages[i];
+    int report;                                // 1 = sorted list, 2 = search
+    cout << "Choose report (1 to 2): ";
+    cin >> report;
+    if (report == 1)                           // report 1: sort and display
+    {
+        sortAges(ages, n);
+        cout << "Sorted:";
+        for (int i = 0; i < n; i++)
+            cout << " " << ages[i];
+        cout << endl;
+    }
+    else                                       // report 2: search the unsorted ages
+    {
+        int key;                               // age typed by the user
+        cout << "Enter age: ";
+        cin >> key;
+        int pos = firstAbove(ages, n, key);    // index of the first older member, or -1
+        if (pos == -1)
+            cout << "No member is older." << endl;
+        else
+            cout << "First older member at position " << pos + 1 << "." << endl;
+    }
+    return 0;
+}
+```
+
+Selection sort picks the youngest remaining age and swaps it into place, even when the data starts in reverse. firstAbove uses > (not >=) and stops at the first match: 19, 34, 27, 41 gives index 3, position 4.
+:::
+::::
+
+::: {.notes}
+Selection sort picks the youngest remaining age and swaps it into place, even when the data starts in reverse. firstAbove uses > (not >=) and stops at the first match: 19, 34, 27, 41 gives index 3, position 4.
+:::
+
+## [Coding Q2]{.num} [Divisor Tools · 50 marks]{.ttl} {.ex .fx .exam}
+
+[Write the program]{.tag .k-write} [Hard]{.tag .lvl .lvl-Hard}
+
+```{=html}
+<div class="qbar"><button class="show-sol">👁 Show solution</button><button class="another" title="The same question in another practice set">🎲 Another version</button></div>
+```
+:::: {.columns}
+::: {.column .qcol width="50%"}
+Write a program with three tools about dividing whole numbers.
+
+**Input**
+
+- Ask "Enter tool (1 to 3): ". If it is not 1, 2 or 3, display "Unknown tool." and end.
+- Otherwise ask "Enter n (1 to 9): " and read n. Assume n is valid.
+
+**What your program must do**
+
+- Use a `switch` in `main` to call the function of the chosen tool. The functions do not read input or display anything; `main` does that.
+- `countDivisors` returns how many numbers from 1 to n divide n exactly (for n = 6: 1, 2, 3, 6, so 4). Tool 1 displays "Divisors: " and the result.
+- `stepsToOne` repeats this rule until the number becomes 1 and returns how many steps it took: if the number is even, divide it by 2; otherwise replace it by 3 × number + 1 (for n = 4: 4, 2, 1, so 2 steps). Tool 2 displays "Steps to 1: " and the result.
+- `countDividingPairs` returns how many pairs (i, j) with 1 <= i < j <= n are such that i divides j exactly (j % i == 0). Use two nested `for` loops. Tool 3 displays "Dividing pairs: " and the count.
+
+```{=html}
+<div class="req"><b>Required functions</b> (exact names, parameters and return types):<ul><li><code>int countDivisors(int n)</code></li><li><code>int stepsToOne(int n)</code></li><li><code>int countDividingPairs(int n)</code></li></ul></div><div class="tests"><b>Published tests</b> <span class="hint">(bold = typed by the user; each one is a separate run)</span><div class="test-label">Test 1: tool 7. <span>(Easy, 3 marks)</span></div><pre class="run">Enter tool (1 to 3): <strong>7</strong>
+Unknown tool.</pre><div class="test-label">Test 2: tool 1, n = 8. <span>(Easy, 12 marks)</span></div><pre class="run">Enter tool (1 to 3): <strong>1</strong>
+Enter n (1 to 9): <strong>8</strong>
+Divisors: 4</pre><div class="test-label">Test 3: tool 2, n = 6. <span>(Easy, 12 marks)</span></div><pre class="run">Enter tool (1 to 3): <strong>2</strong>
+Enter n (1 to 9): <strong>6</strong>
+Steps to 1: 8</pre><div class="test-label">Test 4: tool 3, n = 7. <span>(Hard, 18 marks)</span></div><pre class="run">Enter tool (1 to 3): <strong>3</strong>
+Enter n (1 to 9): <strong>7</strong>
+Dividing pairs: 9</pre></div>
+```
+:::
+::: {.column .fragment .answer .acol width="50%"}
+**A full-mark solution**
+
+```{.cpp .code-a}
+// Divisor Tools: reads a tool number and n, then counts divisors, counts the steps
+// of the "halve or 3x+1" rule, or counts pairs where one number divides the other.
+#include <iostream>
+using namespace std;
+
+// Returns how many numbers from 1 to n divide n exactly.
+int countDivisors(int n)
+{
+    int count = 0;                             // divisors found so far
+    for (int d = 1; d <= n; d++)
+        if (n % d == 0)
+            count++;
+    return count;
+}
+
+// Returns how many steps the rule needs to bring n down to 1.
+int stepsToOne(int n)
+{
+    int steps = 0;                             // steps done so far
+    while (n != 1)
+    {
+        if (n % 2 == 0)
+            n = n / 2;                         // even: halve it
+        else
+            n = 3 * n + 1;                     // odd: 3n + 1
+        steps++;
+    }
+    return steps;
+}
+
+// Returns how many pairs 1 <= i < j <= n have j divisible by i.
+int countDividingPairs(int n)
+{
+    int count = 0;                             // pairs found so far
+    for (int i = 1; i <= n; i++)
+        for (int j = i + 1; j <= n; j++)       // j > i
+            if (j % i == 0)
+                count++;
+    return count;
+}
+
+int main()
+{
+    int tool;                                  // tool chosen by the user
+    cout << "Enter tool (1 to 3): ";
+    cin >> tool;
+    if (tool < 1 || tool > 3)                  // only 1, 2 and 3 exist
+    {
+        cout << "Unknown tool." << endl;
+        return 0;
+    }
+    int n;                                     // number used by the tool
+    cout << "Enter n (1 to 9): ";
+    cin >> n;
+    switch (tool)                              // call the chosen tool and show the result
+    {
+    case 1:
+        cout << "Divisors: " << countDivisors(n) << endl;
+        break;
+    case 2:
+        cout << "Steps to 1: " << stepsToOne(n) << endl;
+        break;
+    case 3:
+        cout << "Dividing pairs: " << countDividingPairs(n) << endl;
+        break;
+    }
+    return 0;
+}
+```
+
+
+:::
+::::
+
+::: {.notes}
+Required functions with the exact headers, no input/output inside them, and comments: purpose header, variables, main steps.
+:::

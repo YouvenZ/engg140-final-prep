@@ -1,0 +1,560 @@
+---
+title: "Practice final · Set 2"
+subtitle: "Part 1: Theory Q1-Q3 + bonus essay · Part 2: Coding Q1-Q2"
+title-slide-attributes:
+  data-background-gradient: "linear-gradient(135deg, #0b1530 0%, #14213d 45%, #1d4ed8 100%)"
+format:
+  revealjs:
+    theme: [simple, ../assets/slides.scss]
+    width: 1600
+    height: 900
+    margin: 0.04
+    slide-number: c/t
+    hash-type: number
+    transition: none
+    highlight-style: github
+    code-line-numbers: false
+    html-math-method: plain
+    include-after-body: ../assets/buttons.html
+    menu:
+      side: left
+    footer: "ENGG 140 final practice · 👁 Show solution (or →) · 🎲 Another version · S = notes · O = overview"
+---
+
+## How to use this deck {.howto}
+
+- ✏️ One slide = one exam question. Answer it **first**: on paper for Part 1 (theory), in your editor for Part 2 (coding).
+- 👁 **Show solution** (or →) reveals the answer; press it again to hide it.
+- 🎲 **Another version** opens the same question in another practice set: same skills, new problem.
+- ⏱ Real exam: Part 1 is 60 min for 100 marks (+10 bonus essay). Part 2: Coding Q1 ≈ 20 min, Q2 ≈ 15 min, with **5 marks per coding question for comments**.
+- 🖊 Read the verb: *write an algorithm* = pseudocode / flowchart, *write a program* = C++.
+
+## [Theory Q1]{.num} [A staircase of stars · 20 marks]{.ttl} {.ex .fx .exam}
+
+[Counting work]{.tag .k-count} [Easy]{.tag .lvl .lvl-Easy}
+
+```{=html}
+<div class="qbar"><button class="show-sol">👁 Show solution</button><button class="another" title="The same question in another practice set">🎲 Another version</button></div>
+```
+:::: {.columns}
+::: {.column .qcol width="50%"}
+**Algorithm S4**
+
+```text
+SET count = 0
+FOR i = 1 TO n
+    FOR j = 1 TO i
+        SET count = count + 1
+    ENDFOR
+ENDFOR
+OUTPUT count
+```
+
+**(a)** What does Algorithm S4 output for n = 8? Explain how you found it. *(10 marks)*
+
+**(b)** A loop starts with SET k = 64 and repeats SET k = k / 2 (whole division) while k >= 1. How many times does it run? *(10 marks)*
+:::
+::: {.column .fragment .answer .acol width="50%"}
+**(a)** **36.** The inner loop runs i times: 1 + 2 + 3 + 4 + 5 + 6 + 7 + 8 = 36.
+
+**(b)** **7 times.** k takes 64, 32, 16, 8, 4, 2, 1, 0: seven divisions (the last one turns 1 into 0), then 0 >= 1 is false.
+:::
+::::
+
+::: {.notes}
+Inner loop up to i: the counts grow by one each row, so the total is n(n+1)/2. With >= 1 the loop also runs once for k = 1, which gives one more step than k > 1.
+:::
+
+## [Theory Q2(a)]{.num} [Weeks, dates and a loan · 20 marks]{.ttl} {.ex .fx .exam}
+
+
+[Predict the output]{.tag .k-predict} [Easy]{.tag .lvl .lvl-Easy}
+
+```{=html}
+<div class="qbar"><button class="show-sol">👁 Show solution</button><button class="another" title="The same question in another practice set">🎲 Another version</button></div>
+```
+
+:::: {.columns}
+::: {.column .qcol width="52%"}
+Write the exact output of this program, one line for each comment (i) to (v).
+
+<span class="hint">(`#include` and `using namespace std;` not shown)</span>
+
+```{.cpp .code-q}
+int main()
+{
+    int days = 100;                        // a number of days
+    cout << days / 7 << " weeks " << days % 7 << " days" << endl;   // (i)
+
+    string date = "2026-12-10";
+    cout << date.length() << " " << date.substr(5, 2) << " " << date[9] << endl;   // (ii)
+
+    int balance = 500, months = 0;
+    while (balance > 0) { balance -= 120; months++; }
+    cout << months << " " << balance << endl;   // (iii)
+
+    int n = 7;
+    do { n -= 10; } while (n > 0);
+    cout << n << endl;                     // (iv)
+
+    bool late = (months > 4) && (balance < 0) || (n == 0);
+    cout << late << endl;                  // (v)
+    return 0;
+}
+```
+:::
+::: {.column .fragment .answer .acol width="48%"}
+**Output**
+
+```text
+14 weeks 2 days
+10 12 0
+5 -100
+-3
+1
+```
+
+\(i) 14 * 7 = 98, so 2 days remain. (ii) the date has 10 characters; substr(5, 2) is the month; date[9] is the last digit. (iii) 500, 380, 260, 140, 20, -100: the loop only stops once balance is no longer > 0. (iv) the body runs once: -3 is not > 0. (v) true && true = true, then true || false = 1.
+:::
+::::
+
+::: {.notes}
+**Predict the output**: \(i) 14 * 7 = 98, so 2 days remain. (ii) the date has 10 characters; substr(5, 2) is the month; date[9] is the last digit. (iii) 500, 380, 260, 140, 20, -100: the loop only stops once balance is no longer > 0. (iv) the body runs once: -3 is not > 0. (v) true && true = true, then true || false = 1.
+:::
+
+## [Theory Q2(b)]{.num} [Holiday in weeks · 25 marks]{.ttl} {.ex .fx .exam}
+
+[Write the program]{.tag .k-write} [Medium]{.tag .lvl .lvl-Medium}
+
+```{=html}
+<div class="qbar"><button class="show-sol">👁 Show solution</button><button class="another" title="The same question in another practice set">🎲 Another version</button></div>
+```
+:::: {.columns}
+::: {.column .qcol width="50%"}
+A travel agency books holidays of **1 to 365 days**. Write a complete C++ program that reads the length of a holiday
+in days (ask again while it is not from 1 to 365) and prints it in weeks and days. For 45 it prints `6 weeks and 3 days`.
+*Hint:* the loop condition must catch both ends: `days < 1 || days > 365`.
+
+```{=html}
+<div class="tests"><b>Example runs</b> <span class="hint">(bold = typed by the user; each one is a separate run)</span><div class="test-label">Example 1 <span>(Easy, 10 marks)</span></div><pre class="run">Enter days (1 to 365): <strong>45</strong>
+6 weeks and 3 days</pre><div class="test-label">Example 2: invalid first. <span>(Medium, 15 marks)</span></div><pre class="run">Enter days (1 to 365): <strong>400</strong>
+Enter days (1 to 365): <strong>0</strong>
+Enter days (1 to 365): <strong>30</strong>
+4 weeks and 2 days</pre></div>
+```
+:::
+::: {.column .fragment .answer .acol width="50%"}
+**A full-mark solution**
+
+```{.cpp .code-a}
+// Holiday in weeks: reads a number of days (1 to 365) and prints weeks and days.
+#include <iostream>
+using namespace std;
+
+int main()
+{
+    int days;                              // holiday length typed by the user
+    cout << "Enter days (1 to 365): ";
+    cin >> days;
+    while (days < 1 || days > 365)         // ask again while out of range
+    {
+        cout << "Enter days (1 to 365): ";
+        cin >> days;
+    }
+    int weeks = days / 7;                  // full weeks
+    int left = days % 7;                   // days after the full weeks
+    cout << weeks << " weeks and " << left << " days" << endl;
+    return 0;
+}
+```
+
+A range check needs || between the two wrong cases: a value is invalid if it is too small OR too big. Then / 7 and % 7 split the days.
+:::
+::::
+
+::: {.notes}
+A range check needs || between the two wrong cases: a value is invalid if it is too small OR too big. Then / 7 and % 7 split the days.
+:::
+
+## [Theory Q3(a)]{.num} [Is the word a palindrome? · 25 marks]{.ttl} {.ex .fx .exam .v-start}
+
+[Design an algorithm]{.tag .k-concept} [Medium]{.tag .lvl .lvl-Medium}
+
+```{=html}
+<div class="qbar"><button class="show-sol">👁 Show solution</button><button class="another" title="The same question in another practice set">🎲 Another version</button></div>
+```
+:::: {.columns}
+::: {.column .qcol width="36%"}
+A word is stored letter by letter in a list `W[0..n-1]`. The task is to decide whether it is a
+**palindrome** (it reads the same from both ends, like LEVEL). The idea uses two indices:
+
+- `left` starts at the first letter and `right` at the last letter;
+- while `left < right`, compare `W[left]` and `W[right]`: if they differ, the word is not a palindrome and the algorithm stops;
+- otherwise move `left` one step right and `right` one step left.
+
+**(a)** Write this algorithm in pseudocode and draw its flowchart. It must output "palindrome" or "not a palindrome". *(25 marks: pseudocode 15, flowchart 10)*
+:::
+::: {.column .fragment .answer .acol width="64%"}
+::: {.dual}
+::: {.d1}
+**Pseudocode**
+
+```text
+INPUT n, W[0..n-1]
+SET left = 0
+SET right = n - 1
+WHILE left < right
+    IF W[left] != W[right] THEN
+        OUTPUT "not a palindrome"
+        STOP
+    ENDIF
+    SET left = left + 1
+    SET right = right - 1
+ENDWHILE
+OUTPUT "palindrome"
+```
+:::
+::: {.d2}
+**Flowchart**
+
+```{mermaid}
+flowchart TD
+  S([Start]) --> I[/Input n, W/]
+  I --> Z["left = 0, right = n - 1"]
+  Z --> C{"left < right?"}
+  C -- no --> O1[/Output palindrome/]
+  C -- yes --> D{"W[left] != W[right]?"}
+  D -- yes --> O2[/Output not a palindrome/]
+  D -- no --> M["left = left + 1, right = right - 1"]
+  M --> C
+  O1 --> E([End])
+  O2 --> E
+```
+:::
+:::
+:::
+::::
+
+::: {.notes}
+The first two pairs match (R/R, E/E), but W and D differ, so the algorithm stops after 3 comparisons. A palindrome needs every pair to match, so one mismatch is enough to answer.
+:::
+
+## [Theory Q3(b)]{.num} [Is the word a palindrome? · 10 marks]{.ttl} {.ex .fx .exam .v-cont}
+
+[Trace it]{.tag .k-trace} [Medium]{.tag .lvl .lvl-Medium}
+
+```{=html}
+<div class="qbar"><button class="show-sol">👁 Show solution</button><button class="another" title="The same question in another practice set">🎲 Another version</button></div>
+```
+:::: {.columns}
+::: {.column .qcol width="50%"}
+A word is stored letter by letter in a list `W[0..n-1]`. The task is to decide whether it is a
+**palindrome** (it reads the same from both ends, like LEVEL). The idea uses two indices:
+
+- `left` starts at the first letter and `right` at the last letter;
+- while `left < right`, compare `W[left]` and `W[right]`: if they differ, the word is not a palindrome and the algorithm stops;
+- otherwise move `left` one step right and `right` one step left.
+
+**(b)** Trace it on W = R, E, W, A, R, D, E, R: list left, right, W[left], W[right] and the decision at each comparison. *(10 marks)*
+:::
+::: {.column .fragment .answer .acol width="50%"}
+**Trace**
+
+| left | right | W[left] | W[right] | decision |
+|---|---|---|---|---|
+| 0 | 7 | R | R | same, move inwards |
+| 1 | 6 | E | E | same, move inwards |
+| 2 | 5 | W | D | different: stop |
+
+Result: **not a palindrome**
+
+The first two pairs match (R/R, E/E), but W and D differ, so the algorithm stops after 3 comparisons. A palindrome needs every pair to match, so one mismatch is enough to answer.
+:::
+::::
+
+::: {.notes}
+The first two pairs match (R/R, E/E), but W and D differ, so the algorithm stops after 3 comparisons. A palindrome needs every pair to match, so one mismatch is enough to answer.
+:::
+
+## [Bonus]{.num} [Code is read by humans · +10 marks]{.ttl} {.ex .fx .exam .essay}
+
+[Essay]{.tag .k-concept} [Easy]{.tag .lvl .lvl-Easy}
+
+```{=html}
+<div class="qbar"><button class="show-sol">👁 Show solution</button><button class="another" title="The same question in another practice set">🎲 Another version</button></div>
+```
+:::: {.columns}
+::: {.column .qcol width="50%"}
+*Optional: its marks are added on top of the 100 marks of the paper.* Write an essay of about 10 to 12 sentences on this statement:
+
+> “Programs must be written for people to read, and only incidentally for machines to execute.”
+
+Your essay should:
+
+- explain who reads a program after it is written (you later, a teammate, a marker) and why that matters;
+- explain what good variable and function names add, with a before/after example;
+- say what a useful comment explains (purpose, meaning of a variable, a step of main) and what it should not repeat;
+- explain how readable code helps when you trace, test or fix a program;
+- give two concrete examples from two different labs, or your own examples.
+
+Write in continuous prose, not a bullet list.
+:::
+::: {.column .fragment .answer .acol width="50%"}
+**A model essay**
+
+The compiler does not care whether a variable is called `x` or `totalMinutes`, but every person who opens the
+file does, and that includes me one week later, my lab partner and the person marking my exam. A line such as
+`int t = a * 60 + b;` is correct but tells the reader nothing, while `int totalMinutes = hours * 60 + minutes;` explains itself
+and makes a wrong formula easy to spot. Good comments say why something is done or what a value means, for example a header
+that states the purpose of the program, or `// number of scores above the class average` next to a counter. A bad comment
+just repeats the code, like `i++; // add one to i`, and it becomes harmful when the code changes but the comment does not.
+In the functions lab I wrote a function called `calc` and two days later I could not remember whether it returned the area
+or the perimeter, so I renamed it `rectangleArea` and the confusion disappeared. In the arrays lab my partner found my
+off-by-one error in seconds because my loop variable was called `index` and the comment said the array had `n` elements
+numbered 0 to n - 1. Readable code also makes tracing faster, since each column of the trace table has a name that means
+something. When I test a function called `countNegative`, I immediately know which expected output to write before running it.
+This is why the exam gives marks for a purpose header, variable comments and comments on the steps of `main`. So I agree that
+a program is written mainly for people: the machine only needs it to be correct, but people need it to be understandable.
+
+**What earns the marks**
+
+- Identifies the human readers of code and why they matter (2)
+- Meaningful names with a before/after example (2)
+- What a good comment explains vs a useless comment (2)
+- Links readability to tracing, testing or fixing (2)
+- Two concrete examples, continuous prose (2)
+:::
+::::
+
+::: {.notes}
+Plan 5 short paragraphs, one per bullet, each with a concrete example.
+:::
+
+## [Coding Q1]{.num} [Room Temperatures · 50 marks]{.ttl} {.ex .fx .exam}
+
+[Write the program]{.tag .k-write} [Easy]{.tag .lvl .lvl-Easy}
+
+```{=html}
+<div class="qbar"><button class="show-sol">👁 Show solution</button><button class="another" title="The same question in another practice set">🎲 Another version</button></div>
+```
+:::: {.columns}
+::: {.column .qcol width="50%"}
+Sort the temperatures measured in the rooms of a building, or count the rooms at a given temperature.
+
+**Input**
+
+- Ask "Enter number of rooms (1 to 9): ". If it is not from 1 to 9, display "Invalid number of rooms." and end.
+- Otherwise ask "Enter the temperatures: " and read one integer (10 to 35 degrees) for each room, then ask "Choose report (1 to 2): ". Assume the report is valid.
+
+**What your program must do**
+
+- Read the temperatures into an array in `main`. The functions do not read input or display anything; `main` does that.
+- `bubbleSortDescending` sorts the first n elements from the highest to the lowest. Write your own **bubble sort**; no library sort.
+- `countEqual` returns how many of the first n elements are equal to key.
+- Report 1: sort and display "Sorted:" followed by the temperatures, each one after a space.
+- Report 2: ask "Enter temperature: " and display "Rooms at this temperature: c", or "No room at this temperature." when the count is 0.
+
+```{=html}
+<div class="req"><b>Required functions</b> (exact names, parameters and return types):<ul><li><code>void bubbleSortDescending(int list[], int n)</code></li><li><code>int countEqual(const int list[], int n, int key)</code></li></ul></div><div class="tests"><b>Published tests</b> <span class="hint">(bold = typed by the user; each one is a separate run)</span><div class="test-label">Test 1: 10 rooms. <span>(Easy, 3 marks)</span></div><pre class="run">Enter number of rooms (1 to 9): <strong>10</strong>
+Invalid number of rooms.</pre><div class="test-label">Test 2: report 2, three rooms match. <span>(Easy, 14 marks)</span></div><pre class="run">Enter number of rooms (1 to 9): <strong>6</strong>
+Enter the temperatures: <strong>21</strong> <strong>23</strong> <strong>21</strong> <strong>19</strong> <strong>25</strong> <strong>21</strong>
+Choose report (1 to 2): <strong>2</strong>
+Enter temperature: <strong>21</strong>
+Rooms at this temperature: 3</pre><div class="test-label">Test 3: report 2, no room matches. <span>(Easy, 11 marks)</span></div><pre class="run">Enter number of rooms (1 to 9): <strong>4</strong>
+Enter the temperatures: <strong>20</strong> <strong>22</strong> <strong>24</strong> <strong>18</strong>
+Choose report (1 to 2): <strong>2</strong>
+Enter temperature: <strong>23</strong>
+No room at this temperature.</pre><div class="test-label">Test 4: report 1, data already in ascending order. <span>(Hard, 17 marks)</span></div><pre class="run">Enter number of rooms (1 to 9): <strong>5</strong>
+Enter the temperatures: <strong>18</strong> <strong>19</strong> <strong>19</strong> <strong>22</strong> <strong>26</strong>
+Choose report (1 to 2): <strong>1</strong>
+Sorted: 26 22 19 19 18</pre></div>
+```
+:::
+::: {.column .fragment .answer .acol width="50%"}
+**A full-mark solution**
+
+```{.cpp .code-a}
+// Room Temperatures: sorts the temperatures of up to 9 rooms from hottest to coldest,
+// or counts the rooms at a given temperature.
+#include <iostream>
+using namespace std;
+
+// Sorts the first n values from highest to lowest (bubble sort).
+void bubbleSortDescending(int list[], int n)
+{
+    for (int pass = 0; pass < n - 1; pass++)
+        for (int j = 0; j < n - 1 - pass; j++)
+            if (list[j] < list[j + 1])         // neighbours in the wrong order
+            {
+                int temp = list[j];            // swap them
+                list[j] = list[j + 1];
+                list[j + 1] = temp;
+            }
+}
+
+// Returns how many of the first n values are equal to key.
+int countEqual(const int list[], int n, int key)
+{
+    int count = 0;                             // rooms with this temperature
+    for (int i = 0; i < n; i++)
+        if (list[i] == key)
+            count++;
+    return count;
+}
+
+int main()
+{
+    int n;                                     // number of rooms
+    cout << "Enter number of rooms (1 to 9): ";
+    cin >> n;
+    if (n < 1 || n > 9)                        // check the size first
+    {
+        cout << "Invalid number of rooms." << endl;
+        return 0;
+    }
+    int temp[9];                               // temperature of each room
+    cout << "Enter the temperatures: ";
+    for (int i = 0; i < n; i++)                // read the temperatures
+        cin >> temp[i];
+    int report;                                // 1 = sorted list, 2 = count
+    cout << "Choose report (1 to 2): ";
+    cin >> report;
+    if (report == 1)                           // report 1: sort and display
+    {
+        bubbleSortDescending(temp, n);
+        cout << "Sorted:";
+        for (int i = 0; i < n; i++)
+            cout << " " << temp[i];
+        cout << endl;
+    }
+    else                                       // report 2: count the matches
+    {
+        int key;                               // temperature typed by the user
+        cout << "Enter temperature: ";
+        cin >> key;
+        int count = countEqual(temp, n, key);  // rooms at that temperature
+        if (count == 0)
+            cout << "No room at this temperature." << endl;
+        else
+            cout << "Rooms at this temperature: " << count << endl;
+    }
+    return 0;
+}
+```
+
+Each bubble-sort pass swaps neighbours that are in the wrong order, so the smallest value sinks to the end. The count is returned as a number; main decides which message to print.
+:::
+::::
+
+::: {.notes}
+Each bubble-sort pass swaps neighbours that are in the wrong order, so the smallest value sinks to the end. The count is returned as a number; main decides which message to print.
+:::
+
+## [Coding Q2]{.num} [Odd Number Tools · 50 marks]{.ttl} {.ex .fx .exam}
+
+[Write the program]{.tag .k-write} [Medium]{.tag .lvl .lvl-Medium}
+
+```{=html}
+<div class="qbar"><button class="show-sol">👁 Show solution</button><button class="another" title="The same question in another practice set">🎲 Another version</button></div>
+```
+:::: {.columns}
+::: {.column .qcol width="50%"}
+Write a program that offers three tools based on odd numbers and products.
+
+**Input**
+
+- Ask "Enter tool (1 to 3): ". If it is not 1, 2 or 3, display "Invalid tool." and end.
+- Otherwise ask "Enter n (1 to 9): " and read n. Assume n is valid.
+
+**What your program must do**
+
+- Use a `switch` in `main` to call the function of the chosen tool. The functions do not read input or display anything; `main` does that.
+- `sumOdd` returns the sum of the odd numbers from 1 to n (for n = 6: 1 + 3 + 5 = 9). Tool 1 displays "Sum of odd numbers: " and the result.
+- `doubleFactorial` returns n × (n − 2) × (n − 4) × ... down to 2 or 1 (for n = 6: 6 × 4 × 2 = 48). Tool 2 displays "Double factorial: " and the result.
+- `countSmallProducts` returns how many pairs (i, j) with 1 <= i < j <= n have a product i × j that is at most n. Use two nested `for` loops. Tool 3 displays "Small products: " and the count.
+
+```{=html}
+<div class="req"><b>Required functions</b> (exact names, parameters and return types):<ul><li><code>int sumOdd(int n)</code></li><li><code>int doubleFactorial(int n)</code></li><li><code>int countSmallProducts(int n)</code></li></ul></div><div class="tests"><b>Published tests</b> <span class="hint">(bold = typed by the user; each one is a separate run)</span><div class="test-label">Test 1: tool 0. <span>(Easy, 3 marks)</span></div><pre class="run">Enter tool (1 to 3): <strong>0</strong>
+Invalid tool.</pre><div class="test-label">Test 2: tool 1, n = 9. <span>(Easy, 12 marks)</span></div><pre class="run">Enter tool (1 to 3): <strong>1</strong>
+Enter n (1 to 9): <strong>9</strong>
+Sum of odd numbers: 25</pre><div class="test-label">Test 3: tool 2, n = 7. <span>(Easy, 12 marks)</span></div><pre class="run">Enter tool (1 to 3): <strong>2</strong>
+Enter n (1 to 9): <strong>7</strong>
+Double factorial: 105</pre><div class="test-label">Test 4: tool 3, n = 8. <span>(Hard, 18 marks)</span></div><pre class="run">Enter tool (1 to 3): <strong>3</strong>
+Enter n (1 to 9): <strong>8</strong>
+Small products: 9</pre></div>
+```
+:::
+::: {.column .fragment .answer .acol width="50%"}
+**A full-mark solution**
+
+```{.cpp .code-a}
+// Odd Number Tools: reads a tool number and n, then shows a sum of odd numbers,
+// a double factorial or a count of pairs with a small product.
+#include <iostream>
+using namespace std;
+
+// Returns the sum of the odd numbers from 1 to n.
+int sumOdd(int n)
+{
+    int sum = 0;                               // running total
+    for (int k = 1; k <= n; k += 2)            // 1, 3, 5, ... only odd numbers
+        sum += k;
+    return sum;
+}
+
+// Returns n * (n - 2) * (n - 4) * ... down to 2 or 1.
+int doubleFactorial(int n)
+{
+    int product = 1;                           // running product
+    for (int k = n; k >= 1; k -= 2)
+        product *= k;
+    return product;
+}
+
+// Returns how many pairs 1 <= i < j <= n have i * j <= n.
+int countSmallProducts(int n)
+{
+    int count = 0;                             // pairs found so far
+    for (int i = 1; i <= n; i++)
+        for (int j = i + 1; j <= n; j++)       // only pairs with i < j
+            if (i * j <= n)
+                count++;
+    return count;
+}
+
+int main()
+{
+    int tool;                                  // tool chosen by the user
+    cout << "Enter tool (1 to 3): ";
+    cin >> tool;
+    if (tool < 1 || tool > 3)                  // stop on an unknown tool
+    {
+        cout << "Invalid tool." << endl;
+        return 0;
+    }
+    int n;                                     // input of the tool
+    cout << "Enter n (1 to 9): ";
+    cin >> n;
+    switch (tool)                              // run the chosen tool and display the answer
+    {
+    case 1:
+        cout << "Sum of odd numbers: " << sumOdd(n) << endl;
+        break;
+    case 2:
+        cout << "Double factorial: " << doubleFactorial(n) << endl;
+        break;
+    case 3:
+        cout << "Small products: " << countSmallProducts(n) << endl;
+        break;
+    }
+    return 0;
+}
+```
+
+
+:::
+::::
+
+::: {.notes}
+Required functions with the exact headers, no input/output inside them, and comments: purpose header, variables, main steps.
+:::

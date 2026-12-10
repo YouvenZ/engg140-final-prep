@@ -1,6 +1,6 @@
 ---
-title: "How this app is built"
-subtitle: "Create, develop and publish the Quarto / reveal.js final exam practice app"
+title: "How this site is built"
+subtitle: "Create, develop and publish the Quarto / reveal.js final exam practice site"
 ---
 
 {{< include GUIDE.md >}}

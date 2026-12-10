@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>How this app is built – ENGG 140 Final Practice</title>
+<title>How this site is built – ENGG 140 Final Practice</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -80,7 +80,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-e3ee03bad6bbeede6b1104b92fdac051.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-d2f84e7b5a1c1fc83df2f07169846334.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-4201113701d9ceb6a6b4e8281602801c.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -131,7 +131,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
             <ul class="navbar-nav navbar-nav-scroll me-auto">
   <li class="nav-item">
     <a class="nav-link" href="./index.html"> 
-<span class="menu-text">Decks</span></a>
+<span class="menu-text">Practice finals</span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link active" href="./guide.html" aria-current="page"> 
@@ -154,23 +154,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
    
   <ul>
   <li><a href="#what-is-in-the-folder" id="toc-what-is-in-the-folder" class="nav-link active" data-scroll-target="#what-is-in-the-folder">1. What is in the folder</a></li>
-  <li><a href="#install-the-tools-once" id="toc-install-the-tools-once" class="nav-link" data-scroll-target="#install-the-tools-once">2. Install the tools (once)</a></li>
-  <li><a href="#see-it-running-on-your-computer" id="toc-see-it-running-on-your-computer" class="nav-link" data-scroll-target="#see-it-running-on-your-computer">3. See it running on your computer</a></li>
-  <li><a href="#how-a-deck-is-made" id="toc-how-a-deck-is-made" class="nav-link" data-scroll-target="#how-a-deck-is-made">4. How a deck is made</a>
-  <ul class="collapse">
-  <li><a href="#the-header-front-matter" id="toc-the-header-front-matter" class="nav-link" data-scroll-target="#the-header-front-matter">The header (front matter)</a></li>
-  <li><a href="#one-exercise-one-slide" id="toc-one-exercise-one-slide" class="nav-link" data-scroll-target="#one-exercise-one-slide">One exercise = one slide</a></li>
-  </ul></li>
-  <li><a href="#add-or-change-an-exercise" id="toc-add-or-change-an-exercise" class="nav-link" data-scroll-target="#add-or-change-an-exercise">5. Add or change an exercise</a>
-  <ul class="collapse">
-  <li><a href="#the-recommended-way-edit-toolsexercises.py" id="toc-the-recommended-way-edit-toolsexercises.py" class="nav-link" data-scroll-target="#the-recommended-way-edit-toolsexercises.py">The recommended way: edit <code>tools/exercises.py</code></a></li>
-  <li><a href="#the-quick-way-write-a-slide-by-hand" id="toc-the-quick-way-write-a-slide-by-hand" class="nav-link" data-scroll-target="#the-quick-way-write-a-slide-by-hand">The quick way: write a slide by hand</a></li>
-  <li><a href="#a-new-deck" id="toc-a-new-deck" class="nav-link" data-scroll-target="#a-new-deck">A new deck</a></li>
-  </ul></li>
-  <li><a href="#change-the-look" id="toc-change-the-look" class="nav-link" data-scroll-target="#change-the-look">6. Change the look</a></li>
-  <li><a href="#present-it" id="toc-present-it" class="nav-link" data-scroll-target="#present-it">7. Present it</a></li>
-  <li><a href="#put-it-online-github-pages" id="toc-put-it-online-github-pages" class="nav-link" data-scroll-target="#put-it-online-github-pages">8. Put it online (GitHub Pages)</a></li>
-  <li><a href="#troubleshooting" id="toc-troubleshooting" class="nav-link" data-scroll-target="#troubleshooting">9. Troubleshooting</a></li>
+  <li><a href="#the-format-one-practice-set-the-whole-final" id="toc-the-format-one-practice-set-the-whole-final" class="nav-link" data-scroll-target="#the-format-one-practice-set-the-whole-final">2. The format: one practice set = the whole final</a></li>
+  <li><a href="#install-the-tools-once" id="toc-install-the-tools-once" class="nav-link" data-scroll-target="#install-the-tools-once">3. Install the tools (once)</a></li>
+  <li><a href="#change-or-add-a-question" id="toc-change-or-add-a-question" class="nav-link" data-scroll-target="#change-or-add-a-question">4. Change or add a question</a></li>
+  <li><a href="#present-it" id="toc-present-it" class="nav-link" data-scroll-target="#present-it">5. Present it</a></li>
+  <li><a href="#publish" id="toc-publish" class="nav-link" data-scroll-target="#publish">6. Publish</a></li>
   </ul>
 </nav>
     </div>
@@ -179,8 +167,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">How this app is built</h1>
-<p class="subtitle lead">Create, develop and publish the Quarto / reveal.js final exam practice app</p>
+<h1 class="title">How this site is built</h1>
+<p class="subtitle lead">Create, develop and publish the Quarto / reveal.js final exam practice site</p>
 </div>
 
 
@@ -197,25 +185,91 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<p>This guide explains how the final practice app is built, how to run it on your computer, how to add or change exercises, and how to put it online for your students.</p>
+<p>This guide explains how the final exam practice site is built, how to run it on your computer, how to add or change questions, and how to publish it.</p>
 <section id="what-is-in-the-folder" class="level2">
 <h2 class="anchored" data-anchor-id="what-is-in-the-folder">1. What is in the folder</h2>
 <pre class="text"><code>engg140-final-prep/
-├── _quarto.yml            the project settings (pages, menu, output folder)
-├── index.qmd              the home page that lists the decks
-├── guide.qmd              this guide as a web page (it includes GUIDE.md)
-├── template.qmd           a demo deck of every slide feature used, to copy from
-├── decks/                 the 7 exercise decks, one slide per exercise (generated)
-├── assets/slides.scss     the look of the slides (fonts, colours, tags)
-├── tools/exercises.py     THE EXERCISES: edit this file to add or change exercises
-├── tools/build_slides.py  turns exercises.py into decks/*.qmd and checks every answer
-├── tools/fit_slides.py    gives long slides a smaller text size so everything fits (tools/fit.json)
-├── docs/                  the finished website, ready to publish
-└── .github/workflows/     optional automatic publishing on GitHub</code></pre>
-<p><strong>Quarto</strong> turns plain-text <code>.qmd</code> files (Markdown) into web pages. With <code>format: revealjs</code>, a <code>.qmd</code> file becomes a <strong>reveal.js</strong> slide deck that runs in any browser: no PowerPoint, nothing for students to install.</p>
+├── _quarto.yml              project settings (pages, menu, output folder)
+├── index.qmd                home page (GENERATED by tools/build_final.py: do not edit by hand)
+├── guide.qmd                this guide as a web page (it includes GUIDE.md)
+├── decks/set-01 ... set-10  the 10 practice finals, one slide per question (generated)
+├── decks/q-*.qmd            one drill deck per question with its 10 versions (generated)
+├── assets/slides.scss       the look of the slides (answer card, buttons, exam layout)
+├── assets/site.scss         the look of the website (home page hero and cards)
+├── assets/buttons.html      the "Show solution" and "Another version" buttons
+├── tools/final_*.py         THE QUESTION BANKS: one file per exam question, 10 versions each
+├── tools/final_example.py   one worked example of every question kind: copy this shape
+├── tools/build_final.py     checks every answer by compiling C++, then writes the decks
+├── tools/build_slides.py    shared helpers (compile, run, trace tables)
+├── tools/archive_midterm/   the old midterm exercise bank (not on the site)
+└── docs/                    the finished website, published by GitHub Pages</code></pre>
+</section>
+<section id="the-format-one-practice-set-the-whole-final" class="level2">
+<h2 class="anchored" data-anchor-id="the-format-one-practice-set-the-whole-final">2. The format: one practice set = the whole final</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Slide</th>
+<th>Question</th>
+<th>Bank file</th>
+<th>Kind</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>Theory Q1 · Counting work (20)</td>
+<td><code>final_theory_q1.py</code></td>
+<td><code>parts</code></td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>Theory Q2(a) · Exact output (i)-(v) (20)</td>
+<td><code>final_theory_q2a.py</code></td>
+<td><code>predict</code></td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>Theory Q2(b) · Write a complete program (25)</td>
+<td><code>final_theory_q2b.py</code></td>
+<td><code>exam</code> (no functions)</td>
+</tr>
+<tr class="even">
+<td>4-5</td>
+<td>Theory Q3(a)(b) · Design an algorithm: pseudocode, flowchart, trace (35)</td>
+<td><code>final_theory_q3.py</code></td>
+<td><code>design</code></td>
+</tr>
+<tr class="odd">
+<td>6</td>
+<td>Bonus · Essay (+10)</td>
+<td><code>final_bonus.py</code></td>
+<td><code>essay</code></td>
+</tr>
+<tr class="even">
+<td>7</td>
+<td>Coding Q1 · Search and sort with required functions (50)</td>
+<td><code>final_coding_q1*.py</code></td>
+<td><code>exam</code></td>
+</tr>
+<tr class="odd">
+<td>8</td>
+<td>Coding Q2 · Switch calling tool functions with loops (50)</td>
+<td><code>final_coding_q2*.py</code></td>
+<td><code>exam</code></td>
+</tr>
+</tbody>
+</table>
+<p>Version k of every bank goes into practice set k. Every bank must have exactly 10 versions.</p>
 </section>
 <section id="install-the-tools-once" class="level2">
-<h2 class="anchored" data-anchor-id="install-the-tools-once">2. Install the tools (once)</h2>
+<h2 class="anchored" data-anchor-id="install-the-tools-once">3. Install the tools (once)</h2>
 <table class="caption-top table">
 <thead>
 <tr class="header">
@@ -228,97 +282,28 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <tr class="odd">
 <td>Quarto</td>
 <td>previewing and building the site</td>
-<td><a href="https://quarto.org/docs/get-started/" class="uri">https://quarto.org/docs/get-started/</a> (installer for Windows, Mac, Linux)</td>
+<td><a href="https://quarto.org/docs/get-started/" class="uri">https://quarto.org/docs/get-started/</a></td>
 </tr>
 <tr class="even">
-<td>VS Code + the <strong>Quarto</strong> extension</td>
-<td>editing with live preview (optional)</td>
-<td><a href="https://code.visualstudio.com" class="uri">https://code.visualstudio.com</a>, then Extensions → “Quarto”</td>
-</tr>
-<tr class="odd">
 <td>Python 3</td>
-<td>regenerating the decks from <code>exercises.py</code></td>
+<td>generating the decks</td>
 <td><a href="https://www.python.org/downloads/" class="uri">https://www.python.org/downloads/</a></td>
 </tr>
-<tr class="even">
-<td>g++</td>
-<td>checking the answers by running the C++ code</td>
-<td>Windows: MSYS2/MinGW (<code>pacman -S mingw-w64-ucrt-x86_64-gcc</code>); Mac: <code>xcode-select --install</code></td>
-</tr>
 <tr class="odd">
-<td>Playwright (Python)</td>
-<td>only to redraw a <strong>flowchart</strong> exercise</td>
-<td><code>pip install playwright</code> then <code>playwright install chromium</code></td>
+<td>g++</td>
+<td>checking the answers by compiling the C++</td>
+<td>Windows: MSYS2/MinGW; Mac: <code>xcode-select --install</code></td>
 </tr>
 </tbody>
 </table>
-<p>Check Quarto works: open a terminal and type <code>quarto --version</code>.</p>
 </section>
-<section id="see-it-running-on-your-computer" class="level2">
-<h2 class="anchored" data-anchor-id="see-it-running-on-your-computer">3. See it running on your computer</h2>
-<p>Open a terminal <strong>in the project folder</strong> and run:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">quarto</span> preview</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Your browser opens the home page. Click a deck. Every time you save a <code>.qmd</code> file, the page reloads by itself. Stop the preview with <strong>Ctrl+C</strong>.</p>
-<p>To build the whole site into <code>docs/</code> (what you publish), run <code>quarto render</code>.</p>
-</section>
-<section id="how-a-deck-is-made" class="level2">
-<h2 class="anchored" data-anchor-id="how-a-deck-is-made">4. How a deck is made</h2>
-<section id="the-header-front-matter" class="level3">
-<h3 class="anchored" data-anchor-id="the-header-front-matter">The header (front matter)</h3>
-<p>Every deck starts with settings between <code>---</code> lines:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode yaml code-with-copy"><code class="sourceCode yaml"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="pp">---</span></span>
-<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="fu">title</span><span class="kw">:</span><span class="at"> </span><span class="st">"Loops: for, while, do-while, nested loops"</span></span>
-<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="fu">format</span><span class="kw">:</span></span>
-<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">revealjs</span><span class="kw">:</span></span>
-<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">theme</span><span class="kw">:</span><span class="at"> </span><span class="kw">[</span><span class="at">simple</span><span class="kw">,</span><span class="at"> ../assets/slides.scss</span><span class="kw">]</span><span class="co">   # built-in theme + our own styles</span></span>
-<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">width</span><span class="kw">:</span><span class="at"> </span><span class="dv">1600</span><span class="co">                              # slide size; reveal.js scales it to the screen</span></span>
-<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">height</span><span class="kw">:</span><span class="at"> </span><span class="dv">900</span></span>
-<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">slide-number</span><span class="kw">:</span><span class="at"> c/t</span><span class="co">                        # "current/total" in the corner</span></span>
-<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">footer</span><span class="kw">:</span><span class="at"> </span><span class="st">"ENGG 140 final practice"</span></span>
-<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a><span class="pp">---</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</section>
-<section id="one-exercise-one-slide" class="level3">
-<h3 class="anchored" data-anchor-id="one-exercise-one-slide">One exercise = one slide</h3>
-<p>This is exactly the pattern of every exercise slide (open <code>template.qmd</code> to see it live):</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">## 3.1 · A for loop that adds {.ex}                  &lt;- "##" starts a new slide</span></span>
-<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">Predict the output</span><span class="co">]</span>{.tag .k-predict} <span class="co">[</span><span class="ot">Easy</span><span class="co">]</span>{.tag .lvl}   &lt;- the coloured labels</span>
-<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>:::: {.columns}                                       &lt;- two columns</span>
-<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>::: {.column width="52%"}                             &lt;- left: the question</span>
-<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>What does this print?</span>
-<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a><span class="in">```{.cpp}</span></span>
-<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a><span class="dt">int</span> sum <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></span>
-<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> i <span class="op">=</span> <span class="dv">1</span><span class="op">;</span> i <span class="op">&lt;=</span> <span class="dv">5</span><span class="op">;</span> i<span class="op">++)</span> sum <span class="op">+=</span> i <span class="op">*</span> <span class="dv">2</span><span class="op">;</span></span>
-<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a>cout <span class="op">&lt;&lt;</span> sum <span class="op">&lt;&lt;</span> endl<span class="op">;</span></span>
-<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a>:::</span>
-<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a>::: {.column .fragment .answer width="48%"}           &lt;- right: hidden until the next click</span>
-<span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1"></a>**Output**</span>
-<span id="cb4-17"><a href="#cb4-17" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-18"><a href="#cb4-18" aria-hidden="true" tabindex="-1"></a><span class="in">```text</span></span>
-<span id="cb4-19"><a href="#cb4-19" aria-hidden="true" tabindex="-1"></a><span class="in">30</span></span>
-<span id="cb4-20"><a href="#cb4-20" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb4-21"><a href="#cb4-21" aria-hidden="true" tabindex="-1"></a>:::</span>
-<span id="cb4-22"><a href="#cb4-22" aria-hidden="true" tabindex="-1"></a>::::</span>
-<span id="cb4-23"><a href="#cb4-23" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-24"><a href="#cb4-24" aria-hidden="true" tabindex="-1"></a>::: {.notes}                                          &lt;- speaker notes (press S)</span>
-<span id="cb4-25"><a href="#cb4-25" aria-hidden="true" tabindex="-1"></a>It adds 2 + 4 + 6 + 8 + 10.</span>
-<span id="cb4-26"><a href="#cb4-26" aria-hidden="true" tabindex="-1"></a>:::</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>The three ideas to remember:</p>
-<ul>
-<li><code>## Title</code> starts a slide.</li>
-<li><code>.fragment</code> makes a block appear <strong>on the next click</strong>: that is how the answer stays hidden.</li>
-<li><code>::: {.notes}</code> holds notes that only the presenter sees (speaker view, key <strong>S</strong>).</li>
-</ul>
-</section>
-</section>
-<section id="add-or-change-an-exercise" class="level2">
-<h2 class="anchored" data-anchor-id="add-or-change-an-exercise">5. Add or change an exercise</h2>
-<section id="the-recommended-way-edit-toolsexercises.py" class="level3">
-<h3 class="anchored" data-anchor-id="the-recommended-way-edit-toolsexercises.py">The recommended way: edit <code>tools/exercises.py</code></h3>
-<p>Each exercise is one <code>add(...)</code> call. The kind decides which fields you give:</p>
+<section id="change-or-add-a-question" class="level2">
+<h2 class="anchored" data-anchor-id="change-or-add-a-question">4. Change or add a question</h2>
+<p>Open the bank, edit the <code>add(...)</code> call (or copy one), then:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> tools/build_final.py <span class="at">--check</span> final_theory_q1   <span class="co"># check one bank</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> tools/build_final.py                           <span class="co"># check everything and write the decks</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="ex">quarto</span> preview                                         <span class="co"># look at it (live reload)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>What the check does for each kind:</p>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 33%">
@@ -329,127 +314,41 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <tr class="header">
 <th>Kind</th>
 <th>Fields</th>
-<th>What the build checks</th>
+<th>Checked</th>
 </tr>
 </thead>
 <tbody>
+<tr class="odd">
+<td><code>exam</code></td>
+<td><code>task</code>, <code>functions</code>, <code>tests</code> (label, level, marks, inputs), <code>expect</code> (text each run must contain), <code>full</code></td>
+<td>compiles; required function headers present; each test run contains your hand-computed <code>expect</code></td>
+</tr>
+<tr class="even">
+<td><code>parts</code></td>
+<td><code>intro</code>, <code>parts</code> (label, marks, text, answer, <code>check_body</code>, <code>expect</code>)</td>
+<td>each <code>check_body</code> prints <code>expect</code></td>
+</tr>
 <tr class="odd">
 <td><code>predict</code></td>
-<td><code>q</code>, <code>body</code> (or <code>full</code>), <code>expect</code>, <code>why</code></td>
-<td>the code prints exactly <code>expect</code></td>
+<td><code>q</code>, <code>full</code>, <code>expect</code>, <code>why</code></td>
+<td>the program prints exactly <code>expect</code></td>
 </tr>
 <tr class="even">
-<td><code>write</code></td>
-<td><code>task</code>, <code>runs</code> (inputs of each sample run), <code>full</code> (the solution), <code>note</code></td>
-<td>the solution compiles; sample runs are produced by running it</td>
+<td><code>design</code></td>
+<td><code>problem</code>, <code>part_a</code>, <code>part_b</code>, <code>pseudocode</code>, <code>flow</code> (Mermaid), <code>cols</code>, <code>trace_body</code>, <code>expect_output</code></td>
+<td>the trace runs and ends with <code>expect_output</code></td>
 </tr>
 <tr class="odd">
-<td><code>bug</code></td>
-<td><code>q</code>, <code>body</code>/<code>full</code> (buggy), <code>fixed</code>/<code>fixed_full</code>, <code>buggy_out</code>, <code>expect</code>, <code>why</code></td>
-<td>the buggy code compiles, prints <code>buggy_out</code>; the fixed code prints <code>expect</code></td>
-</tr>
-<tr class="even">
-<td><code>trace</code></td>
-<td><code>q</code>, <code>body</code>/<code>full</code>/<code>pseudo</code>, <code>cols</code>, <code>trace_body</code>/<code>trace_full</code>, <code>why</code></td>
-<td>the table rows are printed by <code>trace_body</code> (a copy of the code with <code>cout</code> lines)</td>
-</tr>
-<tr class="odd">
-<td><code>count</code></td>
-<td><code>q</code>, <code>body</code>, <code>count_body</code>, <code>expect</code>, <code>why</code></td>
-<td><code>count_body</code> prints <code>expect</code></td>
-</tr>
-<tr class="even">
-<td><code>concept</code></td>
-<td><code>q</code>, <code>answer</code>, <code>why</code> (optional <code>flow</code>: a Mermaid flowchart)</td>
-<td>nothing to run</td>
+<td><code>essay</code></td>
+<td><code>statement</code>, <code>points</code>, <code>model</code>, <code>marking</code></td>
+<td>fields present</td>
 </tr>
 </tbody>
 </table>
-<p><code>body</code> is code that goes <strong>inside</strong> <code>main()</code> (the slide shows it without the wrapper); <code>full</code> is a complete program.</p>
-<p>Example: add a new “predict” exercise to the loops deck:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>add(<span class="st">"03-loops"</span>, <span class="st">"predict"</span>, <span class="st">"Counting down"</span>, <span class="st">"Easy"</span>,</span>
-<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>    q<span class="op">=</span><span class="st">"What does this print?"</span>,</span>
-<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>    body<span class="op">=</span><span class="st">'''for (int i = 10; i &gt; 0; i -= 3)</span></span>
-<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="st">    cout &lt;&lt; i &lt;&lt; " ";</span></span>
-<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a><span class="st">cout &lt;&lt; endl;'''</span>,</span>
-<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>    expect<span class="op">=</span><span class="st">"10 7 4 1 "</span>,</span>
-<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>    why<span class="op">=</span><span class="st">"i takes 10, 7, 4, 1; at -2 the test i &gt; 0 fails."</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Then rebuild and look at it:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> tools/build_slides.py    <span class="co"># writes decks/*.qmd and checks every answer</span></span>
-<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> tools/fit_slides.py      <span class="co"># optional: makes long slides fit (needs Playwright)</span></span>
-<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="ex">quarto</span> preview</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>If an expected answer is wrong, the build <strong>stops</strong> and shows the expected and the real output, so a mistake can never reach your students.</p>
-</section>
-<section id="the-quick-way-write-a-slide-by-hand" class="level3">
-<h3 class="anchored" data-anchor-id="the-quick-way-write-a-slide-by-hand">The quick way: write a slide by hand</h3>
-<p>Open a deck in <code>decks/</code>, copy an exercise slide, and change it. Note: running <code>build_slides.py</code> again <strong>rewrites</strong> the decks, so hand-made slides are lost. Keep them in a separate deck that is not generated (for example <code>decks/extra.qmd</code>), which Quarto renders automatically.</p>
-</section>
-<section id="a-new-deck" class="level3">
-<h3 class="anchored" data-anchor-id="a-new-deck">A new deck</h3>
-<p>Add a line to <code>DECKS</code> at the top of <code>exercises.py</code>, for example <code>("08-arrays", "Arrays")</code>, and use <code>"08-arrays"</code> in your <code>add(...)</code> calls. Add the deck to the table in <code>index.qmd</code>.</p>
-</section>
-</section>
-<section id="change-the-look" class="level2">
-<h2 class="anchored" data-anchor-id="change-the-look">6. Change the look</h2>
-<p>Edit <code>assets/slides.scss</code>. The top part sets Quarto variables:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode scss code-with-copy"><code class="sourceCode scss"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="va">$presentation-font-size-root</span>: <span class="dv">34</span><span class="dt">px</span><span class="op">;</span>   <span class="co">// all text</span></span>
-<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="va">$code-block-font-size</span>: <span class="dv">0.62</span><span class="dt">em</span><span class="op">;</span>        <span class="co">// code</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>The bottom part is normal CSS (tag colours, the answer column border, and so on). Other built-in themes: <code>moon</code>, <code>night</code>, <code>serif</code>, <code>solarized</code>, <code>dark</code>: change <code>simple</code> in the deck header.</p>
-<p>If one slide is too long, add the class <code>.smaller</code> to its title (<code>## 3.4 · Title {.ex .smaller}</code>) or split the exercise.</p>
+<p>If an answer is wrong, the build <strong>stops</strong> and shows the expected and the real output, so a mistake never reaches the students.</p>
 </section>
 <section id="present-it" class="level2">
-<h2 class="anchored" data-anchor-id="present-it">7. Present it</h2>
-<table class="caption-top table">
-<thead>
-<tr class="header">
-<th>Key</th>
-<th>Action</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>→ or space</td>
-<td>next click: reveals the answer, then the next slide</td>
-</tr>
-<tr class="even">
-<td>S</td>
-<td>speaker view: notes, next slide, timer</td>
-</tr>
-<tr class="odd">
-<td>O or Esc</td>
-<td>overview of all slides</td>
-</tr>
-<tr class="even">
-<td>F</td>
-<td>full screen</td>
-</tr>
-<tr class="odd">
-<td>B</td>
-<td>black screen</td>
-</tr>
-<tr class="even">
-<td>Alt + click</td>
-<td>zoom in</td>
-</tr>
-</tbody>
-</table>
-<p><strong>PDF for printing:</strong> open a deck, add <code>?print-pdf</code> to the address (for example <code>.../decks/03-loops.html?print-pdf</code>), then print to PDF in Chrome. Each exercise is a page with its answer.</p>
-</section>
-<section id="put-it-online-github-pages" class="level2">
-<h2 class="anchored" data-anchor-id="put-it-online-github-pages">8. Put it online (GitHub Pages)</h2>
-<p><strong>Option A: publish the ready-made <code>docs/</code> folder (no tools needed)</strong></p>
-<ol type="1">
-<li>On github.com click <strong>New repository</strong>, name it, choose <strong>Public</strong>, <strong>Create repository</strong>.</li>
-<li>Upload the project. The easiest is <strong>GitHub Desktop</strong> (<em>File → Add local repository</em>, then <em>Publish</em>). The web uploader takes 100 files at a time, so with it upload <code>docs</code> separately.</li>
-<li><strong>Settings → Pages</strong> → <em>Deploy from a branch</em> → branch <strong>main</strong>, folder <strong>/docs</strong> → <strong>Save</strong>.</li>
-<li>After a minute: <code>https://YOUR-USERNAME.github.io/REPOSITORY-NAME/</code>.</li>
-</ol>
-<p>After changing exercises: run <code>python3 tools/build_slides.py</code> (and <code>python3 tools/fit_slides.py</code>), then <code>quarto render</code>, then push again.</p>
-<p><strong>Option B: let GitHub build it</strong></p>
-<p>Run the workflow in <code>.github/workflows/publish.yml</code> from the <strong>Actions</strong> tab (<em>Render and publish → Run workflow</em>), then set Pages to branch <strong>gh-pages</strong>, folder <strong>/ (root)</strong>. GitHub then rebuilds the site from the <code>.qmd</code> files (it does not run the C++ checks: do those on your computer).</p>
-</section>
-<section id="troubleshooting" class="level2">
-<h2 class="anchored" data-anchor-id="troubleshooting">9. Troubleshooting</h2>
+<h2 class="anchored" data-anchor-id="present-it">5. Present it</h2>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 50%">
@@ -457,37 +356,41 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </colgroup>
 <thead>
 <tr class="header">
-<th>Problem</th>
-<th>Fix</th>
+<th>Key / button</th>
+<th>Action</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td><code>quarto: command not found</code></td>
-<td>Install Quarto, then open a <strong>new</strong> terminal.</td>
+<td>👁 Show solution, or →</td>
+<td>reveal the answer (press again to hide it)</td>
 </tr>
 <tr class="even">
-<td>The answer shows before the click</td>
-<td>The answer column needs the class <code>.fragment</code>.</td>
+<td>🎲 Another version</td>
+<td>same question in another practice set (in a drill deck: another version)</td>
 </tr>
 <tr class="odd">
-<td>A slide is cut at the bottom</td>
-<td>Run <code>python3 tools/fit_slides.py</code>, or add <code>.smaller</code> to its title, or shorten the code.</td>
+<td>S</td>
+<td>speaker notes</td>
 </tr>
 <tr class="even">
-<td><code>build_slides.py</code> says WRONG ANSWER</td>
-<td>Your <code>expect</code> differs from what the code really prints: fix <code>expect</code> (or the code).</td>
+<td>O or Esc</td>
+<td>overview of all slides</td>
 </tr>
 <tr class="odd">
-<td><code>g++</code> not found when building</td>
-<td>Install a C++ compiler (section 2) or only edit <code>.qmd</code> files by hand.</td>
-</tr>
-<tr class="even">
-<td>The GitHub page shows 404</td>
-<td>Wait a minute; check Pages uses the <strong>/docs</strong> folder of the <strong>main</strong> branch.</td>
+<td>F</td>
+<td>full screen</td>
 </tr>
 </tbody>
 </table>
+<p><strong>PDF for printing:</strong> add <code>?print-pdf</code> to a deck’s address, then print to PDF in Chrome.</p>
+</section>
+<section id="publish" class="level2">
+<h2 class="anchored" data-anchor-id="publish">6. Publish</h2>
+<p>The site is served by GitHub Pages from the <code>main</code> branch, folder <code>/docs</code>. After a change:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> tools/build_final.py <span class="kw">&amp;&amp;</span> <span class="ex">quarto</span> render</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> add <span class="at">-A</span> <span class="kw">&amp;&amp;</span> <span class="fu">git</span> commit <span class="at">-m</span> <span class="st">"Update practice finals"</span> <span class="kw">&amp;&amp;</span> <span class="fu">git</span> push</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The site updates about a minute after the push.</p>
 
 
 </section>

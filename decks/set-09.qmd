@@ -1,0 +1,573 @@
+---
+title: "Practice final · Set 9"
+subtitle: "Part 1: Theory Q1-Q3 + bonus essay · Part 2: Coding Q1-Q2"
+title-slide-attributes:
+  data-background-gradient: "linear-gradient(135deg, #0b1530 0%, #14213d 45%, #1d4ed8 100%)"
+format:
+  revealjs:
+    theme: [simple, ../assets/slides.scss]
+    width: 1600
+    height: 900
+    margin: 0.04
+    slide-number: c/t
+    hash-type: number
+    transition: none
+    highlight-style: github
+    code-line-numbers: false
+    html-math-method: plain
+    include-after-body: ../assets/buttons.html
+    menu:
+      side: left
+    footer: "ENGG 140 final practice · 👁 Show solution (or →) · 🎲 Another version · S = notes · O = overview"
+---
+
+## How to use this deck {.howto}
+
+- ✏️ One slide = one exam question. Answer it **first**: on paper for Part 1 (theory), in your editor for Part 2 (coding).
+- 👁 **Show solution** (or →) reveals the answer; press it again to hide it.
+- 🎲 **Another version** opens the same question in another practice set: same skills, new problem.
+- ⏱ Real exam: Part 1 is 60 min for 100 marks (+10 bonus essay). Part 2: Coding Q1 ≈ 20 min, Q2 ≈ 15 min, with **5 marks per coding question for comments**.
+- 🖊 Read the verb: *write an algorithm* = pseudocode / flowchart, *write a program* = C++.
+
+## [Theory Q1]{.num} [Even rows of a staircase · 20 marks]{.ttl} {.ex .fx .exam}
+
+[Counting work]{.tag .k-count} [Medium]{.tag .lvl .lvl-Medium}
+
+```{=html}
+<div class="qbar"><button class="show-sol">👁 Show solution</button><button class="another" title="The same question in another practice set">🎲 Another version</button></div>
+```
+:::: {.columns}
+::: {.column .qcol width="50%"}
+**Algorithm E2**
+
+```text
+SET count = 0
+FOR i = 2 TO n STEP 2
+    FOR j = 1 TO i
+        SET count = count + 1
+    ENDFOR
+ENDFOR
+OUTPUT count
+```
+
+**(a)** What does Algorithm E2 output for n = 10? Explain how you found it. *(10 marks)*
+
+**(b)** A loop starts with SET x = 1 and repeats SET x = x * 10 while x <= n. How many times does it run for n = 5000? *(10 marks)*
+:::
+::: {.column .fragment .answer .acol width="50%"}
+**(a)** **30.** i takes 2, 4, 6, 8, 10 and the inner loop runs i times: 2 + 4 + 6 + 8 + 10 = 30.
+
+**(b)** **4 times.** x takes 1, 10, 100, 1000, 10000: four multiplications, then 10000 <= 5000 is false.
+:::
+::::
+
+::: {.notes}
+Only the even values of i are used, and each adds i to the count. Multiplying by 10 counts the digits: 5000 has 4 digits.
+:::
+
+## [Theory Q2(a)]{.num} [Bytes and files · 20 marks]{.ttl} {.ex .fx .exam}
+
+
+[Predict the output]{.tag .k-predict} [Hard]{.tag .lvl .lvl-Hard}
+
+```{=html}
+<div class="qbar"><button class="show-sol">👁 Show solution</button><button class="another" title="The same question in another practice set">🎲 Another version</button></div>
+```
+
+:::: {.columns}
+::: {.column .qcol width="52%"}
+Write the exact output of this program, one line for each comment (i) to (v).
+
+<span class="hint">(`#include` and `using namespace std;` not shown)</span>
+
+```{.cpp .code-q}
+int main()
+{
+    int bytes = 5000;                      // size of a file
+    cout << bytes / 1024 << " KB " << bytes % 1024 << " B" << endl;   // (i)
+
+    string file = "report.final.txt";
+    int dot = file.find('.');
+    cout << file.length() << " " << dot << " " << file.substr(dot + 1, 5) << " " << file[file.length() - 2] << endl;   // (ii)
+
+    int size = 3, copies = 0;
+    while (size < 100) { size *= 2; copies++; }
+    cout << copies << " " << size << endl; // (iii)
+
+    int files = 0;
+    do { files += 4; } while (files % 3 != 0);
+    cout << files << endl;                 // (iv)
+
+    bool keep = (size > 200) && (copies < 10) || (files / 5 == 2);
+    cout << keep << endl;                  // (v)
+    return 0;
+}
+```
+:::
+::: {.column .fragment .answer .acol width="48%"}
+**Output**
+
+```text
+4 KB 904 B
+16 6 final x
+6 192
+12
+1
+```
+
+\(i) 4 * 1024 = 4096, so 904 bytes remain. (ii) find gives the FIRST '.', index 6; file[14] is 'x'. (iii) 6, 12, 24, 48, 96, 192. (iv) 4, 8, 12: stops at the first multiple of 3. (v) false && ... = false; 12 / 5 is 2 (int division), so false || true = 1.
+:::
+::::
+
+::: {.notes}
+**Predict the output**: \(i) 4 * 1024 = 4096, so 904 bytes remain. (ii) find gives the FIRST '.', index 6; file[14] is 'x'. (iii) 6, 12, 24, 48, 96, 192. (iv) 4, 8, 12: stops at the first multiple of 3. (v) false && ... = false; 12 / 5 is 2 (int division), so false || true = 1.
+:::
+
+## [Theory Q2(b)]{.num} [Digits of a code · 25 marks]{.ttl} {.ex .fx .exam}
+
+[Write the program]{.tag .k-write} [Hard]{.tag .lvl .lvl-Hard}
+
+```{=html}
+<div class="qbar"><button class="show-sol">👁 Show solution</button><button class="another" title="The same question in another practice set">🎲 Another version</button></div>
+```
+:::: {.columns}
+::: {.column .qcol width="50%"}
+A ticket code is a positive whole number. Write a complete C++ program that reads the code (ask again while it is
+0 or negative) and prints how many digits it has and the sum of its digits. For 4096 it prints `4 digits, sum 19`.
+*Hint:* in a while loop, n % 10 is the last digit and n / 10 removes it; stop when n becomes 0.
+
+```{=html}
+<div class="tests"><b>Example runs</b> <span class="hint">(bold = typed by the user; each one is a separate run)</span><div class="test-label">Example 1 <span>(Easy, 10 marks)</span></div><pre class="run">Enter code: <strong>4096</strong>
+4 digits, sum 19</pre><div class="test-label">Example 2: invalid first. <span>(Hard, 15 marks)</span></div><pre class="run">Enter code: <strong>-27</strong>
+Enter code: <strong>0</strong>
+Enter code: <strong>70500</strong>
+5 digits, sum 12</pre></div>
+```
+:::
+::: {.column .fragment .answer .acol width="50%"}
+**A full-mark solution**
+
+```{.cpp .code-a}
+// Digits of a code: reads a positive number and prints its number of digits and their sum.
+#include <iostream>
+using namespace std;
+
+int main()
+{
+    int n;                                 // code typed by the user
+    cout << "Enter code: ";
+    cin >> n;
+    while (n <= 0)                         // ask again while invalid
+    {
+        cout << "Enter code: ";
+        cin >> n;
+    }
+    int count = 0, sum = 0;                // number of digits and their sum
+    while (n > 0)                          // take the digits off one by one
+    {
+        sum += n % 10;                     // add the last digit
+        count++;
+        n = n / 10;                        // remove the last digit
+    }
+    cout << count << " digits, sum " << sum << endl;
+    return 0;
+}
+```
+
+Each pass adds the last digit and removes it, so the loop runs once per digit. The zeros in 70500 count as digits but add nothing: 7 + 5 = 12.
+:::
+::::
+
+::: {.notes}
+Each pass adds the last digit and removes it, so the loop runs once per digit. The zeros in 70500 count as digits but add nothing: 7 + 5 = 12.
+:::
+
+## [Theory Q3(a)]{.num} [The cheapest offer · 25 marks]{.ttl} {.ex .fx .exam .v-start}
+
+[Design an algorithm]{.tag .k-concept} [Easy]{.tag .lvl .lvl-Easy}
+
+```{=html}
+<div class="qbar"><button class="show-sol">👁 Show solution</button><button class="another" title="The same question in another practice set">🎲 Another version</button></div>
+```
+:::: {.columns}
+::: {.column .qcol width="36%"}
+A list `P[0..n-1]` (n at least 1) holds the prices offered by n shops. The task is to find the **lowest
+price** and the index of the **first** shop that offers it (this is the step selection sort repeats). The idea:
+
+- assume the first price is the lowest: remember its value `min` and its index `pos`;
+- go through the other prices; when a price is strictly lower than `min`, remember it and its index;
+- at the end, output `min` and `pos`.
+
+**(a)** Write this algorithm in pseudocode and draw its flowchart. It must output "min at pos". *(25 marks: pseudocode 15, flowchart 10)*
+:::
+::: {.column .fragment .answer .acol width="64%"}
+::: {.dual}
+::: {.d1}
+**Pseudocode**
+
+```text
+INPUT n, P[0..n-1]
+SET min = P[0]
+SET pos = 0
+SET i = 1
+WHILE i < n
+    IF P[i] < min THEN
+        SET min = P[i]
+        SET pos = i
+    ENDIF
+    SET i = i + 1
+ENDWHILE
+OUTPUT min, " at ", pos
+```
+:::
+::: {.d2}
+**Flowchart**
+
+```{mermaid}
+flowchart TD
+  S([Start]) --> I[/Input n, P/]
+  I --> Z["min = P[0], pos = 0, i = 1"]
+  Z --> C{"i < n?"}
+  C -- no --> O[/Output min at pos/]
+  C -- yes --> D{"P[i] < min?"}
+  D -- yes --> K["min = P[i], pos = i"]
+  D -- no --> N["i = i + 1"]
+  K --> N
+  N --> C
+  O --> E([End])
+```
+:::
+:::
+:::
+::::
+
+::: {.notes}
+The second 3 (index 5) is not strictly lower than 3, so the first position is kept. Using <= instead of < would give the last position, 5.
+:::
+
+## [Theory Q3(b)]{.num} [The cheapest offer · 10 marks]{.ttl} {.ex .fx .exam .v-cont}
+
+[Trace it]{.tag .k-trace} [Easy]{.tag .lvl .lvl-Easy}
+
+```{=html}
+<div class="qbar"><button class="show-sol">👁 Show solution</button><button class="another" title="The same question in another practice set">🎲 Another version</button></div>
+```
+:::: {.columns}
+::: {.column .qcol width="50%"}
+A list `P[0..n-1]` (n at least 1) holds the prices offered by n shops. The task is to find the **lowest
+price** and the index of the **first** shop that offers it (this is the step selection sort repeats). The idea:
+
+- assume the first price is the lowest: remember its value `min` and its index `pos`;
+- go through the other prices; when a price is strictly lower than `min`, remember it and its index;
+- at the end, output `min` and `pos`.
+
+**(b)** Trace it on P = 15, 8, 12, 3, 9, 3, 20: list i, P[i], the decision, min and pos at each step. *(10 marks)*
+:::
+::: {.column .fragment .answer .acol width="50%"}
+**Trace**
+
+| i | P[i] | decision | min | pos |
+|---|---|---|---|---|
+| 1 | 8 | lower: new min | 8 | 1 |
+| 2 | 12 | not lower: keep | 8 | 1 |
+| 3 | 3 | lower: new min | 3 | 3 |
+| 4 | 9 | not lower: keep | 3 | 3 |
+| 5 | 3 | not lower: keep | 3 | 3 |
+| 6 | 20 | not lower: keep | 3 | 3 |
+
+Result: **3 at 3**
+
+The second 3 (index 5) is not strictly lower than 3, so the first position is kept. Using <= instead of < would give the last position, 5.
+:::
+::::
+
+::: {.notes}
+The second 3 (index 5) is not strictly lower than 3, so the first position is kept. Using <= instead of < would give the last position, 5.
+:::
+
+## [Bonus]{.num} [Tests show bugs, not their absence · +10 marks]{.ttl} {.ex .fx .exam .essay}
+
+[Essay]{.tag .k-concept} [Hard]{.tag .lvl .lvl-Hard}
+
+```{=html}
+<div class="qbar"><button class="show-sol">👁 Show solution</button><button class="another" title="The same question in another practice set">🎲 Another version</button></div>
+```
+:::: {.columns}
+::: {.column .qcol width="50%"}
+*Optional: its marks are added on top of the 100 marks of the paper.* Write an essay of about 10 to 12 sentences on this statement:
+
+> “Testing can show the presence of bugs, but never their absence.”
+
+Your essay should:
+
+- explain what a test case is and why a failing test is useful information;
+- explain why even many passing tests cannot cover every possible input, with an example;
+- explain how reasoning about the code (loop start, condition, end; a trace table) adds confidence that tests alone do not give;
+- say how to choose tests so they are most likely to reveal a bug;
+- give two concrete examples from two different labs, or your own examples.
+
+Write in continuous prose, not a bullet list.
+:::
+::: {.column .fragment .answer .acol width="50%"}
+**A model essay**
+
+A test case is an input with an expected output worked out by hand, and when the program's output differs,
+the test has proved that a bug exists and usually hints where it is. A passing test proves much less, because it only shows
+that the program is right for that one input. A function that reads an `int` has billions of possible inputs, and a sorting
+function has endlessly many lists, so no one can run them all. For example, a function `isLeapYear` that only checks
+`year % 4 == 0` passes the tests 2024 and 2023, yet it is wrong for 1900, which is not a leap year. To gain confidence
+beyond the tests, I reason about the code itself: where the loop starts, what its condition is, what changes each time and
+why it must end, and a trace table on a small input checks that reasoning step by step. Tests should be chosen to break the
+program, not to please it: boundaries such as 0, 1 and n, equal values, invalid input, and the special cases in the problem
+statement. In the searching lab my linear search passed every test where the key was present, and only the test with a
+missing key showed that it returned the last index instead of -1. In the loops lab my sum of the digits of a number passed
+for 123 and 45 but returned 0 for 0 itself, which I only noticed because I tested the smallest input. Both bugs were there
+all along while the earlier tests passed. So I agree with the statement: tests are necessary and good at finding bugs, but
+careful reasoning about the code is what makes me believe there are none left.
+
+**What earns the marks**
+
+- Defines a test case; a failing test proves a bug (2)
+- Passing tests cannot cover all inputs, with an example (2)
+- Reasoning and trace tables add confidence (2)
+- Choosing tests to break the program (2)
+- Two concrete examples, continuous prose (2)
+:::
+::::
+
+::: {.notes}
+Plan 5 short paragraphs, one per bullet, each with a concrete example.
+:::
+
+## [Coding Q1]{.num} [Delivery Times · 50 marks]{.ttl} {.ex .fx .exam}
+
+[Write the program]{.tag .k-write} [Medium]{.tag .lvl .lvl-Medium}
+
+```{=html}
+<div class="qbar"><button class="show-sol">👁 Show solution</button><button class="another" title="The same question in another practice set">🎲 Another version</button></div>
+```
+:::: {.columns}
+::: {.column .qcol width="50%"}
+Sort the delivery times of a courier, or find the first delivery that was late.
+
+**Input**
+
+- Ask "Enter number of deliveries (1 to 8): ". If it is not from 1 to 8, display "Invalid number of deliveries." and end.
+- Otherwise ask "Enter the times in minutes: " and read one integer for each delivery, then ask "Choose report (1 to 2): ". Assume the report is valid.
+
+**What your program must do**
+
+- Read the times into an array in `main`. The functions do not read input or display anything; `main` does that.
+- `sortDescending` sorts the first n elements from the **highest to the lowest** using **insertion sort** (your own code; no library sort).
+- `firstAbove` returns the index of the **first** element strictly greater than limit, or -1 if there is none.
+- Report 1: sort and display "Sorted:" followed by the times, each one after a space.
+- Report 2: ask "Enter time limit: ". Search the times **in the order they were typed** (do not sort). Display "First late delivery at position p." where p is the index + 1, or "All deliveries on time." if no time is above the limit.
+
+```{=html}
+<div class="req"><b>Required functions</b> (exact names, parameters and return types):<ul><li><code>void sortDescending(int list[], int n)</code></li><li><code>int firstAbove(const int list[], int n, int limit)</code></li></ul></div><div class="tests"><b>Published tests</b> <span class="hint">(bold = typed by the user; each one is a separate run)</span><div class="test-label">Test 1: -2 deliveries. <span>(Easy, 3 marks)</span></div><pre class="run">Enter number of deliveries (1 to 8): <strong>-2</strong>
+Invalid number of deliveries.</pre><div class="test-label">Test 2: report 2, a late delivery. <span>(Easy, 14 marks)</span></div><pre class="run">Enter number of deliveries (1 to 8): <strong>5</strong>
+Enter the times in minutes: <strong>25</strong> <strong>40</strong> <strong>35</strong> <strong>55</strong> <strong>30</strong>
+Choose report (1 to 2): <strong>2</strong>
+Enter time limit: <strong>45</strong>
+First late delivery at position 4.</pre><div class="test-label">Test 3: report 2, none late (time equal to the limit). <span>(Easy, 11 marks)</span></div><pre class="run">Enter number of deliveries (1 to 8): <strong>3</strong>
+Enter the times in minutes: <strong>20</strong> <strong>30</strong> <strong>28</strong>
+Choose report (1 to 2): <strong>2</strong>
+Enter time limit: <strong>30</strong>
+All deliveries on time.</pre><div class="test-label">Test 4: report 1, equal values. <span>(Hard, 17 marks)</span></div><pre class="run">Enter number of deliveries (1 to 8): <strong>7</strong>
+Enter the times in minutes: <strong>30</strong> <strong>45</strong> <strong>30</strong> <strong>20</strong> <strong>45</strong> <strong>50</strong> <strong>20</strong>
+Choose report (1 to 2): <strong>1</strong>
+Sorted: 50 45 45 30 30 20 20</pre></div>
+```
+:::
+::: {.column .fragment .answer .acol width="50%"}
+**A full-mark solution**
+
+```{.cpp .code-a}
+// Delivery Times: sorts up to 8 delivery times or finds the first delivery above a time limit.
+#include <iostream>
+using namespace std;
+
+// Sorts the first n values from highest to lowest (insertion sort).
+void sortDescending(int list[], int n)
+{
+    for (int i = 1; i < n; i++)
+    {
+        int value = list[i];                   // value to insert into the sorted left part
+        int j = i - 1;
+        while (j >= 0 && list[j] < value)      // shift smaller values one place right
+        {
+            list[j + 1] = list[j];
+            j--;
+        }
+        list[j + 1] = value;
+    }
+}
+
+// Returns the index of the first value greater than limit, or -1 if there is none.
+int firstAbove(const int list[], int n, int limit)
+{
+    for (int i = 0; i < n; i++)
+        if (list[i] > limit)
+            return i;
+    return -1;
+}
+
+int main()
+{
+    int n;                                     // number of deliveries
+    cout << "Enter number of deliveries (1 to 8): ";
+    cin >> n;
+    if (n < 1 || n > 8)                        // reject an invalid count
+    {
+        cout << "Invalid number of deliveries." << endl;
+        return 0;
+    }
+    int times[8];                              // time of each delivery in minutes
+    cout << "Enter the times in minutes: ";
+    for (int i = 0; i < n; i++)
+        cin >> times[i];
+    int report;                                // 1 = sorted list, 2 = first late delivery
+    cout << "Choose report (1 to 2): ";
+    cin >> report;
+    if (report == 1)                           // report 1: sort and display
+    {
+        sortDescending(times, n);
+        cout << "Sorted:";
+        for (int i = 0; i < n; i++)
+            cout << " " << times[i];
+        cout << endl;
+    }
+    else                                       // report 2: search the unsorted times
+    {
+        int limit;                             // latest acceptable time
+        cout << "Enter time limit: ";
+        cin >> limit;
+        int pos = firstAbove(times, n, limit); // index of the first late delivery, or -1
+        if (pos == -1)
+            cout << "All deliveries on time." << endl;
+        else
+            cout << "First late delivery at position " << pos + 1 << "." << endl;
+    }
+    return 0;
+}
+```
+
+
+:::
+::::
+
+::: {.notes}
+Required functions with the exact headers, no input/output inside them, and comments: purpose header, variables, main steps.
+:::
+
+## [Coding Q2]{.num} [Square and Odd Tools · 50 marks]{.ttl} {.ex .fx .exam}
+
+[Write the program]{.tag .k-write} [Hard]{.tag .lvl .lvl-Hard}
+
+```{=html}
+<div class="qbar"><button class="show-sol">👁 Show solution</button><button class="another" title="The same question in another practice set">🎲 Another version</button></div>
+```
+:::: {.columns}
+::: {.column .qcol width="50%"}
+Write a menu program with three number tools.
+
+**Input**
+
+- Ask "Choose a tool (1 to 3): ". If it is not from 1 to 3, display "Invalid tool." and end.
+- Otherwise ask "Enter n (1 to 9): " and read n. Assume n is valid.
+
+**What your program must do**
+
+- Use a `switch` on the tool number in `main`. The functions do not read input or display anything; `main` does that.
+- Tool 1: `squareOfSumMinusSumOfSquares` returns (1 + 2 + ... + n)×(1 + 2 + ... + n) minus (1×1 + 2×2 + ... + n×n). Compute both sums in a loop. Display "Difference: " and the result.
+- Tool 2: `productOfOdds` returns the product of all odd numbers from 1 to n (1 × 3 × 5 × ...). Display "Product of odds: " and the result.
+- Tool 3: `countPairsMultipleOf4` returns how many pairs (i, j) with 1 <= i < j <= n have a sum i + j that is a multiple of 4. Use two nested `for` loops. Display "Pairs: " and the result.
+
+```{=html}
+<div class="req"><b>Required functions</b> (exact names, parameters and return types):<ul><li><code>int squareOfSumMinusSumOfSquares(int n)</code></li><li><code>int productOfOdds(int n)</code></li><li><code>int countPairsMultipleOf4(int n)</code></li></ul></div><div class="tests"><b>Published tests</b> <span class="hint">(bold = typed by the user; each one is a separate run)</span><div class="test-label">Test 1: tool -1. <span>(Easy, 3 marks)</span></div><pre class="run">Choose a tool (1 to 3): <strong>-1</strong>
+Invalid tool.</pre><div class="test-label">Test 2: tool 1, n = 5. <span>(Easy, 12 marks)</span></div><pre class="run">Choose a tool (1 to 3): <strong>1</strong>
+Enter n (1 to 9): <strong>5</strong>
+Difference: 170</pre><div class="test-label">Test 3: tool 2, n = 8. <span>(Easy, 12 marks)</span></div><pre class="run">Choose a tool (1 to 3): <strong>2</strong>
+Enter n (1 to 9): <strong>8</strong>
+Product of odds: 105</pre><div class="test-label">Test 4: tool 3, n = 9. <span>(Hard, 18 marks)</span></div><pre class="run">Choose a tool (1 to 3): <strong>3</strong>
+Enter n (1 to 9): <strong>9</strong>
+Pairs: 8</pre></div>
+```
+:::
+::: {.column .fragment .answer .acol width="50%"}
+**A full-mark solution**
+
+```{.cpp .code-a}
+// Square and Odd Tools: square of sum minus sum of squares, product of odd numbers, or pairs summing to a multiple of 4.
+#include <iostream>
+using namespace std;
+
+// Returns (1 + ... + n)^2 - (1^2 + ... + n^2).
+int squareOfSumMinusSumOfSquares(int n)
+{
+    int sum = 0;                               // 1 + 2 + ... + n
+    int squares = 0;                           // 1*1 + 2*2 + ... + n*n
+    for (int k = 1; k <= n; k++)
+    {
+        sum += k;
+        squares += k * k;
+    }
+    return sum * sum - squares;
+}
+
+// Returns 1 * 3 * 5 * ... for the odd numbers up to n.
+int productOfOdds(int n)
+{
+    int product = 1;                           // running product
+    for (int k = 1; k <= n; k += 2)
+        product *= k;
+    return product;
+}
+
+// Returns how many pairs i < j (1..n) have i + j divisible by 4.
+int countPairsMultipleOf4(int n)
+{
+    int count = 0;                             // pairs found so far
+    for (int i = 1; i <= n; i++)
+        for (int j = i + 1; j <= n; j++)
+            if ((i + j) % 4 == 0)
+                count++;
+    return count;
+}
+
+int main()
+{
+    int tool;                                  // tool chosen by the user
+    cout << "Choose a tool (1 to 3): ";
+    cin >> tool;
+    if (tool < 1 || tool > 3)                  // reject an invalid tool
+    {
+        cout << "Invalid tool." << endl;
+        return 0;
+    }
+    int n;                                     // the number the tool works on
+    cout << "Enter n (1 to 9): ";
+    cin >> n;
+    switch (tool)                              // run the chosen tool and display its result
+    {
+    case 1:
+        cout << "Difference: " << squareOfSumMinusSumOfSquares(n) << endl;
+        break;
+    case 2:
+        cout << "Product of odds: " << productOfOdds(n) << endl;
+        break;
+    case 3:
+        cout << "Pairs: " << countPairsMultipleOf4(n) << endl;
+        break;
+    }
+    return 0;
+}
+```
+
+
+:::
+::::
+
+::: {.notes}
+Required functions with the exact headers, no input/output inside them, and comments: purpose header, variables, main steps.
+:::
