@@ -1,0 +1,26 @@
+project:
+  type: website
+  output-dir: docs
+  render:
+    - index.qmd
+    - guide.qmd
+    - decks/*.qmd
+    - template.qmd
+
+website:
+  title: "ENGG 140 Midterm Practice"
+  navbar:
+    left:
+      - href: index.qmd
+        text: Decks
+      - href: guide.qmd
+        text: How this app is built
+  page-footer:
+    center: "ENGG 140 Introduction to Programming · midterm practice"
+
+format:
+  html:
+    theme: cosmo
+    toc: true
+    code-copy: true
+    highlight-style: github

@@ -1,0 +1,35 @@
+---
+title: "ENGG 140 Midterm Practice"
+subtitle: "74 exercises, one slide each, with answers and explanations"
+toc: false
+---
+
+Open a deck, try each exercise on paper or in your editor, then click to reveal the answer.
+Press **S** in a deck for the full explanation, **O** for an overview, **F** for full screen.
+
+| # | Deck | Exercises | Kinds |
+|---|---|---|---|
+| 1 | [Basics: variables, input/output, arithmetic](decks/01-basics.qmd) | 12 | 1 bug, 1 concept, 5 predict, 1 trace, 4 write |
+| 2 | [Conditions: if, else, logical operators, switch](decks/02-conditions.qmd) | 13 | 1 bug, 1 concept, 5 predict, 6 write |
+| 3 | [Loops: for, while, do-while, nested loops](decks/03-loops.qmd) | 16 | 2 bug, 2 count, 5 predict, 1 trace, 6 write |
+| 4 | [Functions](decks/04-functions.qmd) | 10 | 1 bug, 4 predict, 5 write |
+| 5 | [Strings and characters](decks/05-strings.qmd) | 8 | 4 predict, 4 write |
+| 6 | [Problem solving: trace, pseudocode, flowcharts, loop work](decks/06-problem-solving.qmd) | 8 | 4 concept, 2 count, 1 trace, 1 write |
+| 7 | [Mock midterm: mixed exercises](decks/07-mock-midterm.qmd) | 7 | 1 bug, 2 predict, 1 trace, 3 write |
+
+## Exercise kinds
+
+- **Predict the output**: read code and write exactly what it prints.
+- **Write the program**: a task with sample runs; the solution appears on the next click.
+- **Find and fix the bug**: code that compiles but is wrong.
+- **Trace it**: a table of the variables, step by step.
+- **Count the steps**: how many times a loop runs.
+- **Think and answer**: types, test inputs, pseudocode, flowcharts.
+
+Every answer in these decks was checked by compiling and running the code.
+
+::: {.callout-tip}
+## Print or save as PDF
+Open a deck, add `?print-pdf` to the address (before any `#`), then print to PDF from the browser:
+each slide becomes a page with its answer shown.
+:::

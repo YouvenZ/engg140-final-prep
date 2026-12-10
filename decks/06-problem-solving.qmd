@@ -1,0 +1,294 @@
+---
+title: "Problem solving: trace, pseudocode, flowcharts, loop work"
+subtitle: "ENGG 140 · Midterm practice · deck 6 · 8 exercises"
+format:
+  revealjs:
+    theme: [simple, ../assets/slides.scss]
+    width: 1600
+    height: 900
+    margin: 0.04
+    slide-number: c/t
+    hash-type: number
+    transition: none
+    highlight-style: github
+    code-line-numbers: false
+    html-math-method: plain
+    menu:
+      side: left
+    footer: "ENGG 140 midterm practice · click or → to reveal the answer · S = speaker notes · O = overview"
+---
+
+## How to use this deck {.howto}
+
+- Each slide is **one exercise**. Try it on paper (or in your editor) first.
+- Press **→** or click: the **answer** appears on the right.
+- Press **S** for the full explanation (speaker notes), **O** for an overview of all slides, **F** for full screen.
+- Exercise types: Predict the output · Write the program · Find and fix the bug · Trace it · Count the steps · Think and answer.
+
+## 6.1 · Trace pseudocode with a WHILE {.ex}
+
+[Trace it]{.tag .k-trace} [Medium]{.tag .lvl}
+
+:::: {.columns}
+::: {.column width="44%"}
+Trace `n` and `steps` for n = 10. What is output?
+
+```text
+SET n = 10
+SET steps = 0
+WHILE n <> 1
+    IF n MOD 2 = 0 THEN
+        SET n = n / 2
+    ELSE
+        SET n = 3 * n + 1
+    ENDIF
+    SET steps = steps + 1
+ENDWHILE
+OUTPUT steps
+```
+:::
+::: {.column .fragment .answer width="56%"}
+**Trace**
+
+| n | steps |
+|---|---|
+| 10 | 0 |
+| 5 | 1 |
+| 16 | 2 |
+| 8 | 3 |
+| 4 | 4 |
+| 2 | 5 |
+| 1 | 6 |
+
+Output: **6**
+
+Halve even numbers, triple-plus-one odd numbers, until n is 1.
+:::
+::::
+
+::: {.notes}
+**Trace it**: Halve even numbers, triple-plus-one odd numbers, until n is 1.
+:::
+
+## 6.2 · From pseudocode to C++ {.ex}
+
+[Write the program]{.tag .k-write} [Medium]{.tag .lvl}
+
+:::: {.columns}
+::: {.column width="44%"}
+Translate into C++:
+
+```text
+INPUT n
+SET largest = -1
+FOR i = 1 TO n
+    INPUT x
+    IF x > largest THEN
+        SET largest = x
+    ENDIF
+ENDFOR
+OUTPUT largest
+```
+
+**Sample run** <span class="hint">(bold = typed by the user)</span>
+
+```{=html}
+<pre class="run">Enter n then the values: <strong>4</strong> <strong>12</strong> <strong>7</strong> <strong>30</strong> <strong>9</strong>
+30</pre>
+```
+:::
+::: {.column .fragment .answer width="56%"}
+**A solution**
+
+```{.cpp .code-a}
+#include <iostream>
+using namespace std;
+
+int main()
+{
+    int n, x, largest = -1;
+    cout << "Enter n then the values: ";
+    cin >> n;
+    for (int i = 1; i <= n; i++)
+    {
+        cin >> x;
+        if (x > largest)
+            largest = x;
+    }
+    cout << largest << endl;
+    return 0;
+}
+```
+:::
+::::
+
+::: {.notes}
+**Write the program**: Compare structure, names and comments, not only the output.
+:::
+
+## 6.3 · Write the pseudocode {.ex}
+
+[Think and answer]{.tag .k-concept} [Medium]{.tag .lvl}
+
+:::: {.columns}
+::: {.column width="52%"}
+Write pseudocode that reads n numbers and outputs how many are positive and how many are negative (zeros are not counted).
+:::
+::: {.column .fragment .answer width="48%"}
+**Answer**
+
+```text
+INPUT n
+SET pos = 0
+SET neg = 0
+FOR i = 1 TO n
+    INPUT x
+    IF x > 0 THEN
+        SET pos = pos + 1
+    ELSE IF x < 0 THEN
+        SET neg = neg + 1
+    ENDIF
+ENDFOR
+OUTPUT pos, neg
+```
+
+Two counters start at 0 before the loop; one decision with two branches inside the loop.
+:::
+::::
+
+::: {.notes}
+**Think and answer**: Two counters start at 0 before the loop; one decision with two branches inside the loop.
+:::
+
+## 6.4 · Read a flowchart {.ex}
+
+[Think and answer]{.tag .k-concept} [Easy]{.tag .lvl}
+
+:::: {.columns}
+::: {.column width="52%"}
+Follow the flowchart with input 7. What is output?
+
+![](../assets/flow_06-problem-solving_1.svg){height="600"}
+:::
+::: {.column .fragment .answer width="48%"}
+**Answer**
+
+**16**: it adds the odd numbers 1 + 3 + 5 + 7.
+
+The diamond `i MOD 2 = 1` sends only odd values of i to the box that adds them.
+:::
+::::
+
+::: {.notes}
+**Think and answer**: The diamond `i MOD 2 = 1` sends only odd values of i to the box that adds them.
+:::
+
+## 6.5 · Counting the work of nested loops {.ex}
+
+[Count the steps]{.tag .k-count} [Medium]{.tag .lvl}
+
+:::: {.columns}
+::: {.column width="52%"}
+For n = 8, how many times is `x++` executed?
+
+<span class="hint">(inside `main`)</span>
+
+```{.cpp .code-q}
+int x = 0;
+for (int i = 0; i < n; i++)
+    for (int j = 0; j < n; j++)
+        x++;
+```
+:::
+::: {.column .fragment .answer width="48%"}
+**64 times**
+
+The inner loop runs n times for each of the n values of i: n x n = 64. Doubling n makes the work 4 times bigger.
+:::
+::::
+
+::: {.notes}
+**Count the steps**: The inner loop runs n times for each of the n values of i: n x n = 64. Doubling n makes the work 4 times bigger.
+:::
+
+## 6.6 · Counting a halving loop {.ex}
+
+[Count the steps]{.tag .k-count} [Medium]{.tag .lvl}
+
+:::: {.columns}
+::: {.column width="52%"}
+For n = 1000, how many times does the loop body run?
+
+<span class="hint">(inside `main`)</span>
+
+```{.cpp .code-q}
+int steps = 0;
+while (n > 1)
+{
+    n = n / 2;
+    steps++;
+}
+```
+:::
+::: {.column .fragment .answer width="48%"}
+**9 times**
+
+n: 500, 250, 125, 62, 31, 15, 7, 3, 1. Halving needs about log2(n) steps: very few even for a large n.
+:::
+::::
+
+::: {.notes}
+**Count the steps**: n: 500, 250, 125, 62, 31, 15, 7, 3, 1. Halving needs about log2(n) steps: very few even for a large n.
+:::
+
+## 6.7 · Find the error in the pseudocode {.ex}
+
+[Think and answer]{.tag .k-concept} [Medium]{.tag .lvl}
+
+:::: {.columns}
+::: {.column width="52%"}
+This should output the sum of the numbers from 1 to n. Find and fix the error.
+
+```text
+INPUT n
+SET i = 1
+WHILE i <= n
+    SET sum = sum + i
+    SET i = i + 1
+ENDWHILE
+OUTPUT sum
+```
+:::
+::: {.column .fragment .answer width="48%"}
+**Answer**
+
+`sum` is never set before the loop. Add `SET sum = 0` before the `WHILE`.
+
+Every counter or total must be **initialised** before the loop that updates it.
+:::
+::::
+
+::: {.notes}
+**Think and answer**: Every counter or total must be **initialised** before the loop that updates it.
+:::
+
+## 6.8 · Algorithm properties {.ex}
+
+[Think and answer]{.tag .k-concept} [Easy]{.tag .lvl}
+
+:::: {.columns}
+::: {.column width="52%"}
+Give three properties every algorithm must have, with a one-line example of breaking each.
+:::
+::: {.column .fragment .answer width="48%"}
+**Answer**
+
+**Finite**: it must stop (a loop with no update never stops). **Definite**: each step is unambiguous ("add some numbers" is not). **Effective with input/output**: it produces the required output from its input (a search that never reports the result is useless).
+
+These are the usual textbook properties: finiteness, definiteness, input, output, effectiveness.
+:::
+::::
+
+::: {.notes}
+**Think and answer**: These are the usual textbook properties: finiteness, definiteness, input, output, effectiveness.
+:::

@@ -1,0 +1,566 @@
+---
+title: "Conditions: if, else, logical operators, switch"
+subtitle: "ENGG 140 · Midterm practice · deck 2 · 13 exercises"
+format:
+  revealjs:
+    theme: [simple, ../assets/slides.scss]
+    width: 1600
+    height: 900
+    margin: 0.04
+    slide-number: c/t
+    hash-type: number
+    transition: none
+    highlight-style: github
+    code-line-numbers: false
+    html-math-method: plain
+    menu:
+      side: left
+    footer: "ENGG 140 midterm practice · click or → to reveal the answer · S = speaker notes · O = overview"
+---
+
+## How to use this deck {.howto}
+
+- Each slide is **one exercise**. Try it on paper (or in your editor) first.
+- Press **→** or click: the **answer** appears on the right.
+- Press **S** for the full explanation (speaker notes), **O** for an overview of all slides, **F** for full screen.
+- Exercise types: Predict the output · Write the program · Find and fix the bug · Trace it · Count the steps · Think and answer.
+
+## 2.1 · Grade with else if {.ex}
+
+[Predict the output]{.tag .k-predict} [Easy]{.tag .lvl}
+
+:::: {.columns}
+::: {.column width="52%"}
+What does this print?
+
+<span class="hint">(inside `main`)</span>
+
+```{.cpp .code-q}
+int mark = 74;
+if (mark >= 90)
+    cout << "A";
+else if (mark >= 80)
+    cout << "B";
+else if (mark >= 70)
+    cout << "C";
+else
+    cout << "F";
+cout << endl;
+```
+:::
+::: {.column .fragment .answer width="48%"}
+**Output**
+
+```text
+C
+```
+
+Conditions are tested **top to bottom** and only the first true branch runs: 74 >= 70 is the first true one.
+:::
+::::
+
+::: {.notes}
+**Predict the output**: Conditions are tested **top to bottom** and only the first true branch runs: 74 >= 70 is the first true one.
+:::
+
+## 2.2 · Separate ifs vs else if {.ex}
+
+[Predict the output]{.tag .k-predict} [Medium]{.tag .lvl}
+
+:::: {.columns}
+::: {.column width="52%"}
+What does this print?
+
+<span class="hint">(inside `main`)</span>
+
+```{.cpp .code-q}
+int t = 35;
+if (t > 30) cout << "hot ";
+if (t > 20) cout << "warm ";
+if (t > 10) cout << "mild ";
+cout << endl;
+if (t > 30) cout << "hot ";
+else if (t > 20) cout << "warm ";
+cout << endl;
+```
+:::
+::: {.column .fragment .answer width="48%"}
+**Output**
+
+```text
+hot warm mild·
+hot·
+```
+
+<small>· marks a trailing space.</small>
+
+Three separate `if`s are **all** tested, so three words print. With `else if`, only the first true branch runs.
+:::
+::::
+
+::: {.notes}
+**Predict the output**: Three separate `if`s are **all** tested, so three words print. With `else if`, only the first true branch runs.
+:::
+
+## 2.3 · Evaluate the conditions {.ex}
+
+[Predict the output]{.tag .k-predict} [Medium]{.tag .lvl}
+
+:::: {.columns}
+::: {.column width="52%"}
+Each line prints 1 (true) or 0 (false). What does it print?
+
+<span class="hint">(inside `main`)</span>
+
+```{.cpp .code-q}
+int a = 5, b = 10, c = 0;
+cout << (a < b && b < 20) << endl;
+cout << (a > b || c == 0) << endl;
+cout << (!(a == 5) || b > 5 && c > 0) << endl;
+cout << (a > 1 && a < 4 || b % 2 == 0) << endl;
+```
+:::
+::: {.column .fragment .answer width="48%"}
+**Output**
+
+```text
+1
+1
+0
+1
+```
+
+`!` first, then `&&`, then `||`. Line 3: !true is false; `b > 5 && c > 0` is false; false || false is false. Line 4: (false) || (true) is true.
+:::
+::::
+
+::: {.notes}
+**Predict the output**: `!` first, then `&&`, then `||`. Line 3: !true is false; `b > 5 && c > 0` is false; false || false is false. Line 4: (false) || (true) is true.
+:::
+
+## 2.4 · Missing braces {.ex}
+
+[Predict the output]{.tag .k-predict} [Hard]{.tag .lvl}
+
+:::: {.columns}
+::: {.column width="52%"}
+What does this print? Look at the indentation **and** at the braces.
+
+<span class="hint">(inside `main`)</span>
+
+```{.cpp .code-q}
+int x = 3;
+if (x > 5)
+    cout << "big" << endl;
+    cout << "checked" << endl;
+if (x % 2 == 1)
+{
+    cout << "odd" << endl;
+}
+```
+:::
+::: {.column .fragment .answer width="48%"}
+**Output**
+
+```text
+checked
+odd
+```
+
+Without braces an `if` controls **one** statement. The indented `checked` line is not part of the `if`: it always runs.
+:::
+::::
+
+::: {.notes}
+**Predict the output**: Without braces an `if` controls **one** statement. The indented `checked` line is not part of the `if`: it always runs.
+:::
+
+## 2.5 · = instead of == {.ex}
+
+[Find and fix the bug]{.tag .k-bug} [Medium]{.tag .lvl}
+
+:::: {.columns}
+::: {.column width="52%"}
+With x = 3 this prints "x is ten". Why? Fix it.
+
+<span class="hint">(inside `main`)</span>
+
+```{.cpp .code-q}
+int x = 3;
+if (x = 10)
+    cout << "x is ten" << endl;
+else
+    cout << "x is not ten" << endl;
+```
+:::
+::: {.column .fragment .answer width="48%"}
+**Fixed**
+
+```{.cpp .code-a}
+int x = 3;
+if (x == 10)
+    cout << "x is ten" << endl;
+else
+    cout << "x is not ten" << endl;
+```
+
+`x = 10` **assigns** 10 to x, and the value 10 counts as true. `==` compares. It compiles, so only testing shows it.
+:::
+::::
+
+::: {.notes}
+**Find and fix the bug**: `x = 10` **assigns** 10 to x, and the value 10 counts as true. `==` compares. It compiles, so only testing shows it.
+:::
+
+## 2.6 · switch without break {.ex}
+
+[Predict the output]{.tag .k-predict} [Medium]{.tag .lvl}
+
+:::: {.columns}
+::: {.column width="52%"}
+What does this print?
+
+<span class="hint">(inside `main`)</span>
+
+```{.cpp .code-q}
+int day = 2;
+switch (day)
+{
+case 1: cout << "Mon ";
+case 2: cout << "Tue ";
+case 3: cout << "Wed ";
+    break;
+default: cout << "Other ";
+}
+cout << endl;
+```
+:::
+::: {.column .fragment .answer width="48%"}
+**Output**
+
+```text
+Tue Wed·
+```
+
+<small>· marks a trailing space.</small>
+
+The switch jumps to `case 2` and keeps going (**falls through**) until a `break`.
+:::
+::::
+
+::: {.notes}
+**Predict the output**: The switch jumps to `case 2` and keeps going (**falls through**) until a `break`.
+:::
+
+## 2.7 · Even or odd {.ex}
+
+[Write the program]{.tag .k-write} [Easy]{.tag .lvl}
+
+:::: {.columns}
+::: {.column width="44%"}
+Read a whole number and display "even" or "odd".
+
+**Sample runs** <span class="hint">(bold = typed by the user)</span>
+
+```{=html}
+<pre class="run">Enter a number: <strong>14</strong>
+even</pre>
+```
+
+```{=html}
+<pre class="run">Enter a number: <strong>-7</strong>
+odd</pre>
+```
+:::
+::: {.column .fragment .answer width="56%"}
+**A solution**
+
+```{.cpp .code-a}
+#include <iostream>
+using namespace std;
+
+int main()
+{
+    int n;
+    cout << "Enter a number: ";
+    cin >> n;
+    if (n % 2 == 0)                          // remainder 0: even
+        cout << "even" << endl;
+    else
+        cout << "odd" << endl;
+    return 0;
+}
+```
+:::
+::::
+
+::: {.notes}
+**Write the program**: `-7 % 2` is -1, not 1: test `== 0`, never `== 1`, to cover negatives.
+:::
+
+## 2.8 · Largest of three {.ex}
+
+[Write the program]{.tag .k-write} [Easy]{.tag .lvl}
+
+:::: {.columns}
+::: {.column width="44%"}
+Read three whole numbers and display the largest.
+
+**Sample runs** <span class="hint">(bold = typed by the user)</span>
+
+```{=html}
+<pre class="run">Enter three numbers: <strong>4</strong> <strong>9</strong> <strong>2</strong>
+Largest: 9</pre>
+```
+
+```{=html}
+<pre class="run">Enter three numbers: <strong>8</strong> <strong>8</strong> <strong>3</strong>
+Largest: 8</pre>
+```
+:::
+::: {.column .fragment .answer width="56%"}
+**A solution**
+
+```{.cpp .code-a}
+#include <iostream>
+using namespace std;
+
+int main()
+{
+    int a, b, c;
+    cout << "Enter three numbers: ";
+    cin >> a >> b >> c;
+    int largest = a;                         // assume a, then check
+    if (b > largest) largest = b;
+    if (c > largest) largest = c;
+    cout << "Largest: " << largest << endl;
+    return 0;
+}
+```
+:::
+::::
+
+::: {.notes}
+**Write the program**: Compare structure, names and comments, not only the output.
+:::
+
+## 2.9 · Leap year {.ex}
+
+[Write the program]{.tag .k-write} [Medium]{.tag .lvl}
+
+:::: {.columns}
+::: {.column width="44%"}
+A year is a leap year if it is divisible by 4, except years divisible by 100 that are not divisible by 400. Read a year and display "leap" or "not leap".
+
+**Sample runs** <span class="hint">(bold = typed by the user)</span>
+
+```{=html}
+<pre class="run">Enter a year: <strong>2024</strong>
+leap</pre>
+```
+
+```{=html}
+<pre class="run">Enter a year: <strong>1900</strong>
+not leap</pre>
+```
+:::
+::: {.column .fragment .answer width="56%"}
+**A solution**
+
+```{.cpp .code-a}
+#include <iostream>
+using namespace std;
+
+int main()
+{
+    int y;
+    cout << "Enter a year: ";
+    cin >> y;
+    bool leap = (y % 4 == 0 && y % 100 != 0) || y % 400 == 0;
+    if (leap)
+        cout << "leap" << endl;
+    else
+        cout << "not leap" << endl;
+    return 0;
+}
+```
+:::
+::::
+
+::: {.notes}
+**Write the program**: Compare structure, names and comments, not only the output.
+:::
+
+## 2.10 · Letter grade with validation {.ex}
+
+[Write the program]{.tag .k-write} [Medium]{.tag .lvl}
+
+:::: {.columns}
+::: {.column width="44%"}
+Read a mark. If it is not from 0 to 100 display "Invalid mark.". Otherwise display A (90+), B (80+), C (70+), D (60+) or F.
+
+**Sample runs** <span class="hint">(bold = typed by the user)</span>
+
+```{=html}
+<pre class="run">Enter mark: <strong>85</strong>
+B</pre>
+```
+
+```{=html}
+<pre class="run">Enter mark: <strong>101</strong>
+Invalid mark.</pre>
+```
+:::
+::: {.column .fragment .answer width="56%"}
+**A solution**
+
+```{.cpp .code-a}
+#include <iostream>
+using namespace std;
+
+int main()
+{
+    int m;
+    cout << "Enter mark: ";
+    cin >> m;
+    if (m < 0 || m > 100)
+        cout << "Invalid mark." << endl;
+    else if (m >= 90) cout << "A" << endl;
+    else if (m >= 80) cout << "B" << endl;
+    else if (m >= 70) cout << "C" << endl;
+    else if (m >= 60) cout << "D" << endl;
+    else cout << "F" << endl;
+    return 0;
+}
+```
+:::
+::::
+
+::: {.notes}
+**Write the program**: Compare structure, names and comments, not only the output.
+:::
+
+## 2.11 · Calculator with switch {.ex}
+
+[Write the program]{.tag .k-write} [Medium]{.tag .lvl}
+
+:::: {.columns}
+::: {.column width="44%"}
+Read a number, an operator (+ - * /) and another number. Display the result. Division by zero displays "Cannot divide by zero."; any other operator "Unknown operator.".
+
+**Sample runs** <span class="hint">(bold = typed by the user)</span>
+
+```{=html}
+<pre class="run">Enter a op b: <strong>12</strong> <strong>*</strong> <strong>4</strong>
+48</pre>
+```
+
+```{=html}
+<pre class="run">Enter a op b: <strong>9</strong> <strong>/</strong> <strong>0</strong>
+Cannot divide by zero.</pre>
+```
+:::
+::: {.column .fragment .answer width="56%"}
+**A solution**
+
+```{.cpp .code-a}
+#include <iostream>
+using namespace std;
+
+int main()
+{
+    double a, b;
+    char op;
+    cout << "Enter a op b: ";
+    cin >> a >> op >> b;
+    switch (op)
+    {
+    case '+': cout << a + b << endl; break;
+    case '-': cout << a - b << endl; break;
+    case '*': cout << a * b << endl; break;
+    case '/':
+        if (b == 0) cout << "Cannot divide by zero." << endl;
+        else cout << a / b << endl;
+        break;
+    default: cout << "Unknown operator." << endl;
+    }
+    return 0;
+}
+```
+:::
+::::
+
+::: {.notes}
+**Write the program**: Compare structure, names and comments, not only the output.
+:::
+
+## 2.12 · Type of triangle {.ex}
+
+[Write the program]{.tag .k-write} [Hard]{.tag .lvl}
+
+:::: {.columns}
+::: {.column width="44%"}
+Read three side lengths. Display "invalid" if any side is 0 or less or if one side is at least the sum of the other two; otherwise "equilateral", "isosceles" or "scalene".
+
+**Sample runs** <span class="hint">(bold = typed by the user)</span>
+
+```{=html}
+<pre class="run">Enter three sides: <strong>3</strong> <strong>3</strong> <strong>3</strong>
+equilateral</pre>
+```
+
+```{=html}
+<pre class="run">Enter three sides: <strong>5</strong> <strong>5</strong> <strong>8</strong>
+isosceles</pre>
+```
+:::
+::: {.column .fragment .answer width="56%"}
+**A solution**
+
+```{.cpp .code-a}
+#include <iostream>
+using namespace std;
+
+int main()
+{
+    int a, b, c;
+    cout << "Enter three sides: ";
+    cin >> a >> b >> c;
+    if (a <= 0 || b <= 0 || c <= 0 || a >= b + c || b >= a + c || c >= a + b)
+        cout << "invalid" << endl;
+    else if (a == b && b == c)
+        cout << "equilateral" << endl;
+    else if (a == b || b == c || a == c)
+        cout << "isosceles" << endl;
+    else
+        cout << "scalene" << endl;
+    return 0;
+}
+```
+:::
+::::
+
+::: {.notes}
+**Write the program**: Compare structure, names and comments, not only the output.
+:::
+
+## 2.13 · Choose test inputs {.ex}
+
+[Think and answer]{.tag .k-concept} [Medium]{.tag .lvl}
+
+:::: {.columns}
+::: {.column width="52%"}
+A program prints a grade from a mark (A for 90 to 100, ..., invalid outside 0 to 100). Which marks would you test, and why?
+:::
+::: {.column .fragment .answer width="48%"}
+**Answer**
+
+One mark inside each grade (e.g. 95, 85, 75, 65, 30); each **boundary** (90, 89, 80, 79, ..., 60, 59); the ends of the valid range (0 and 100); and invalid marks just outside (-1 and 101).
+
+Most mistakes are at the boundaries: `>` written instead of `>=`, or a missing validation.
+:::
+::::
+
+::: {.notes}
+**Think and answer**: Most mistakes are at the boundaries: `>` written instead of `>=`, or a missing validation.
+:::

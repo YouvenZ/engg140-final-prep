@@ -1,0 +1,18 @@
+# Optional: renders the site on GitHub and publishes it to the gh-pages branch.
+# Run it by hand from the Actions tab (see GUIDE.md, "Publish, option B").
+name: Render and publish
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: quarto-dev/quarto-actions/setup@v2
+      - uses: quarto-dev/quarto-actions/publish@v2
+        with:
+          target: gh-pages
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

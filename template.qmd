@@ -1,0 +1,99 @@
+---
+title: "Template deck"
+subtitle: "Every reveal.js feature used in the midterm decks: copy what you need"
+format:
+  revealjs:
+    theme: [simple, assets/slides.scss]
+    width: 1600
+    height: 900
+    slide-number: c/t
+    transition: none
+    highlight-style: github
+    html-math-method: plain
+    footer: "Template deck · look at template.qmd next to this page to see the source"
+---
+
+## A normal slide
+
+A slide starts with a level-2 heading `##`.
+
+- bullet points work as usual
+- **bold**, *italic*, `code`
+
+## Points that appear one by one
+
+::: {.incremental}
+- first point
+- second point (next click)
+- third point (next click)
+:::
+
+## Two columns
+
+:::: {.columns}
+::: {.column width="50%"}
+Left column: the question.
+:::
+::: {.column width="50%"}
+Right column: anything else.
+:::
+::::
+
+## Something that appears on click (a fragment)
+
+This line is visible at once.
+
+::: {.fragment}
+This block appears **on the next click**. The exercise decks use this for the answer.
+:::
+
+## Code that highlights step by step
+
+```{.cpp code-line-numbers="|2|3-4|5"}
+int sum = 0;
+for (int i = 1; i <= 5; i++)
+{
+    sum += i;
+}
+```
+
+Click to move the highlight: all lines, then line 2, then lines 3 to 4, then line 5.
+
+## One exercise slide (the pattern used in every deck) {.ex}
+
+[Predict the output]{.tag .k-predict} [Easy]{.tag .lvl}
+
+:::: {.columns}
+::: {.column width="52%"}
+What does this print?
+
+```{.cpp}
+int a = 2 + 3 * 4;
+cout << a << endl;
+```
+:::
+::: {.column .fragment .answer width="48%"}
+**Output**
+
+```text
+14
+```
+
+`*` is done before `+`.
+:::
+::::
+
+::: {.notes}
+Speaker notes: only you see them, in the speaker view (press S).
+:::
+
+## Keyboard shortcuts while presenting
+
+| Key | Action |
+|---|---|
+| → or space | next click (fragment or slide) |
+| S | speaker view with notes and a timer |
+| O or Esc | overview of all slides |
+| F | full screen |
+| B or . | black screen |
+| Alt + click | zoom |
